@@ -38,7 +38,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 @media(max-width:480px){#ah{padding:20px 16px}.seg button{font-size:14px}}
 </style>
 <header class="wrap top"><div><h1>Leveling consumables guide</h1><p class="for">An unofficial fan guide for World of Warcraft: Forever</p></div>
-<nav aria-label="Sections"><a href="#planner">Your level</a><a href="#items">All items</a><a href="#totals">Total effects</a></nav><button class="btn ahb" data-ah><span>Auction house</span> <b class="ahn"></b></button></header>
+<nav aria-label="Sections"><a href="#planner">Your level</a><a href="#totals">Total effects</a><a href="#items">All items</a></nav><button class="btn ahb" data-ah><span>Auction house</span> <b class="ahn"></b></button></header>
 <main>
 <div id="planner-view">
 <style>
@@ -126,7 +126,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 </style>
 <div id="items-view" hidden><div class="bar"><div class="wrap lv"><label for="lvi">Your level <b class="lvn"></b></label><button data-st="-1" aria-label="One level down">−</button><input id="lvi" class="rng" type="range" min="1" max="60" value="24"><button data-st="1" aria-label="One level up">+</button></div></div><section class="wrap view"><h2>All items</h2><p style="margin-top:8px;max-width:75ch">Every consumable in the game, plus quest items and other items with a use. The list follows the level slider. Items with no level requirement show the level they suit, worked out from their item level or the skill needed to make or use them. Recipes, gear, mounts, pets and quest items that you only hand in are left out. The price for one is in square brackets after each name, when it is for sale on your auction house.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search items or effects" aria-label="Search items or effects"><label class="chk"><input type="checkbox" id="up"><span>Show items above your level</span></label><label class="chk"><input type="checkbox" id="unc"><span>Show items not confirmed in the game</span></label></div><div id="cats" role="group" aria-label="Type of item"></div><p id="cnt" role="status" class="muted" style="margin-top:12px"></p><div id="list"></div></section></div>
-<div id="totals-view" hidden><div class="bar"><div class="wrap lv"><label for="lvt">Your level <b class="lvn"></b></label><button data-st="-1" aria-label="One level down">−</button><input id="lvt" class="rng" type="range" min="1" max="60" value="24"><button data-st="1" aria-label="One level up">+</button></div></div><section class="wrap view" id="tot"></section></div>
+<div id="totals-view" hidden><div class="bar"><div class="wrap lv"><label for="lvt">Your level <b class="lvn"></b></label><button data-st="-1" aria-label="One level down">−</button><input id="lvt" class="rng" type="range" min="1" max="60" value="24"><button data-st="1" aria-label="One level up">+</button></div></div><section class="wrap view"><h2>Total effects of your consumables</h2><p id="toti" style="margin-top:8px;max-width:75ch"></p><div class="tools"><label class="chk"><input type="checkbox" id="allc"><span>Show all classes</span></label><span id="totc" role="status" class="muted"></span></div><div id="tot"></div></section></div>
 </main>
 <footer style="background:var(--xp);color:#fff"><div class="wrap" style="padding-block:26px"><p id="foot"></p><p style="margin-top:8px">A fan-made guide for players of World of Warcraft: Forever. Auction data is from Blizzard Entertainment and is provided as is. Blizzard did not make this site and does not endorse it. <a href="privacy.html" style="color:inherit">Privacy</a></p></div></footer>
 <dialog id="ah" aria-labelledby="aht"><h2 id="aht">Choose your auction house</h2>
@@ -271,7 +271,7 @@ async function items(){
 }
 $('list').onclick=e=>{const g=e.target.dataset?.more;if(g){open.add(g);items()}};
 $('list').addEventListener('toggle',e=>{const g=e.target.dataset?.n;if(g)open[e.target.open?'add':'delete']('n'+g)},true);
-$('q').oninput=items;$('up').onchange=items;$('unc').onchange=items;$('cats').onclick=e=>{const g=e.target.dataset.g;if(g){cat=g;items();document.querySelector(`[data-g="${g}"]`).focus()}};
+$('allc').onchange=()=>refs();$('q').oninput=items;$('up').onchange=items;$('unc').onchange=items;$('cats').onclick=e=>{const g=e.target.dataset.g;if(g){cat=g;items();document.querySelector(`[data-g="${g}"]`).focus()}};
 // Total effects at the chosen level
 const at=a=>a.filter(x=>x[0]<=level).pop();
 const table=(h,rows)=>tbl({t:[h]},rows);
@@ -284,18 +284,22 @@ const DEMAND={
  'Slaying potion':()=>many(['Beast','Demon','Elemental'].map(w=>x=>x[0].includes(w)),chain('Slaying potions'),' for 5 min'),'Thistle Tea':()=>best(chain('Thistle Tea')),
  'Healing potion':()=>best(chain('','Healing potions')),'Mana potion':()=>best(chain('','Mana potions')),
  Bandage:()=>{const s=D.specs[0],T=chain('','Bandages');return active(s,level,s.cols.indexOf('Bandage')).flat().map(t=>T.find(x=>x[0].startsWith(nm(t[0][0]).n))).map(x=>`${x[0]}: ${x[1].replace(' over',' health over')} (First Aid ${x[2]})`).join('\n')},
- Healthstone:()=>best(chain('Healthstones')),Drink:()=>best(chain('','Drinks'))+(level>3?'\nMages: '+best(chain('Conjured water','Drinks')):''),'Mana gem':()=>best(chain('Mana gems')),'Dark Rune':()=>best(chain('Dark Rune')),
+ Healthstone:()=>best(chain('Healthstones')),Drink:()=>best(chain('','Drinks'))+(level>3&&(spec.c==='Mage'||$('allc').checked)?'\nMages: '+best(chain('Conjured water','Drinks')):''),'Mana gem':()=>best(chain('Mana gems')),'Dark Rune':()=>best(chain('Dark Rune')),
  'Stoneshield potion':()=>best(chain('Stoneshield potions')),
  'Protection potion':()=>many(['Holy','Fire','Frost','Nature','Shadow','Arcane'].map(w=>x=>x[0].includes(w+' Protection')),chain('Protection and resistance potions'),' for 2 min'),
  'Resistance potion':()=>best(chain('Protection and resistance potions'),' for 3 min',x=>x[0].includes('Magic Resistance'))};
 const CAMP={Lodestone:v=>v+' melee Attack Power','Sharpening Wheel':v=>v+' Strength','Mana Well':v=>v+' mana every 5 sec','First Aid Kit':v=>v+' Stamina','Enchanted Lute':([a,b,c])=>`${a} armor${b?`${c?',':' and'} ${b} to all stats`:''}${c?` and ${c} to all resistances`:''}`,'Incense Candle':v=>v+' Intellect','Faction Banner':v=>v+' Spirit'};
+// who an on-demand item is for, read from its Used by column
+const usedBy=(u,c)=>{const mana=!['Warrior','Rogue'].includes(c);return /except Warriors and Rogues|uses mana/.test(u)?mana:/^(Everyone|Anyone)|anyone they give/.test(u)||(u==='All healers'?['Druid','Paladin','Priest','Shaman'].includes(c):u.includes(c+'s'))};
 const refs=()=>{
-  const sec=(r,t)=>`<div class="sec">${r.h3?`<h3>${r.h3}${t?' at level '+level:''}</h3>`:''}${lead(r)}${t||''}${notes(r)}</div>`,T=D.ref.filter(r=>r.h2==='Total effects of your consumables');
-  const tot=mark(table(['Subclass','From','Effect'],D.lv.map(([n,,a])=>{const x=at(a);return [n,x[1],x[2]]})),D.lv.findIndex(x=>x[1].includes(spec.s)));
-  const dem=table(['On demand','Used by','Effect','How you use it'],T[2].t.slice(1).map(r=>[r[0],r[1],DEMAND[r[0]](),r[3]]));
+  const all=$('allc').checked,LV=D.lv.filter(x=>all||x[1].some(n=>D.specs.find(s=>s.s===n).c===spec.c)),druid=n=>all||spec.c==='Druid'||!n.startsWith('Cat Druids');
+  const sec=(r,t)=>`<div class="sec">${r.h3?`<h3>${r.h3}${t?' at level '+level:''}</h3>`:''}${lead(r)}${t||''}${notes(r)}</div>`,T=D.ref.filter(r=>r.h2==='Total effects of your consumables').map(r=>({...r,n:r.n.filter(druid)}));
+  $('toti').textContent=T[0].p.join(' ');$('totc').textContent=all?'Showing every class.':`Showing your class, ${spec.c}.`;
+  const tot=mark(table(['Subclass','From','Effect'],LV.map(([n,,a])=>{const x=at(a);return [n,x[1],x[2]]})),LV.findIndex(x=>x[1].includes(spec.s)));
+  const dem=table(['On demand','Used by','Effect','How you use it'],T[2].t.slice(1).filter(r=>all||usedBy(r[1],spec.c)).map(r=>[r[0],r[1],DEMAND[r[0]](),r[3]]));
   const c=D.ref.find(r=>r.h2==='Campfire buffs'),cf=table(c.t[0],c.t.slice(1).map(r=>{const n=r[0].replace(/ \[.*/,''),f=CAMP[n];return f?[r[0],r[1],level<5?'From level 5: '+f(D.camp[n][0][1]):f(at(D.camp[n])[1]),r[3]]:r}));
   const T1=tot.replace('class=""','class="stack"');
-  $('tot').innerHTML=`<h2>Total effects of your consumables</h2>${sec(T[0])}${sec(T[1],T1)}${sec(T[2],dem)}<div id="campfires"><h2>Campfire buffs at level ${level}</h2>${sec(c,cf)}</div>`;
+  $('tot').innerHTML=`${sec(T[1],T1)}${sec(T[2],dem)}<div id="campfires"><h2>Campfire buffs at level ${level}</h2>${sec(c,cf)}</div>`;
 };
 function route(){
   const h=location.hash.slice(1),s=D.specs.find(x=>x.id===h);let v=h==='campfire'?'totals':['items','totals'].includes(h)?h:'planner';
