@@ -1,891 +1,1483 @@
 {
- "Slitherskin Mackerel": [
-  787
- ],
- "Longjaw Mud Snapper": [
-  4592
- ],
- "Smoked Sagefish": [
-  21072
- ],
- "Mithril Head Trout": [
-  8364
- ],
- "Briny Seafood Stew": [
-  274971
- ],
- "Spotted Yellowtail": [
-  6887
- ],
- "Poached Sunscale Salmon": [
-  13932
- ],
- "Lobster Stew": [
-  13933
- ],
- "Peace Tea": [
-  249865
- ],
- "Royal Tea": [
-  249866
- ],
- "Root Tea": [
-  249867
- ],
- "Triage Tea": [
-  249868
- ],
- "Sunny Tea": [
-  249869
- ],
- "Sage's Tea": [
-  249870
- ],
- "Dragonbreath Chili": [
-  12217
- ],
- "Refreshing Spring Water": [
-  159,
-  18005
- ],
- "Ice Cold Milk": [
-  1179
- ],
- "Melon Juice": [
-  1205
- ],
- "Sweet Nectar": [
-  1708
- ],
- "Moonberry Juice": [
-  1645
- ],
- "Morning Glory Dew": [
-  8766,
-  287964
- ],
- "Linen Bandage": [
-  1251
- ],
- "Heavy Linen Bandage": [
-  2581
- ],
- "Wool Bandage": [
-  3530
- ],
- "Heavy Wool Bandage": [
-  3531
- ],
- "Silk Bandage": [
-  6450
- ],
- "Heavy Silk Bandage": [
-  6451
- ],
- "Mageweave Bandage": [
-  8544
- ],
- "Heavy Mageweave Bandage": [
-  8545
- ],
- "Runecloth Bandage": [
-  14529
- ],
- "Heavy Runecloth Bandage": [
-  14530
- ],
- "Minor Healing Potion": [
-  118,
-  287966
- ],
- "Lesser Healing Potion": [
-  858,
-  287967
- ],
- "Healing Potion": [
-  929
- ],
- "Greater Healing Potion": [
-  1710,
-  223914,
-  287977
- ],
- "Superior Healing Potion": [
-  3928,
-  288896
- ],
- "Major Healing Potion": [
-  13446,
-  223913
- ],
- "Minor Mana Potion": [
-  2455,
-  287968
- ],
- "Lesser Mana Potion": [
-  3385,
-  287969
- ],
- "Mana Potion": [
-  3827
- ],
- "Greater Mana Potion": [
-  6149
- ],
- "Superior Mana Potion": [
-  13443,
-  288897
- ],
- "Major Mana Potion": [
-  13444
- ],
- "Minor Troll's Blood Elixir": [
-  3382
- ],
- "Lesser Troll's Blood Elixir": [
-  3388
- ],
- "Troll's Blood Elixir": [
-  3826
- ],
- "Major Troll's Blood Elixir": [
-  20004
- ],
- "Minor Mageblood Elixir": [
-  250339
- ],
- "Lesser Mageblood Elixir": [
-  250340
- ],
- "Mageblood Elixir": [
-  20007
- ],
- "Greater Mageblood Elixir": [
-  250341
- ],
- "Elixir of Minor Strength": [
-  2454
- ],
- "Elixir of Ogre Strength": [
-  3391
- ],
- "Elixir of Strength": [
-  250349
- ],
- "Elixir of Greater Strength": [
-  9206
- ],
- "Elixir of Minor Agility": [
-  2457
- ],
- "Elixir of Lesser Agility": [
-  3390
- ],
- "Elixir of Agility": [
-  8949
- ],
- "Elixir of Greater Agility": [
-  9187
- ],
- "Elixir of the Mongoose": [
-  13452
- ],
- "Elixir of Minor Force": [
-  247755
- ],
- "Minor Arcane Elixir": [
-  247754
- ],
- "Lesser Arcane Elixir": [
-  217398,
-  250342
- ],
- "Arcane Elixir": [
-  9155
- ],
- "Greater Arcane Elixir": [
-  13454
- ],
- "Elixir of Fire Power": [
-  6373
- ],
- "Elixir of Frost Power": [
-  17708
- ],
- "Elixir of Shadow Power": [
-  9264
- ],
- "Elixir of Holy Power": [
-  21546
- ],
- "Elixir of Nature Power": [
-  250343
- ],
- "Minor Cleric's Elixir": [
-  250330
- ],
- "Lesser Cleric's Elixir": [
-  250331
- ],
- "Cleric's Elixir": [
-  250332
- ],
- "Greater Cleric's Elixir": [
-  250333
- ],
- "Elixir of Minor Fortitude": [
-  2458
- ],
- "Elixir of Lesser Fortitude": [
-  3825
- ],
- "Elixir of Fortitude": [
-  250334
- ],
- "Elixir of Greater Fortitude": [
-  250335
- ],
- "Elixir of Minor Defense": [
-  5997
- ],
- "Elixir of Lesser Defense": [
-  3389
- ],
- "Elixir of Defense": [
-  8951
- ],
- "Elixir of Greater Defense": [
-  13445
- ],
- "Elixir of Wisdom": [
-  3383
- ],
- "Elixir of Lesser Intellect": [
-  250353
- ],
- "Elixir of Greater Intellect": [
-  9179
- ],
- "Elixir of Intellect": [
-  250354
- ],
- "Elixir of Minor Spirit": [
-  250344
- ],
- "Elixir of Lesser Spirit": [
-  250345
- ],
- "Elixir of Spirit": [
-  250346
- ],
- "Elixir of Greater Spirit": [
-  250347
- ],
- "Elixir of the Sages": [
-  13447
- ],
- "Elixir of Brute Force": [
-  13453
- ],
- "Elixir of the Grizzly": [
-  250351
- ],
- "Elixir of the Owl": [
-  250337
- ],
- "Elixir of the Whale": [
-  250348
- ],
- "Elixir of Sages": [
-  250338
- ],
- "Elixir of Cunning": [
-  250328
- ],
- "Elixir of Ferocity": [
-  250350
- ],
- "Winterfall Firewater": [
-  12820
- ],
- "Distilled Firewater": [
-  246948
- ],
- "Elixir of Giant Growth": [
-  6662
- ],
- "Gift of Arthas": [
-  9088
- ],
- "Elixir of Wicked Regeneration": [
-  250336
- ],
- "Elixir of the Phalanx": [
-  250329
- ],
- "Flask of the Titans": [
-  13510
- ],
- "Flask of Distilled Wisdom": [
-  13511
- ],
- "Flask of Supreme Power": [
-  13512
- ],
- "Flask of Chromatic Resistance": [
-  13513
- ],
- "Flask of Natural Aggression": [
-  274274
- ],
- "Flask of Natural Accuracy": [
-  274273
- ],
- "Flask of Natural Precision": [
-  274275
- ],
- "Flask of Natural Swiftness": [
-  274276
- ],
- "Rough Sharpening Stone": [
-  2862,
-  287978
- ],
- "Rough Weightstone": [
-  3239
- ],
- "Coarse Sharpening Stone": [
-  2863
- ],
- "Coarse Weightstone": [
-  3240
- ],
- "Heavy Sharpening Stone": [
-  2871
- ],
- "Heavy Weightstone": [
-  3241
- ],
- "Solid Sharpening Stone": [
-  7964
- ],
- "Solid Weightstone": [
-  7965
- ],
- "Dense Sharpening Stone": [
-  12404
- ],
- "Dense Weightstone": [
-  12643
- ],
- "Elemental Sharpening Stone": [
-  18262,
-  287980
- ],
- "Shadow Oil": [
-  3824
- ],
- "Frost Oil": [
-  3829
- ],
- "Minor Wizard Oil": [
-  20744
- ],
- "Lesser Wizard Oil": [
-  20746,
-  287979
- ],
- "Wizard Oil": [
-  20750
- ],
- "Brilliant Wizard Oil": [
-  20749
- ],
- "Minor Mana Oil": [
-  20745
- ],
- "Lesser Mana Oil": [
-  20747
- ],
- "Brilliant Mana Oil": [
-  20748
- ],
- "Rage Potion": [
-  5631
- ],
- "Great Rage Potion": [
-  5633
- ],
- "Mighty Rage Potion": [
-  13442
- ],
- "Minor Frenzy Potion": [
-  250938
- ],
- "Lesser Frenzy Potion": [
-  250939
- ],
- "Frenzy Potion": [
-  250940
- ],
- "Greater Frenzy Potion": [
-  250941
- ],
- "Superior Frenzy Potion": [
-  250942
- ],
- "Major Frenzy Potion": [
-  250943
- ],
- "Minor Spellblasting Potion": [
-  250932
- ],
- "Lesser Spellblasting Potion": [
-  250933
- ],
- "Spellblasting Potion": [
-  250934
- ],
- "Greater Spellblasting Potion": [
-  250935
- ],
- "Superior Spellblasting Potion": [
-  250936
- ],
- "Major Spellblasting Potion": [
-  250937
- ],
- "Minor Mender's Potion": [
-  250944
- ],
- "Lesser Mender's Potion": [
-  250945
- ],
- "Mender's Potion": [
-  250946
- ],
- "Greater Mender's Potion": [
-  250947
- ],
- "Superior Mender's Potion": [
-  250948
- ],
- "Major Mender's Potion": [
-  250949
- ],
- "Lesser Stoneshield Potion": [
-  4623
- ],
- "Greater Stoneshield Potion": [
-  13455
- ],
- "Potion of Beast Slaying": [
-  250955
- ],
- "Potion of Demon Slaying": [
-  9224
- ],
- "Potion of Elemental Purging": [
-  250954
- ],
- "Holy Protection Potion": [
-  6051
- ],
- "Shadow Protection Potion": [
-  6048
- ],
- "Fire Protection Potion": [
-  6049
- ],
- "Frost Protection Potion": [
-  6050
- ],
- "Nature Protection Potion": [
-  6052
- ],
- "Greater Frost Protection Potion": [
-  13456
- ],
- "Greater Fire Protection Potion": [
-  13457
- ],
- "Greater Arcane Protection Potion": [
-  13461
- ],
- "Greater Shadow Protection Potion": [
-  13459
- ],
- "Greater Nature Protection Potion": [
-  13458
- ],
- "Minor Magic Resistance Potion": [
-  3384
- ],
- "Magic Resistance Potion": [
-  9036
- ],
- "Swiftness Potion": [
-  2459,
-  287975,
-  288898
- ],
- "Free Action Potion": [
-  5634,
-  287976
- ],
- "Restorative Potion": [
-  9030
- ],
- "Limited Invulnerability Potion": [
-  3387
- ],
- "Living Action Potion": [
-  20008
- ],
- "Draught of Water Breathing": [
-  5996
- ],
- "Swim Speed Potion": [
-  6372
- ],
- "Lesser Invisibility Potion": [
-  3823
- ],
- "Draught of Water Walking": [
-  8827
- ],
- "Draught of Detect Lesser Invisibility": [
-  3828
- ],
- "Catseye Draught": [
-  10592
- ],
- "Draught of Greater Water Breathing": [
-  18294
- ],
- "Draught of Detect Undead": [
-  9154
- ],
- "Invisibility Potion": [
-  9172,
-  217693
- ],
- "Draught of Detect Demon": [
-  9233
- ],
- "Potion of Predatory Senses": [
-  250327
- ],
- "Thistle Tea": [
-  7676
- ],
- "Dark Rune": [
-  20520
- ],
- "Scroll of Rat Familiar": [
-  275069
- ],
- "Scroll of Frog Familiar": [
-  277483
- ],
- "Scroll of Cat Familiar": [
-  277493
- ],
- "Scroll of Imbue Lesser Flame": [
-  274947
- ],
- "Scroll of Imbue Flame": [
-  277497
- ],
- "Scroll of Imbue Greater Flame": [
-  277500
- ],
- "Scroll of Imbue Striking": [
-  277486
- ],
- "Scroll of Imbue Accuracy": [
-  277494
- ],
- "Scroll of Imbue Precision": [
-  277502
- ],
- "Scroll of Imbue Frost": [
-  277485
- ],
- "Scroll of Imbue Greater Frost": [
-  277501
- ],
- "Scroll of Imbue Quickening": [
-  277495
- ],
- "Scroll of Imbue Manablade": [
-  277498
- ],
- "Scroll of Imbue Baleflame": [
-  277487
- ],
- "Scroll of Imbue Balefrost": [
-  277496
- ],
- "Scroll of Imbue Chillknife": [
-  275067
- ],
- "Scroll of Imbue Iceknife": [
-  277488
- ],
- "Scroll of Imbue Spark": [
-  277489
- ],
- "Scroll of Strength": [
-  954
- ],
- "Scroll of Strength II": [
-  2289
- ],
- "Scroll of Strength III": [
-  4426
- ],
- "Scroll of Strength IV": [
-  10310
- ],
- "Scroll of Agility": [
-  3012
- ],
- "Scroll of Agility II": [
-  1477
- ],
- "Scroll of Agility III": [
-  4425
- ],
- "Scroll of Agility IV": [
-  10309
- ],
- "Scroll of Intellect": [
-  955
- ],
- "Scroll of Intellect II": [
-  2290
- ],
- "Scroll of Intellect III": [
-  4419
- ],
- "Scroll of Intellect IV": [
-  10308
- ],
- "Scroll of Spirit": [
-  1181
- ],
- "Scroll of Spirit II": [
-  1712
- ],
- "Scroll of Spirit III": [
-  4424
- ],
- "Scroll of Spirit IV": [
-  10306
- ],
- "Scroll of Protection": [
-  3013
- ],
- "Scroll of Protection II": [
-  1478
- ],
- "Scroll of Protection III": [
-  4421
- ],
- "Scroll of Protection IV": [
-  10305
- ],
- "Scroll of Stamina": [
-  1180
- ],
- "Scroll of Stamina II": [
-  1711
- ],
- "Scroll of Stamina III": [
-  4422
- ],
- "Scroll of Stamina IV": [
-  10307
- ],
- "Rough Arrow": [
-  2512
- ],
- "Light Shot": [
-  2516
- ],
- "Sharp Arrow": [
-  2515
- ],
- "Heavy Shot": [
-  2519
- ],
- "Razor Arrow": [
-  3030
- ],
- "Solid Shot": [
-  3033
- ],
- "Jagged Arrow": [
-  11285
- ],
- "Accurate Slugs": [
-  11284
- ],
- "Thorium Headed Arrow": [
-  18042
- ],
- "Thorium Shells": [
-  15997
- ],
- "Swiftfeather Arrow": [
-  274387
- ],
- "Swiftstrike Shot": [
-  274388
- ],
- "Lodestone": [
-  279960
- ],
- "Sharpening Wheel": [
-  279944
- ],
- "Camp Chair": [
-  279979
- ],
- "Mana Well": [
-  279956
- ],
- "Fish Bowl": [
-  279967
- ],
- "First Aid Kit": [
-  279968
- ],
- "Enchanted Lute": [
-  279976
- ],
- "Incense Candle": [
-  279962
- ],
- "Faction Banner": [
-  279972,
-  279973
- ],
- "Camp Tent": [
-  279978
- ],
- "Smoked Bear Meat": [
-  6890
- ],
- "Spiced Wolf Meat": [
-  2680
- ],
- "Strider Stew": [
-  5477
- ],
- "Boiled Clams": [
-  5525
- ],
- "Venomous Smoothie": [
-  249871
- ],
- "Dry Pork Ribs": [
-  2687
- ],
- "Coyote Steak": [
-  2684
- ],
- "Twice-Spiced Raptor Slice": [
-  250077
- ],
- "Crispy Lizard Tail": [
-  5479
- ],
- "Slimy Smoothie": [
-  249872
- ],
- "Lean Venison": [
-  5480
- ],
- "Hot Lion Chops": [
-  3727
- ],
- "Roast Raptor": [
-  12210
- ],
- "Goblin Deviled Clams": [
-  5527
- ],
- "Mrrggl Smrrthle": [
-  249873
- ],
- "Plain Ol' Paletusk": [
-  274976
- ],
- "Hot Wolf Ribs": [
-  13851
- ],
- "Barbecued Buzzard Wing": [
-  4457
- ],
- "Giant Clam Scorcho": [
-  6038
- ],
- "Calcified Smoothie": [
-  249874
- ],
- "Savory Stag Sliders": [
-  250065
- ],
- "Tender Wolf Steak": [
-  18045,
-  287973
- ],
- "Runn Tum Tuber Surprise": [
-  18254
- ],
- "Undermine Clam Chowder": [
-  16766
- ],
- "Spicy Smoothie": [
-  249875
- ],
- "Bear Bruscitti": [
-  250070
- ],
- "Flank au Poivre": [
-  250069
- ],
- "Bat Hachee": [
-  250067
- ],
- "Clam Linguine": [
-  250081
- ],
- "Wicked Smoothie": [
-  249876
- ],
- "Clamlette Surprise": [
-  16971
- ],
- "Enriched Manna Biscuit": [
-  13724
- ],
- "Grilled Squid": [
-  13928,
-  287974
- ],
- "Plated Armorfish": [
-  286152
- ],
- "Basic Campfire Kit": [
-  279981
- ],
- "Hi-Impact Mithril Slugs": [
-  10512
- ],
- "Mithril Gyro-Shot": [
-  10513
- ]
+ "Slitherskin Mackerel": [787],
+ "Longjaw Mud Snapper": [4592],
+ "Smoked Sagefish": [21072],
+ "Mithril Head Trout": [8364],
+ "Briny Seafood Stew": [274971],
+ "Spotted Yellowtail": [6887],
+ "Poached Sunscale Salmon": [13932],
+ "Lobster Stew": [13933],
+ "Peace Tea": [249865],
+ "Royal Tea": [249866],
+ "Root Tea": [249867],
+ "Triage Tea": [249868],
+ "Sunny Tea": [249869],
+ "Sage's Tea": [249870],
+ "Dragonbreath Chili": [12217],
+ "Refreshing Spring Water": [159, 18005],
+ "Ice Cold Milk": [1179],
+ "Melon Juice": [1205],
+ "Sweet Nectar": [1708],
+ "Moonberry Juice": [1645],
+ "Morning Glory Dew": [8766, 287964],
+ "Linen Bandage": [1251],
+ "Heavy Linen Bandage": [2581],
+ "Wool Bandage": [3530],
+ "Heavy Wool Bandage": [3531],
+ "Silk Bandage": [6450],
+ "Heavy Silk Bandage": [6451],
+ "Mageweave Bandage": [8544],
+ "Heavy Mageweave Bandage": [8545],
+ "Runecloth Bandage": [14529],
+ "Heavy Runecloth Bandage": [14530],
+ "Minor Healing Potion": [118, 287966],
+ "Lesser Healing Potion": [858, 287967],
+ "Healing Potion": [929],
+ "Greater Healing Potion": [1710, 223914, 287977],
+ "Superior Healing Potion": [3928, 288896],
+ "Major Healing Potion": [13446, 223913],
+ "Minor Mana Potion": [2455, 287968],
+ "Lesser Mana Potion": [3385, 287969],
+ "Mana Potion": [3827],
+ "Greater Mana Potion": [6149],
+ "Superior Mana Potion": [13443, 288897],
+ "Major Mana Potion": [13444],
+ "Minor Troll's Blood Elixir": [3382],
+ "Lesser Troll's Blood Elixir": [3388],
+ "Troll's Blood Elixir": [3826],
+ "Major Troll's Blood Elixir": [20004],
+ "Minor Mageblood Elixir": [250339],
+ "Lesser Mageblood Elixir": [250340],
+ "Mageblood Elixir": [20007],
+ "Greater Mageblood Elixir": [250341],
+ "Elixir of Minor Strength": [2454],
+ "Elixir of Ogre Strength": [3391],
+ "Elixir of Strength": [250349],
+ "Elixir of Greater Strength": [9206],
+ "Elixir of Minor Agility": [2457],
+ "Elixir of Lesser Agility": [3390],
+ "Elixir of Agility": [8949],
+ "Elixir of Greater Agility": [9187],
+ "Elixir of the Mongoose": [13452],
+ "Elixir of Minor Force": [247755],
+ "Minor Arcane Elixir": [247754],
+ "Lesser Arcane Elixir": [217398, 250342],
+ "Arcane Elixir": [9155],
+ "Greater Arcane Elixir": [13454],
+ "Elixir of Fire Power": [6373],
+ "Elixir of Frost Power": [17708],
+ "Elixir of Shadow Power": [9264],
+ "Elixir of Holy Power": [21546],
+ "Elixir of Nature Power": [250343],
+ "Minor Cleric's Elixir": [250330],
+ "Lesser Cleric's Elixir": [250331],
+ "Cleric's Elixir": [250332],
+ "Greater Cleric's Elixir": [250333],
+ "Elixir of Minor Fortitude": [2458],
+ "Elixir of Lesser Fortitude": [3825],
+ "Elixir of Fortitude": [250334],
+ "Elixir of Greater Fortitude": [250335],
+ "Elixir of Minor Defense": [5997],
+ "Elixir of Lesser Defense": [3389],
+ "Elixir of Defense": [8951],
+ "Elixir of Greater Defense": [13445],
+ "Elixir of Wisdom": [3383],
+ "Elixir of Lesser Intellect": [250353],
+ "Elixir of Greater Intellect": [9179],
+ "Elixir of Intellect": [250354],
+ "Elixir of Minor Spirit": [250344],
+ "Elixir of Lesser Spirit": [250345],
+ "Elixir of Spirit": [250346],
+ "Elixir of Greater Spirit": [250347],
+ "Elixir of the Sages": [13447],
+ "Elixir of Brute Force": [13453],
+ "Elixir of the Grizzly": [250351],
+ "Elixir of the Owl": [250337],
+ "Elixir of the Whale": [250348],
+ "Elixir of Sages": [250338],
+ "Elixir of Cunning": [250328],
+ "Elixir of Ferocity": [250350],
+ "Winterfall Firewater": [12820],
+ "Distilled Firewater": [246948],
+ "Elixir of Giant Growth": [6662],
+ "Gift of Arthas": [9088],
+ "Elixir of Wicked Regeneration": [250336],
+ "Elixir of the Phalanx": [250329],
+ "Flask of the Titans": [13510],
+ "Flask of Distilled Wisdom": [13511],
+ "Flask of Supreme Power": [13512],
+ "Flask of Chromatic Resistance": [13513],
+ "Flask of Natural Aggression": [274274],
+ "Flask of Natural Accuracy": [274273],
+ "Flask of Natural Precision": [274275],
+ "Flask of Natural Swiftness": [274276],
+ "Rough Sharpening Stone": [2862, 287978],
+ "Rough Weightstone": [3239],
+ "Coarse Sharpening Stone": [2863],
+ "Coarse Weightstone": [3240],
+ "Heavy Sharpening Stone": [2871],
+ "Heavy Weightstone": [3241],
+ "Solid Sharpening Stone": [7964],
+ "Solid Weightstone": [7965],
+ "Dense Sharpening Stone": [12404],
+ "Dense Weightstone": [12643],
+ "Elemental Sharpening Stone": [18262, 287980],
+ "Shadow Oil": [3824],
+ "Frost Oil": [3829],
+ "Minor Wizard Oil": [20744],
+ "Lesser Wizard Oil": [20746, 287979],
+ "Wizard Oil": [20750],
+ "Brilliant Wizard Oil": [20749],
+ "Minor Mana Oil": [20745],
+ "Lesser Mana Oil": [20747],
+ "Brilliant Mana Oil": [20748],
+ "Rage Potion": [5631],
+ "Great Rage Potion": [5633],
+ "Mighty Rage Potion": [13442],
+ "Minor Frenzy Potion": [250938],
+ "Lesser Frenzy Potion": [250939],
+ "Frenzy Potion": [250940],
+ "Greater Frenzy Potion": [250941],
+ "Superior Frenzy Potion": [250942],
+ "Major Frenzy Potion": [250943],
+ "Minor Spellblasting Potion": [250932],
+ "Lesser Spellblasting Potion": [250933],
+ "Spellblasting Potion": [250934],
+ "Greater Spellblasting Potion": [250935],
+ "Superior Spellblasting Potion": [250936],
+ "Major Spellblasting Potion": [250937],
+ "Minor Mender's Potion": [250944],
+ "Lesser Mender's Potion": [250945],
+ "Mender's Potion": [250946],
+ "Greater Mender's Potion": [250947],
+ "Superior Mender's Potion": [250948],
+ "Major Mender's Potion": [250949],
+ "Lesser Stoneshield Potion": [4623],
+ "Greater Stoneshield Potion": [13455],
+ "Potion of Beast Slaying": [250955],
+ "Potion of Demon Slaying": [9224],
+ "Potion of Elemental Purging": [250954],
+ "Holy Protection Potion": [6051],
+ "Shadow Protection Potion": [6048],
+ "Fire Protection Potion": [6049],
+ "Frost Protection Potion": [6050],
+ "Nature Protection Potion": [6052],
+ "Greater Frost Protection Potion": [13456],
+ "Greater Fire Protection Potion": [13457],
+ "Greater Arcane Protection Potion": [13461],
+ "Greater Shadow Protection Potion": [13459],
+ "Greater Nature Protection Potion": [13458],
+ "Minor Magic Resistance Potion": [3384],
+ "Magic Resistance Potion": [9036],
+ "Swiftness Potion": [2459, 287975, 288898],
+ "Free Action Potion": [5634, 287976],
+ "Restorative Potion": [9030],
+ "Limited Invulnerability Potion": [3387],
+ "Living Action Potion": [20008],
+ "Draught of Water Breathing": [5996],
+ "Swim Speed Potion": [6372],
+ "Lesser Invisibility Potion": [3823],
+ "Draught of Water Walking": [8827],
+ "Draught of Detect Lesser Invisibility": [3828],
+ "Catseye Draught": [10592],
+ "Draught of Greater Water Breathing": [18294],
+ "Draught of Detect Undead": [9154],
+ "Invisibility Potion": [9172, 217693],
+ "Draught of Detect Demon": [9233],
+ "Potion of Predatory Senses": [250327],
+ "Thistle Tea": [7676],
+ "Dark Rune": [20520],
+ "Scroll of Rat Familiar": [275069],
+ "Scroll of Frog Familiar": [277483],
+ "Scroll of Cat Familiar": [277493],
+ "Scroll of Imbue Lesser Flame": [274947],
+ "Scroll of Imbue Flame": [277497],
+ "Scroll of Imbue Greater Flame": [277500],
+ "Scroll of Imbue Striking": [277486],
+ "Scroll of Imbue Accuracy": [277494],
+ "Scroll of Imbue Precision": [277502],
+ "Scroll of Imbue Frost": [277485],
+ "Scroll of Imbue Greater Frost": [277501],
+ "Scroll of Imbue Quickening": [277495],
+ "Scroll of Imbue Manablade": [277498],
+ "Scroll of Imbue Baleflame": [277487],
+ "Scroll of Imbue Balefrost": [277496],
+ "Scroll of Imbue Chillknife": [275067],
+ "Scroll of Imbue Iceknife": [277488],
+ "Scroll of Imbue Spark": [277489],
+ "Scroll of Strength": [954],
+ "Scroll of Strength II": [2289],
+ "Scroll of Strength III": [4426],
+ "Scroll of Strength IV": [10310],
+ "Scroll of Agility": [3012],
+ "Scroll of Agility II": [1477],
+ "Scroll of Agility III": [4425],
+ "Scroll of Agility IV": [10309],
+ "Scroll of Intellect": [955],
+ "Scroll of Intellect II": [2290],
+ "Scroll of Intellect III": [4419],
+ "Scroll of Intellect IV": [10308],
+ "Scroll of Spirit": [1181],
+ "Scroll of Spirit II": [1712],
+ "Scroll of Spirit III": [4424],
+ "Scroll of Spirit IV": [10306],
+ "Scroll of Protection": [3013],
+ "Scroll of Protection II": [1478],
+ "Scroll of Protection III": [4421],
+ "Scroll of Protection IV": [10305],
+ "Scroll of Stamina": [1180],
+ "Scroll of Stamina II": [1711],
+ "Scroll of Stamina III": [4422],
+ "Scroll of Stamina IV": [10307],
+ "Rough Arrow": [2512],
+ "Light Shot": [2516],
+ "Sharp Arrow": [2515],
+ "Heavy Shot": [2519],
+ "Razor Arrow": [3030],
+ "Solid Shot": [3033],
+ "Jagged Arrow": [11285],
+ "Accurate Slugs": [11284],
+ "Thorium Headed Arrow": [18042],
+ "Thorium Shells": [15997],
+ "Swiftfeather Arrow": [274387],
+ "Swiftstrike Shot": [274388],
+ "Lodestone": [279960],
+ "Sharpening Wheel": [279944],
+ "Camp Chair": [279979],
+ "Mana Well": [279956],
+ "Fish Bowl": [279967],
+ "First Aid Kit": [279968],
+ "Enchanted Lute": [279976],
+ "Incense Candle": [279962],
+ "Faction Banner": [279972, 279973],
+ "Camp Tent": [279978],
+ "Smoked Bear Meat": [6890],
+ "Spiced Wolf Meat": [2680],
+ "Strider Stew": [5477],
+ "Boiled Clams": [5525],
+ "Venomous Smoothie": [249871],
+ "Dry Pork Ribs": [2687],
+ "Coyote Steak": [2684],
+ "Twice-Spiced Raptor Slice": [250077],
+ "Crispy Lizard Tail": [5479],
+ "Slimy Smoothie": [249872],
+ "Lean Venison": [5480],
+ "Hot Lion Chops": [3727],
+ "Roast Raptor": [12210],
+ "Goblin Deviled Clams": [5527],
+ "Mrrggl Smrrthle": [249873],
+ "Plain Ol' Paletusk": [274976],
+ "Hot Wolf Ribs": [13851],
+ "Barbecued Buzzard Wing": [4457],
+ "Giant Clam Scorcho": [6038],
+ "Calcified Smoothie": [249874],
+ "Savory Stag Sliders": [250065],
+ "Tender Wolf Steak": [18045, 287973],
+ "Runn Tum Tuber Surprise": [18254],
+ "Undermine Clam Chowder": [16766],
+ "Spicy Smoothie": [249875],
+ "Bear Bruscitti": [250070],
+ "Flank au Poivre": [250069],
+ "Bat Hachee": [250067],
+ "Clam Linguine": [250081],
+ "Wicked Smoothie": [249876],
+ "Clamlette Surprise": [16971],
+ "Enriched Manna Biscuit": [13724],
+ "Grilled Squid": [13928, 287974],
+ "Plated Armorfish": [286152],
+ "Basic Campfire Kit": [279981],
+ "Hi-Impact Mithril Slugs": [10512],
+ "Mithril Gyro-Shot": [10513],
+ "Tough Jerky": [117],
+ "Dalaran Sharp": [414],
+ "Dwarven Mild": [422],
+ "Goretusk Liver Pie": [724],
+ "Westfall Stew": [733],
+ "Healing Herb": [961],
+ "Seasoned Wolf Kabob": [1017],
+ "Full Moonshine": [1072],
+ "Redridge Goulash": [1082],
+ "Conjured Bread": [1113],
+ "Conjured Rye": [1114],
+ "Bottled Spirits": [1119],
+ "Oil of Olaf": [1177],
+ "Explosive Rocket": [1178],
+ "Sauteed Sunfish": [1326],
+ "Cracked Skull Mortar": [1352],
+ "Magic Candle": [1399],
+ "Swiftfeather Token": [1400],
+ "Green Tea Leaf": [1401],
+ "Brimstone": [1402],
+ "Potion of Fervor": [1450],
+ "Conjured Pumpernickel": [1487],
+ "Crystal Basilisk Spine": [1703],
+ "Stormwind Brie": [1707],
+ "Cleansing Water": [1851],
+ "Darnassian Bleu": [2070],
+ "Magic Dust": [2091],
+ "Conjured Purified Water": [2136],
+ "Haunch of Meat": [2287],
+ "Conjured Fresh Water": [2288],
+ "Light Armor Kit": [2304],
+ "Medium Armor Kit": [2313],
+ "Minor Rejuvenation Potion": [2456],
+ "Flask of Stormwind Tawny": [2593],
+ "Flagon of Dwarven Honeymead": [2594],
+ "Jug of Badlands Bourbon": [2595],
+ "Skin of Dwarven Stout": [2596],
+ "Jungle Remedy": [2633],
+ "Charred Wolf Meat": [2679],
+ "Roasted Boar Meat": [2681],
+ "Cooked Crab Claw": [2682],
+ "Crab Cake": [2683],
+ "Succulent Pork Ribs": [2685],
+ "Thunder Ale": [2686],
+ "Bottle of Dalaran Noir": [2723],
+ "Beer Basted Boar Ribs": [2888],
+ "Rhapsody Malt": [2894],
+ "Creeping Anguish": [2896],
+ "Creeping Torment": [2927],
+ "Elven Arrow": [3043],
+ "Mug of Shimmer Stout": [3087],
+ "Blood Sausage": [3220],
+ "Potion of Poison Cleansing": [3386],
+ "Senggin Root": [3448],
+ "Feathered Arrow": [3464],
+ "Exploding Shot": [3465],
+ "Crocolisk Steak": [3662],
+ "Murloc Fin Soup": [3663],
+ "Crocolisk Gumbo": [3664],
+ "Curiously Tasty Omelet": [3665],
+ "Gooey Spider Cake": [3666],
+ "Southshore Stout": [3703],
+ "Big Bear Steak": [3726],
+ "Tasty Lion Steak": [3728],
+ "Soothing Turtle Bisque": [3729],
+ "Rune of Opening": [3745],
+ "Mutton Chop": [3770],
+ "Wild Hog Shank": [3771],
+ "Conjured Spring Water": [3772],
+ "Fine Aged Cheddar": [3927],
+ "Heavy Armor Kit": [4265],
+ "Rough Dynamite": [4358],
+ "Rough Copper Bomb": [4360],
+ "Coarse Dynamite": [4365],
+ "Target Dummy": [4366],
+ "Small Seaforium Charge": [4367],
+ "Large Copper Bomb": [4370],
+ "Small Bronze Bomb": [4374],
+ "Flame Deflector": [4376],
+ "Heavy Dynamite": [4378],
+ "Big Bronze Bomb": [4380],
+ "Explosive Sheep": [4384],
+ "Ice Deflector": [4386],
+ "Discombobulator Ray": [4388],
+ "Iron Grenade": [4390],
+ "Compact Harvest Reaper Kit": [4391],
+ "Advanced Target Dummy": [4392],
+ "Big Iron Bomb": [4394],
+ "Goblin Land Mine": [4395],
+ "Large Seaforium Charge": [4398],
+ "Portable Bronze Mortar": [4403],
+ "Crude Scope": [4405],
+ "Standard Scope": [4406],
+ "Accurate Scope": [4407],
+ "Burning Charm": [4479],
+ "Thundering Charm": [4480],
+ "Cresting Charm": [4481],
+ "Shiny Red Apple": [4536],
+ "Tel'Abim Banana": [4537],
+ "Snapvine Watermelon": [4538],
+ "Goldenbark Apple": [4539],
+ "Tough Hunk of Bread": [4540],
+ "Freshly Baked Bread": [4541],
+ "Moist Cornbread": [4542],
+ "Mulgore Spice Bread": [4544],
+ "Bristle Whisker Catfish": [4593],
+ "Rockscale Cod": [4594],
+ "Junglevine Wine": [4595],
+ "Minor Discolored Healing Potion": [4596],
+ "Cured Ham Steak": [4599],
+ "Cherry Grog": [4600],
+ "Soft Banana Bread": [4601],
+ "Moon Harvest Pumpkin": [4602],
+ "Raw Spotted Yellowtail": [4603],
+ "Forest Mushroom Cap": [4604],
+ "Red-speckled Mushroom": [4605],
+ "Spongy Morel": [4606],
+ "Delicious Cave Mold": [4607],
+ "Raw Black Truffle": [4608],
+ "Enchanted Sea Kelp": [4639],
+ "Small Pumpkin": [4656],
+ "Enchanted Water": [4791],
+ "Flash Bomb": [4852],
+ "Flash Pellet": [4960],
+ "Fertile Bulb": [5013],
+ "Red Ribboned Wrapping Paper": [5042],
+ "Blue Ribboned Wrapping Paper": [5048, 17303],
+ "Unconscious Dig Rat": [5052],
+ "Ripe Watermelon": [5057],
+ "Fissure Plant": [5066],
+ "Rainbow Fin Albacore": [5095],
+ "Sunscale Feather": [5165],
+ "Sprouted Frond": [5205],
+ "Bogling Root": [5206],
+ "Watered-down Beer": [5265],
+ "Raptor Punch": [5342],
+ "Conjured Muffin": [5349],
+ "Conjured Water": [5350],
+ "Kaldorei Spider Kabob": [5472],
+ "Scorpid Surprise": [5473],
+ "Roasted Kodo Meat": [5474],
+ "Fillet of Frenzy": [5476],
+ "Dig Rat Stew": [5478],
+ "Ornate Spyglass": [5507],
+ "Healthstone": [5509, 19008, 19009],
+ "Greater Healthstone": [5510, 19010, 19011],
+ "Lesser Healthstone": [5511, 19006, 19007],
+ "Minor Healthstone": [5512, 19004, 19005],
+ "Clam Chowder": [5526],
+ "Smooth Pebble": [5568],
+ "Cowardly Flight Potion": [5632],
+ "Instant Toxin": [5654],
+ "Red Fireworks Rocket": [5740],
+ "Poisonous Mushroom": [5823],
+ "Flank of Meat": [5845],
+ "Party Grenade": [5859],
+ "Super Snuff": [5878],
+ "Steel Weapon Chain": [6041],
+ "Iron Shield Spike": [6042],
+ "Iron Counterweight": [6043],
+ "Unlit Poor Torch": [6183],
+ "Raw Longjaw Mud Snapper": [6289],
+ "Brilliant Smallfish": [6290],
+ "Raw Brilliant Smallfish": [6291],
+ "Sickly Looking Fish": [6299],
+ "Raw Slitherskin Mackerel": [6303],
+ "Raw Bristle Whisker Catfish": [6308],
+ "Loch Frenzy Delight": [6316],
+ "Raw Loch Frenzy": [6317],
+ "Raw Rainbow Fin Albacore": [6361],
+ "Raw Rockscale Cod": [6362],
+ "Anti-Venom": [6452],
+ "Strong Anti-Venom": [6453],
+ "Oil Covered Fish": [6458],
+ "Deviate Fish": [6522],
+ "Shiny Bauble": [6529],
+ "Nightcrawlers": [6530],
+ "Bright Baubles": [6532],
+ "Aquadynamic Fish Attractor": [6533],
+ "Savory Deviate Delight": [6657],
+ "Ez-Thro Dynamite": [6714],
+ "Frog Leg Stew": [6807],
+ "Aquadynamic Fish Lens": [6811],
+ "Herb Baked Egg": [6888],
+ "Leg Meat": [7097],
+ "Tigule's Strawberry Ice Cream": [7228],
+ "Flesh Eating Worm": [7307],
+ "Gni'kiv Medallion": [7740],
+ "The Shaft of Tsol": [7741],
+ "Lollipop": [7806],
+ "Candy Bar": [7807],
+ "Chocolate Square": [7808],
+ "Mithril Shield Spike": [7967],
+ "Mithril Spurs": [7969],
+ "Crafted Light Shot": [8067],
+ "Crafted Heavy Shot": [8068],
+ "Crafted Solid Shot": [8069],
+ "Conjured Sourdough": [8075],
+ "Conjured Sweet Roll": [8076],
+ "Conjured Mineral Water": [8077],
+ "Conjured Sparkling Water": [8078],
+ "Conjured Crystal Water": [8079],
+ "Thick Armor Kit": [8173],
+ "Scooby Snack": [8243],
+ "Raw Mithril Head Trout": [8365],
+ "Executioner's Key": [8444],
+ "Weegli's Barrel": [8493],
+ "Underwater Mushroom Cap": [8543],
+ "Powerful Smelling Salts": [8546],
+ "Alterac Swiss": [8932],
+ "Dried King Bolete": [8948],
+ "Homemade Cherry Pie": [8950],
+ "Roasted Quail": [8952],
+ "Deep Fried Plantains": [8953],
+ "Oil of Immolation": [8956],
+ "Spinefin Halibut": [8957],
+ "Raw Spinefin Halibut": [8959],
+ "Wildvine Potion": [9144],
+ "Draught of Dream Vision": [9197],
+ "Upper Map Fragment": [9251],
+ "Lower Map Fragment": [9252],
+ "Middle Map Fragment": [9253],
+ "Volatile Rum": [9260],
+ "Blue Firework": [9312, 288336],
+ "Green Firework": [9313, 288337],
+ "Red Streaks Firework": [9314, 288339],
+ "Yellow Rose Firework": [9315, 288340],
+ "Red, White and Blue Firework": [9317],
+ "Red Firework": [9318, 288338],
+ "Cuergo's Gold": [9360],
+ "Cuergo's Gold with Worm": [9361],
+ "Precision Arrow": [9399],
+ "Major Healthstone": [9421, 19012, 19013],
+ "Bubbling Water": [9451],
+ "Grilled King Crawler Legs": [9681],
+ "Broken Blade of Heroes": [9719],
+ "Solid Dynamite": [10507],
+ "Mithril Frag Bomb": [10514],
+ "Deadly Scope": [10546],
+ "Sniper Scope": [10548],
+ "Hi-Explosive Bomb": [10562],
+ "Explosive Arrow": [10579],
+ "Goblin \"Boom\" Box": [10580],
+ "The Big One": [10586],
+ "Goblin Sapper Charge": [10646],
+ "Mobile Alarm": [10719],
+ "Goldthorn Tea": [10841],
+ "Special Chicken Feed": [11109],
+ "Dark Iron Ale Mug": [11325],
+ "Mixed Berries": [11415],
+ "Grim Guzzler Boar": [11444],
+ "Cactus Apple Surprise": [11584],
+ "Mechanical Repair Kit": [11590],
+ "Rockshard Pellets": [11630],
+ "Wizbang's Special Brew": [11846],
+ "Shadowforge Torch": [11885],
+ "Dark Dwarven Lager": [12003],
+ "Dreamless Sleep Potion": [12190],
+ "Lean Wolf Steak": [12209],
+ "Spiced Wolf Ribs": [12211],
+ "Jungle Stew": [12212],
+ "Carrion Surprise": [12213],
+ "Mystery Stew": [12214],
+ "Heavy Kodo Stew": [12215],
+ "Spiced Chili Crab": [12216],
+ "Monster Omelet": [12218],
+ "Crispy Bat Wing": [12224],
+ "Darkshore Grouper": [12238],
+ "Draco-Incarcinatrix 900": [12284],
+ "Eggscilloscope Prototype": [12286],
+ "Immature Venom Sac": [12586],
+ "Thorium Shield Spike": [12645],
+ "Un'Goro Etherfruit": [12763],
+ "Pet Fish": [13342],
+ "Pet Stone": [13343],
+ "Wrapped Gift": [13367],
+ "Greater Holy Protection Potion": [13460],
+ "Purification Potion": [13462],
+ "Flask of Petrification": [13506],
+ "Bloodbelly Fish": [13546],
+ "Raw Glossy Mightfish": [13754],
+ "Raw Winter Squid": [13755],
+ "Raw Summer Bass": [13756],
+ "Raw Redgill": [13758],
+ "Raw Nightfin Snapper": [13759],
+ "Raw Sunscale Salmon": [13760],
+ "Darkclaw Lobster": [13888],
+ "Raw Whitescale Salmon": [13889],
+ "Large Raw Mightfish": [13893],
+ "Cooked Glossy Mightfish": [13927],
+ "Hot Smoked Bass": [13929],
+ "Filet of Redgill": [13930],
+ "Nightfin Soup": [13931],
+ "Mightfish Steak": [13934],
+ "Baked Salmon": [13935],
+ "Rugged Armor Kit": [15564],
+ "Salt Shaker": [15846],
+ "Silver Skeleton Key": [15869],
+ "Golden Skeleton Key": [15870],
+ "Truesilver Skeleton Key": [15871],
+ "Arcanite Skeleton Key": [15872],
+ "Thorium Grenade": [15993],
+ "Dark Iron Bomb": [16005],
+ "Masterwork Target Dummy": [16023],
+ "Arcane Bomb": [16040],
+ "Bean Soup": [16166],
+ "Versicolor Treat": [16167],
+ "Heaven Peach": [16168],
+ "Wild Ricecake": [16169],
+ "Steamed Mandu": [16170],
+ "Shinsollo": [16171],
+ "Shredder Operating Manual - Page 1": [16645],
+ "Shredder Operating Manual - Page 2": [16646],
+ "Shredder Operating Manual - Page 3": [16647],
+ "Shredder Operating Manual - Page 4": [16648],
+ "Shredder Operating Manual - Page 5": [16649],
+ "Shredder Operating Manual - Page 6": [16650],
+ "Shredder Operating Manual - Page 7": [16651],
+ "Shredder Operating Manual - Page 8": [16652],
+ "Shredder Operating Manual - Page 9": [16653],
+ "Shredder Operating Manual - Page 10": [16654],
+ "Shredder Operating Manual - Page 11": [16655],
+ "Shredder Operating Manual - Page 12": [16656],
+ "Deeprun Rat Kabob": [17119],
+ "Holiday Spirits": [17196],
+ "Gingerbread Cookie": [17197],
+ "Egg Nog": [17198],
+ "Bad Egg Nog": [17199],
+ "Snowball": [17202],
+ "Spider Sausage": [17222],
+ "Green Ribboned Wrapping Paper": [17304],
+ "Purple Ribboned Wrapping Paper": [17307],
+ "Candy Cane": [17344],
+ "Syndicate Man Tracker (MURP)": [17347],
+ "Greatfather's Winter Ale": [17402],
+ "Steamwheedle Fizzy Spirits": [17403],
+ "Blended Bean Brew": [17404],
+ "Green Garden Tea": [17405],
+ "Holiday Cheesewheel": [17406],
+ "Graccu's Homemade Meat Pie": [17407],
+ "Spicy Beefstick": [17408],
+ "Snowmaster 9000": [17716],
+ "Razorlash Root": [17747],
+ "Field Repair Bot 74A": [18232],
+ "Core Armor Kit": [18251],
+ "Major Rejuvenation Potion": [18253],
+ "Runn Tum Tuber": [18255],
+ "Gordok Ogre Suit": [18258],
+ "Biznicks 247x128 Accurascope": [18283],
+ "Evermurky": [18287],
+ "Molasses Firewater": [18288],
+ "Hyjal Nectar": [18300],
+ "Ez-Thro Dynamite II": [18588],
+ "Powerful Seaforium Charge": [18594],
+ "Moonbrook Riot Taffy": [18632],
+ "Styleen's Sour Suckerpop": [18633],
+ "Bellara's Nutterbar": [18635],
+ "Happy Fun Rock": [18640],
+ "Dense Dynamite": [18641],
+ "Gnomish Alarm-O-Bot": [18645],
+ "World Enlarger": [18660],
+ "Heavy Leather Ball": [18662],
+ "Imp in a Jar": [18688],
+ "Bottom Half of Advanced Armorsmithing: Volume I": [18779],
+ "Top Half of Advanced Armorsmithing: Volume I": [18780],
+ "Bottom Half of Advanced Armorsmithing: Volume II": [18781],
+ "Top Half of Advanced Armorsmithing: Volume II": [18782],
+ "Bottom Half of Advanced Armorsmithing: Volume III": [18783],
+ "Top Half of Advanced Armorsmithing: Volume III": [18784],
+ "Dimensional Ripper - Everlook": [18984],
+ "Ultrasafe Transporter: Gadgetzan": [18986],
+ "Snake Burst Firework": [19026],
+ "Darkmoon Faire Prize Ticket": [19182],
+ "Hourglass Sand": [19183],
+ "Darkmoon Special Reserve": [19221],
+ "Cheap Beer": [19222],
+ "Darkmoon Dog": [19223],
+ "Red Hot Wings": [19224],
+ "Deep Fried Candybar": [19225],
+ "Ace of Beasts": [19227],
+ "Two of Beasts": [19230],
+ "Three of Beasts": [19231],
+ "Four of Beasts": [19232],
+ "Five of Beasts": [19233],
+ "Six of Beasts": [19234],
+ "Seven of Beasts": [19235],
+ "Eight of Beasts": [19236],
+ "Ace of Warlords": [19258],
+ "Two of Warlords": [19259],
+ "Three of Warlords": [19260],
+ "Four of Warlords": [19261],
+ "Five of Warlords": [19262],
+ "Six of Warlords": [19263],
+ "Seven of Warlords": [19264],
+ "Eight of Warlords": [19265],
+ "Ace of Elementals": [19268],
+ "Two of Elementals": [19269],
+ "Three of Elementals": [19270],
+ "Four of Elementals": [19271],
+ "Five of Elementals": [19272],
+ "Six of Elementals": [19273],
+ "Seven of Elementals": [19274],
+ "Eight of Elementals": [19275],
+ "Ace of Portals": [19276],
+ "Two of Portals": [19278],
+ "Three of Portals": [19279],
+ "Four of Portals": [19280],
+ "Five of Portals": [19281],
+ "Six of Portals": [19282],
+ "Seven of Portals": [19283],
+ "Eight of Portals": [19284],
+ "Greater Darkmoon Prize": [19296],
+ "Lesser Darkmoon Prize": [19297],
+ "Minor Darkmoon Prize": [19298],
+ "Fizzy Faire Drink": [19299],
+ "Bottled Winterspring Water": [19300],
+ "Spiced Beef Jerky": [19304],
+ "Pickled Kodo Foot": [19305],
+ "Crunchy Frog": [19306],
+ "Powerful Anti-Venom": [19440],
+ "Red Hakkari Bijou": [19707],
+ "Blue Hakkari Bijou": [19708],
+ "Yellow Hakkari Bijou": [19709],
+ "Orange Hakkari Bijou": [19710],
+ "Green Hakkari Bijou": [19711],
+ "Purple Hakkari Bijou": [19712],
+ "Bronze Hakkari Bijou": [19713],
+ "Silver Hakkari Bijou": [19714],
+ "Gold Hakkari Bijou": [19715],
+ "Punctured Voodoo Doll": [19813, 19814, 19815, 19816, 19817, 19818, 19819, 19820, 19821],
+ "Gurubashi Mojo Madness": [19931],
+ "Mudskunk Lure": [19974],
+ "Greater Dreamless Sleep Potion": [20002],
+ "Heavy Crocolisk Stew": [20074],
+ "Smoked Desert Dumplings": [20452],
+ "Solanian's Scrying Orb": [20470],
+ "Scroll of Scourge Magic": [20471],
+ "Solanian's Journal": [20472],
+ "Soul Gem": [20475],
+ "Scroll: Create Crest of Beckoning": [20518, 20526, 20527, 20528],
+ "Scroll: Create Signet of Beckoning": [20531, 20532, 20533, 20535],
+ "Scroll: Create Scepter of Beckoning": [20540, 20542, 20543, 20544],
+ "Rumsey Rum Light": [20709],
+ "Ornate Spyglass XT": [20834],
+ "Festival of Nian Firework": [20908],
+ "Dirge's Kickin' Chimaerok Chops": [21023],
+ "Darnassus Kimchi Pie": [21030],
+ "Cabbage Kimchi": [21031],
+ "Radish Kimchi": [21033],
+ "Hardpacked Snowball": [21038],
+ "Raw Sagefish": [21071],
+ "Rumsey Rum Dark": [21114],
+ "Rumsey Rum Black Label": [21151],
+ "Raw Greater Sagefish": [21153],
+ "Filled Festive Mug": [21171],
+ "Empty Festive Mug": [21173, 21174],
+ "Sagefish Delight": [21217],
+ "Toasting Goblet": [21267],
+ "Elune Stone": [21536],
+ "Striped Yellowtail": [21552],
+ "Small Red Rocket": [21557],
+ "Small Blue Rocket": [21558],
+ "Small Green Rocket": [21559],
+ "Small Purple Rocket": [21560],
+ "Small White Rocket": [21561],
+ "Small Yellow Rocket": [21562],
+ "Firework Launcher": [21569],
+ "Cluster Launcher": [21570],
+ "Blue Rocket Cluster": [21571],
+ "Green Rocket Cluster": [21574],
+ "Purple Rocket Cluster": [21575],
+ "Red Rocket Cluster": [21576],
+ "White Rocket Cluster": [21577],
+ "Yellow Rocket Cluster": [21578],
+ "Large Blue Rocket": [21589],
+ "Large Green Rocket": [21590],
+ "Large Purple Rocket": [21591],
+ "Large Red Rocket": [21592],
+ "Large White Rocket": [21593],
+ "Large Yellow Rocket": [21595],
+ "Elune's Candle": [21713],
+ "Large Blue Rocket Cluster": [21714],
+ "Large Green Rocket Cluster": [21716],
+ "Large Purple Rocket Cluster": [21717],
+ "Large Red Rocket Cluster": [21718],
+ "Large White Rocket Cluster": [21719],
+ "Large Yellow Rocket Cluster": [21720],
+ "Moonglow": [21721],
+ "Small Rocket Recipes": [21740],
+ "Cluster Rocket Recipes": [21741],
+ "Large Rocket Recipes": [21742],
+ "Large Cluster Rocket Recipes": [21743],
+ "Festival Firecracker": [21747],
+ "Perfume Bottle": [21829],
+ "Cologne Bottle": [21833],
+ "Handmade Woodcraft": [21960],
+ "Pledge of Loyalty: Stormwind": [22117],
+ "Pledge of Loyalty: Ironforge": [22119],
+ "Pledge of Loyalty: Darnassus": [22120],
+ "Pledge of Loyalty: Undercity": [22121],
+ "Pledge of Loyalty: Thunder Bluff": [22122],
+ "Pledge of Loyalty: Orgrimmar": [22123],
+ "Stormwind Gift Collection": [22131],
+ "Ironforge Gift Collection": [22132],
+ "Darnassus Gift Collection": [22133],
+ "Undercity Gift Collection": [22134],
+ "Thunder Bluff Gift Collection": [22135],
+ "Orgrimmar Gift Collection": [22136],
+ "Sentinel's Card": [22140],
+ "Ironforge Guard's Card": [22141],
+ "Grunt's Card": [22142],
+ "Stormwind Guard's Card": [22143],
+ "Bluffwatcher's Card": [22144],
+ "Guardian's Moldy Card": [22145],
+ "Dwarven Homebrew": [22173],
+ "Romantic Poem": [22174],
+ "Freshly Baked Pie": [22175],
+ "Homemade Bread": [22176],
+ "Freshly Picked Flowers": [22177],
+ "Handful of Rose Petals": [22218],
+ "Love Fool": [22261],
+ "Sack of Homemade Bread": [22283],
+ "Bundle of Cards": [22284],
+ "Stormwind Pledge Collection": [22285],
+ "Ironforge Pledge Collection": [22286],
+ "Parcel of Cards": [22287],
+ "Case of Homebrew": [22288],
+ "Stack of Cards": [22289],
+ "Darnassus Pledge Collection": [22290],
+ "Box of Woodcrafts": [22291],
+ "Box of Fresh Pies": [22292],
+ "Package of Cards": [22293],
+ "Orgrimmar Pledge Collection": [22294],
+ "Satchel of Cards": [22295],
+ "Basket of Flowers": [22296],
+ "Thunder Bluff Pledge Collection": [22297],
+ "Book of Romantic Poems": [22298],
+ "Sheaf of Cards": [22299],
+ "Undercity Pledge Collection": [22300],
+ "Winter Kimchi": [22324],
+ "Frozen Rune": [22682],
+ "Steam Tonk Controller": [22728],
+ "Conjured Cinnamon Roll": [22895],
+ "Word of Thawing": [23055],
+ "Summer Gift Package": [23224],
+ "Burning Blossom": [23247],
+ "Diet McWeaksauce": [23578],
+ "The McWeaksauce Classic": [23579],
+ "Crystal Flake Throat Lozenge": [23683],
+ "Crystal Infused Bandage": [23684],
+ "Yesterday's Leftovers": [278569],
+ "Scroll: UPDOG": [213543],
+ "Scroll: TOPAZ YORAK": [213544],
+ "Scroll: SHOOBEEDOOP": [213546],
+ "Scroll: THAW WORDS": [213547],
+ "Scroll of Liminal Passage": [213548],
+ "Scroll of Minor Evocation": [213564],
+ "Wild Leather Armor Kit": [279258],
+ "Sealed Apprentice's Writ": [262887],
+ "Sealed Journeyman's Writ": [262888],
+ "Sealed Expert's Writ": [262889],
+ "Sealed Artisan's Writ": [262890],
+ "Mathystral Amulet Fragment": [279276],
+ "Mathystral Amulet": [279277],
+ "Trapper's Workbench": [279938],
+ "Toxin Study": [279940],
+ "Tanning Rack": [279941],
+ "Sewing Machine": [279945],
+ "Seed Hybridizer": [279947],
+ "Rock Garden": [279948],
+ "Molten Foundry": [279952],
+ "Greenhouse": [279964],
+ "Fishing Rack": [279965],
+ "Fishing Hut": [279966],
+ "Field Guide": [279969],
+ "Fermenter": [279970],
+ "Expert Campfire Kit": [279974],
+ "Iron Oven": [279982],
+ "Arcane Salvager": [279985],
+ "Lesser Discolored Healing Potion": [247239],
+ "Discolored Healing Potion": [247240],
+ "Greater Discolored Healing Potion": [247241],
+ "Superior Discolored Healing Potion": [247242],
+ "Craftsman's Writ: Green Iron Boots": [264028],
+ "Craftsman's Writ: Ornate Spyglass": [264029],
+ "Craftsman's Writ: Explosive Sheep": [264030],
+ "Craftsman's Writ: Moonsight Rifle": [264031],
+ "Craftsman's Writ: Minor Recombobulator": [264032],
+ "Craftsman's Writ: Practice Lock": [264033],
+ "Craftsman's Writ: Shadow Goggles": [264034],
+ "Craftsman's Writ: Gnomish Universal Remote": [264035],
+ "Craftsman's Writ: Big Bronze Bomb": [264036],
+ "Craftsman's Writ: Frost Protection Potion": [264056],
+ "Craftsman's Writ: Lesser Invisibility Potion": [264057],
+ "Craftsman's Writ: Lesser Stoneshield Potion": [264058],
+ "Craftsman's Writ: Catseye Draught": [264060],
+ "Craftsman's Writ: Great Rage Potion": [264061],
+ "Craftsman's Writ: Fire Protection Potion": [264063],
+ "Craftsman's Writ: Wicked Mithril Blade": [264076],
+ "Craftsman's Writ: Truesilver Rod": [264077],
+ "Craftsman's Writ: Golden Scale Gauntlets": [264078],
+ "Craftsman's Writ: Mechanical Dragonling": [264080],
+ "Craftsman's Writ: Black Mageweave Vest": [264110],
+ "Craftsman's Writ: Red Mageweave Pants": [264111],
+ "Craftsman's Writ: Limited Invulnerability Potion": [264122],
+ "Craftsman's Writ: Radiant Belt": [264126],
+ "Craftsman's Writ: Huge Thorium Battleaxe": [264131],
+ "Craftsman's Writ: Green Lens": [264135],
+ "Craftsman's Writ: Truesilver Transformer": [264140],
+ "Craftsman's Writ: Runic Leather Headband": [264146],
+ "Craftsman's Writ: Runecloth Boots": [264154],
+ "Craftsman's Writ: Tuxedo Jacket": [264155],
+ "Craftsman's Writ: Felcloth Boots": [264156],
+ "Craftsman's Writ: Cenarion Herb Bag": [264157],
+ "Craftsman's Writ: Shadoweave Mask": [264158],
+ "Craftsman's Writ: Ghostweave Vest": [264159],
+ "Craftsman's Writ: Soul Pouch": [264160],
+ "Thunder Applejack": [247824],
+ "High-Yield Radiation Bomb": [215127],
+ "Ez-Thro Radiation Bomb": [215168],
+ "Scroll of Comprehension": [215257],
+ "Sealed Craftsman's Writ": [248206],
+ "Waylaid Crate": [248549],
+ "Lightning in a Bottle": [248613],
+ "Waylaid Crate: Apprentice Ore": [248683],
+ "Waylaid Crate: Apprentice Textiles": [248684],
+ "Waylaid Crate: Apprentice Curiosities": [248685],
+ "Waylaid Crate: Journeyman Herbs": [248686],
+ "Waylaid Crate: Journeyman Ore": [248687],
+ "Waylaid Crate: Journeyman Textiles": [248688],
+ "Waylaid Crate: Journeyman Curiosities": [248689],
+ "Waylaid Crate: Earthly Expert Herbs": [248690],
+ "Waylaid Crate: Flowering Expert Herbs": [248691],
+ "Waylaid Crate: Expert Ore": [248692],
+ "Waylaid Crate: Expert Textiles": [248693],
+ "Waylaid Crate: Expert Curiosities": [248694],
+ "Waylaid Crate: Earthly Artisan Herbs": [248695],
+ "Waylaid Crate: Flowering Artisan Herbs": [248696],
+ "Waylaid Crate: Artisan Ore": [248697],
+ "Waylaid Crate: Artisan Textiles": [248698],
+ "Waylaid Crate: Artisan Curiosities": [248699],
+ "Waylaid Crate: Apprentice Ingots": [248703],
+ "Waylaid Crate: Apprentice Parts": [248704],
+ "Waylaid Crate: Journeyman Fabrics": [248705],
+ "Waylaid Crate: Journeyman Ingots": [248706],
+ "Waylaid Crate: Expert Fabrics": [248708],
+ "Waylaid Crate: Expert Ingots": [248709],
+ "Waylaid Crate: Expert Parts": [248710],
+ "Waylaid Crate: Artisan Fabrics": [248711],
+ "Waylaid Crate: Artisan Ingots": [248712],
+ "Waylaid Crate: Artisan Parts": [248713],
+ "Vick's VIP Pass": [232344],
+ "Dense Runecloth Bandage": [232433],
+ "Darkclaw Bisque": [232436],
+ "Magnificent Trollshine": [232611],
+ "Witherbark Mallet": [216483],
+ "Mysterious Troll Scroll": [216879],
+ "Shiny Green Apple": [249791],
+ "Sweetsour Grapes": [249792],
+ "Wayward Pomegranate": [249793],
+ "Tel'Abim Plantains": [249794],
+ "Flame Papaya": [249795],
+ "Hyjal Berries": [249796],
+ "Soaring Pamplona": [250066],
+ "Steaming Stag Steak": [250071],
+ "Swiftstrike Steak": [250072],
+ "Raging Raptor Ribs": [250073],
+ "Bear Brisket": [250074],
+ "Prehistoric Pulled Raptor": [250075],
+ "Raptor Rouladen": [250076],
+ "Giant Scrambled Eggs": [250078],
+ "Tasty Raptor Bites": [250079],
+ "Sebacious Poison": [217345],
+ "Numbing Poison": [217346],
+ "Atrophic Poison": [217347],
+ "Scroll of Cryoblast": [217495],
+ "Chronoboon Displacer": [184937, 212160],
+ "Scroll of Endless Fortitude": [289088],
+ "Elixir of Endless Opportunity": [289087],
+ "Elixir of Endless Rapidity": [289086],
+ "Elixir of Endless Healing": [289084],
+ "Elixir of Endless Power": [289083],
+ "Elixir of Endless Intellect": [289082],
+ "Noggenfogger Elixir": [289081],
+ "Potion of Venomous Blood": [250950],
+ "Caustic Smog Potion": [250951],
+ "Disorienting Smog Potion": [250952],
+ "Dragonfire Potion": [250953],
+ "Sweetpaw Jam": [267341],
+ "Galeswept Forestshroom": [267474],
+ "Truskis' Cheesecake Slice": [287416],
+ "Elemental Salve": [213558],
+ "Blooming Heart": [286405],
+ "Savory Whimsyfin Delight": [251525],
+ "SAF-T Ultra Precision Scope": [279272],
+ "Arcane Forge": [279987],
+ "Warm Apple Juice": [285359],
+ "Galestrider Jerky": [252022],
+ "Zaalanarr Sharp": [252023],
+ "Gustberry Pie": [252026],
+ "Gustberry Juice": [252027],
+ "Hippogryph Flank": [252029],
+ "Pungent Skycheddar": [252030],
+ "Crisp Spring Water": [252031],
+ "Red Delicious Stormapple": [252032],
+ "Uncommon Herb Seeds": [268416],
+ "Unusual Herb Seeds": [268417],
+ "Scarce Herb Seeds": [268418],
+ "Unsanctified Grenade": [284869],
+ "A Little Somethin'": [281282],
+ "Scroll: RARE SERVICHI RADAR": [281018],
+ "Scroll: KEEP CLEF FOCI": [281017],
+ "Scroll: FORGOT HOOF THUD": [281016],
+ "Scroll: DOST OREM": [281015],
+ "Alchemy Laboratory": [279990],
+ "Anarchist's Workbench": [279989],
+ "Anvil": [279988],
+ "Journeyman Campfire Kit": [279961],
+ "Loom": [279959],
+ "Cookie's Feast": [279957],
+ "Master Forge": [279955],
+ "Plague Doctor's Laboratory": [279951],
+ "Reagent Bot": [279950],
+ "Repair Bot": [279949],
+ "Spinning Wheel": [279943],
+ "Pop-Up Shrub": [237023],
+ "Fractured Insignia": [279450],
+ "Hoof-Shaped Foot Pedal": [269902],
+ "Scroll of Spatial Mending": [220792],
+ "Ace of Dunes": [221290],
+ "Scroll: PEATCHY ATTAX": [213545],
+ "Monster Hunter's First Rune Fragment": [204688],
+ "Monster Hunter's Second Rune Fragment": [204689],
+ "Monster Hunter's Third Rune Fragment": [204690],
+ "Ace of Wilds": [221271],
+ "Two of Wilds": [221273],
+ "Three of Wilds": [221274],
+ "Four of Wilds": [221275],
+ "Five of Wilds": [221276],
+ "Six of Wilds": [221277],
+ "Seven of Wilds": [221278],
+ "Eight of Wilds": [221279],
+ "Ace of Plagues": [221281],
+ "Two of Plagues": [221282],
+ "Three of Plagues": [221283],
+ "Four of Plagues": [221284],
+ "Five of Plagues": [221285],
+ "Six of Plagues": [221286],
+ "Seven of Plagues": [221287],
+ "Two of Dunes": [221291],
+ "Three of Dunes": [221292],
+ "Five of Dunes": [221294],
+ "Seven of Dunes": [221296],
+ "Eight of Dunes": [221297],
+ "Ace of Nightmares": [221298],
+ "Two of Nightmares": [221300],
+ "Three of Nightmares": [221301],
+ "Four of Nightmares": [221302],
+ "Five of Nightmares": [221303],
+ "Six of Nightmares": [221304],
+ "Seven of Nightmares": [221305],
+ "Eight of Nightmares": [221306],
+ "Vile Concoction": [217716],
+ "Bottom-Right Map Piece": [203786],
+ "Carrot Salad": [278122],
+ "Smoked Sausage": [278121],
+ "Fruit Platter": [278120],
+ "Bread with Butter": [278119],
+ "Rich Broth": [278118],
+ "Hard Boiled Eggs": [278117],
+ "Scroll of Imbue Spellbreak": [277503],
+ "Scroll of Greater Cryoblast": [277499],
+ "Top-Left Map Piece": [203785],
+ "Top-Right Map Piece": [203784],
+ "Mountain Spring Water": [231778],
+ "Prowler Steak": [238637],
+ "Filet o' Flank": [238638],
+ "Sunrise Omelette": [238639],
+ "Specklefin Feast": [238641],
+ "Grand Lobster Banquet": [238642],
+ "Mulgore Bird Meat": [205961],
+ "Six of Dunes": [221295],
+ "Forceful Medium Armor Kit": [252437],
+ "Prairie Dog Musk": [205995],
+ "Mystic Rugged Armor Kit": [252487],
+ "Forceful Rugged Armor Kit": [252488],
+ "Searing Gourd": [275893],
+ "Short Stout": [275892],
+ "Prairie Crown": [206466],
+ "Prairie Flower": [206469],
+ "Windstone": [255663],
+ "Potent Anti-Venom": [255715],
+ "Simple Poultice": [255716],
+ "Clever Poultice": [255717],
+ "Woolen Tourniquet": [255720],
+ "Leather Tourniquet": [255721],
+ "Surgical Tourniquet": [255722],
+ "Superior Poultice": [255718],
+ "Powerful Poultice": [255719],
+ "EZ-Thro Mana Bomb": [260818],
+ "Pincer Bites": [263512],
+ "Craftsman's Writ: Elixir of Ogre's Strength": [264011],
+ "Craftsman's Writ: Elixir of Wisdom": [264012],
+ "Craftsman's Writ: Lesser Mana Potion": [264013],
+ "Craftsman's Writ: Shadow Protection Potion": [264014],
+ "Craftsman's Writ: Free Action Potion": [264015],
+ "Craftsman's Writ: Elixir of Lesser Agility": [264016],
+ "Craftsman's Writ: Lesser Troll's Blood Elixir": [264017],
+ "Craftsman's Writ: Elixir of Defense": [264018],
+ "Craftsman's Writ: Draught of Water Breathing": [264019],
+ "Craftsman's Writ: Pearl-Handled Dagger": [264020],
+ "Craftsman's Writ: Golden Rod": [264021],
+ "Craftsman's Writ: Iridescent Hammer": [264022],
+ "Craftsman's Writ: Red Whelp Gloves": [264046],
+ "Craftsman's Writ: Small Silk Pack": [264050],
+ "Craftsman's Writ: Phoenix Pants": [264051],
+ "Craftsman's Writ: Red Woolen Boots": [264052],
+ "Craftsman's Writ: Colorful Kilt": [264053],
+ "Craftsman's Writ: Goblin Rocket Fuel": [264065],
+ "Craftsman's Writ: Elixir of Agility": [264066],
+ "Craftsman's Writ: Wildvine Potion": [264067],
+ "Craftsman's Writ: Steel Plate Helm": [264068],
+ "Craftsman's Writ: Blue Glittering Axe": [264072],
+ "Craftsman's Writ: Moonsteel Broadsword": [264073],
+ "Craftsman's Writ: Golden Scale Coif": [264074],
+ "Craftsman's Writ: Solid Sharpening Stone": [264075],
+ "Craftsman's Writ: Heavy Mithril Axe": [264079],
+ "Craftsman's Writ: Advanced Target Dummy": [264081],
+ "Craftsman's Writ: Craftsman's Monocle": [264082],
+ "Craftsman's Writ: Goblin Land Mine": [264083],
+ "Craftsman's Writ: Catseye Ultra Goggles": [264084],
+ "Craftsman's Writ: Unstable Trigger": [264085],
+ "Craftsman's Writ: Flash Bomb": [264086],
+ "Craftsman's Writ: Fire Goggles": [264087],
+ "Worldcore Fragment": [223168],
+ "Craftsman's Writ: Mithril Frag Bomb": [264088],
+ "Craftsman's Writ: Gyromatic Micro-Adjuster": [264089],
+ "Craftsman's Writ: Mechanical Repair Kit": [264090],
+ "Craftsman's Writ: Dark Iron Bomb": [264091],
+ "Craftsman's Writ: Comfortable Leather Hat": [264092],
+ "Craftsman's Writ: Guardian Cloak": [264093],
+ "Craftsman's Writ: Dusky Bracers": [264094],
+ "Craftsman's Writ: Wild Leather Shoulders": [264096],
+ "Craftsman's Writ: Quickdraw Quiver": [264097],
+ "Craftsman's Writ: Flask of Chromatic Resistance": [264121],
+ "Craftsman's Writ: Major Rejuvenation Potion": [264123],
+ "Craftsman's Writ: Distilled Firewater": [264124],
+ "Craftsman's Writ: Radiant Circlet": [264125],
+ "Craftsman's Writ: Mithril Spurs": [264128],
+ "Craftsman's Writ: Imperial Plate Chest": [264129],
+ "Craftsman's Writ: Darkrune Gauntlets": [264130],
+ "Craftsman's Writ: Arcanite Skeleton Key": [264132],
+ "Craftsman's Writ: Ebon Shiv": [264133],
+ "Craftsman's Writ: Gnomish Alarm-O-Bot": [264137],
+ "Craftsman's Writ: Goblin Jumper Cables XL": [264138],
+ "Craftsman's Writ: Field Repair Bot 74A": [264139],
+ "Craftsman's Writ: Sniper Scope": [264141],
+ "Craftsman's Writ: Tranquil Mechanical Yeti": [264142],
+ "Craftsman's Writ: Wicked Leather Pants": [264143],
+ "Craftsman's Writ: Gordok Ogre Suit": [264144],
+ "Craftsman's Writ: Volcanic Breastplate": [264145],
+ "Craftsman's Writ: Chimeric Vest": [264148],
+ "Craftsman's Writ: Heavy Scorpid Helm": [264149],
+ "Perishable Lesser Healing Potion": [268882],
+ "Centaur Banner Deployment Device": [269900],
+ "Elixir of Endless Mana": [289321],
+ "Elixir of Endless Growth": [289329],
+ "Scroll of Endless Speed": [289330],
+ "Elixir of Endless Experience": [289334],
+ "Durotar Pig Meat": [207590],
+ "Adder Pheromone": [207631],
+ "Enchant Boots - Speed": [289559],
+ "Mask of Death": [191313],
+ "Enchant 2H Weapon - Minor Impact": [273465],
+ "Enchant Bracer - Lesser Stamina": [273486],
+ "Enchant Bracer - Lesser Deflection": [273504],
+ "Enchant Bracer - Stamina": [273505],
+ "Enchant Weapon - Lesser Beastslayer": [273506],
+ "Enchant Weapon - Lesser Elemental Slayer": [273507],
+ "Enchant Cloak - Fire Resistance": [273508],
+ "Enchant Shield - Spirit": [273509],
+ "Enchant Bracer - Strength": [273510],
+ "Enchant Chest - Greater Intellect": [273511],
+ "Enchant Cloak - Greater Defense": [273518],
+ "Enchant Gloves - Agility": [273520],
+ "Enchant Shield - Stamina": [273521],
+ "Enchant Bracer - Intellect": [273522],
+ "Enchant Boots - Stamina": [273523],
+ "Template Vellum [DNT]": [273455],
+ "Enchant Bracer - Inferior Stamina": [273458],
+ "Enchant Chest - Inferior Stamina": [273459],
+ "Enchant Chest - Minor Absorption": [273460],
+ "Enchant Bracer - Minor Deflect": [273461],
+ "Enchant Chest - Minor Intellect": [273462],
+ "Enchant Cloak - Minor Resistance": [273463],
+ "Enchant Bracer - Minor Stamina": [273464],
+ "Enchant Chest - Lesser Stamina": [273466],
+ "Enchant Bracer - Minor Spirit": [273467],
+ "Enchant Cloak - Minor Protection": [273468],
+ "Enchant Chest - Lesser Intellect": [273469],
+ "Enchant Bracer - Minor Agility": [273470],
+ "Enchant Bracer - Minor Strength": [273471],
+ "Enchant Weapon - Minor Beastslayer": [273472],
+ "Enchant Weapon - Minor Striking": [273473],
+ "Enchant 2H Weapon - Lesser Intellect": [273474],
+ "Enchant Chest - Stamina": [273475],
+ "Enchant Bracer - Lesser Spirit": [273476],
+ "Enchant Cloak - Lesser Fire Resistance": [273477],
+ "Enchant Boots - Minor Stamina": [273478],
+ "Enchant Boots - Minor Agility": [273479],
+ "Enchant Shield - Minor Stamina": [273480],
+ "Enchant 2H Weapon - Lesser Spirit": [273481],
+ "Enchant Cloak - Minor Agility": [273482],
+ "Enchant Cloak - Lesser Protection": [273483],
+ "Enchant Shield - Lesser Protection": [273484],
+ "Enchant Shield - Lesser Spirit": [273485],
+ "Enchant Weapon - Lesser Striking": [273487],
+ "Enchant Cloak - Lesser Shadow Resistance": [273488],
+ "Enchant 2H Weapon - Lesser Impact": [273489],
+ "Enchant Chest - Lesser Absorption": [273491],
+ "Enchant Chest - Intellect": [273492],
+ "Enchant Gloves - Mining": [273493],
+ "Enchant Gloves - Herbalism": [273494],
+ "Enchant Gloves - Fishing": [273495],
+ "Enchant Bracer - Lesser Intellect": [273496],
+ "Enchant Chest - Minor Stats": [273497],
+ "Enchant Shield - Lesser Stamina": [273498],
+ "Enchant Cloak - Defense": [273499],
+ "Enchant Boots - Lesser Agility": [273500],
+ "Enchant Chest - Greater Stamina": [273501],
+ "Enchant Bracer - Spirit": [273502],
+ "Enchant Boots - Lesser Stamina": [273503],
+ "Enchant Boots - Lesser Spirit": [273512],
+ "Enchant Shield - Lesser Block": [273513],
+ "Enchant Weapon - Striking": [273514],
+ "Enchant 2H Weapon - Impact": [273515],
+ "Enchant Gloves - Skinning": [273516],
+ "Enchant Chest - Lesser Stats": [273517],
+ "Enchant Cloak - Resistance": [273519],
+ "Enchant Boots - Minor Speed": [273530],
+ "Enchant Weapon - Fiery Weapon": [273531],
+ "Enchant Shield - Greater Spirit": [273532],
+ "Enchant Weapon - Demonslaying": [273533],
+ "Enchant Chest - Superior Intellect": [273534],
+ "Enchant Bracer - Deflection": [273535],
+ "Enchant Shield - Frost Resistance": [273536],
+ "Enchant 2H Weapon - Greater Impact": [273538],
+ "Enchant Chest - Stats": [273540],
+ "Enchant Weapon - Greater Striking": [273541],
+ "Enchant Bracer - Greater Stamina": [273542],
+ "Enchant Gloves - Riding Skill": [273543],
+ "Enchant Gloves - Minor Haste": [273544],
+ "Enchant Bracer - Greater Intellect": [273545],
+ "Enchant Bracer - Superior Spirit": [273546],
+ "Enchant Bracer - Superior Strength": [273547],
+ "Enchant Bracer - Superior Stamina": [273548],
+ "Enchant Gloves - Greater Agility": [273549],
+ "Enchant Gloves - Greater Strength": [273550],
+ "Enchant Cloak - Greater Resistance": [273551],
+ "Enchant Cloak - Superior Defense": [273552],
+ "Enchant Shield - Superior Spirit": [273553],
+ "Enchant Shield - Greater Stamina": [273554],
+ "Enchant Boots - Greater Stamina": [273555],
+ "Enchant Boots - Greater Agility": [273556],
+ "Enchant Boots - Spirit": [273557],
+ "Enchant Chest - Major Stamina": [273559],
+ "Enchant Chest - Major Intellect": [273560],
+ "Enchant Weapon - Icy Chill": [273561],
+ "Enchant 2H Weapon - Superior Impact": [273562],
+ "Enchant Weapon - Superior Striking": [273563],
+ "Enchant Weapon - Lifestealing": [273564],
+ "Enchant Weapon - Unholy Weapon": [273565],
+ "Enchant Weapon - Strength": [273572],
+ "Enchant Weapon - Agility": [273573],
+ "Enchant Bracer - Mana Regeneration": [273574],
+ "Enchant Weapon - Mighty Intellect": [273577],
+ "Enchant Gloves - Threat": [273578],
+ "Enchant Gloves - Frost Power": [273580],
+ "Enchant Gloves - Healing Power": [273582],
+ "Enchant Gloves - Superior Agility": [273583],
+ "Enchant Cloak - Greater Fire Resistance": [273584],
+ "Enchant Cloak - Greater Nature Resistance": [273585],
+ "Enchant Cloak - Stealth": [273586],
+ "Enchant Cloak - Subtlety": [273587],
+ "Enchant Cloak - Dodge": [273588],
+ "Enchant 2H Weapon - Agility": [273589],
+ "Enchant Weapon - Dismantle": [273590],
+ "Enchant Chest - Retricutioner": [273591],
+ "Enchant Shield - Law of Nature": [273592],
+ "Enchant Chest - Living Stats": [273593],
+ "Enchant Gloves - Holy Power": [273594],
+ "Enchant Gloves - Arcane Power": [273595],
+ "Enchant Bracer - Spell Power": [273596],
+ "Enchant Bracer - Agility": [273597, 273614],
+ "Enchant Off-Hand - Excellent Spirit": [273599],
+ "Enchant Off-Hand - Wisdom": [273600],
+ "Enchant Cloak - Agility": [273604],
+ "Enchant Bracer - Greater Spellpower": [273606],
+ "Enchant Bracer - Lesser Agility": [273613],
+ "Scarlet Lieutenant Signet Ring": [208085],
+ "Enchant 2H Weapon - Mighty Healing Power": [273622],
+ "Enchant Gloves - Superior Strength": [273623],
+ "Enchant Gloves - Natural Power": [273624],
+ "Enchant Bracer - Superior Intellect": [273625],
+ "Enchant Bracer - Superior Deflection": [273626],
+ "Enchant Weapon - Insight": [273627],
+ "Enchant Weapon - Recovery": [273628],
+ "Enchant Weapon - Revelation": [273629],
+ "Enchant Necklace - Strength": [273630],
+ "Enchant Necklace - Spell Power": [273631],
+ "Enchant Necklace - Healing Power": [273632],
+ "Enchant Necklace - Agility": [273633],
+ "Enchant Necklace - Deflection": [273634],
+ "Enchant Chest - Absorption": [273635],
+ "Enchant Gloves - Advanced Mining": [273524],
+ "Enchant Bracer - Greater Spirit": [273525],
+ "Enchant Chest - Superior Stamina": [273526],
+ "Enchant Gloves - Advanced Herbalism": [273527],
+ "Enchant Cloak - Lesser Agility": [273528],
+ "Enchant Gloves - Strength": [273529],
+ "Enchant Boots - Agility": [273537],
+ "Enchant Bracer - Greater Strength": [273539],
+ "Enchant Chest - Greater Stats": [273558],
+ "Enchant Weapon - Crusader": [273566],
+ "Enchant 2H Weapon - Major Spirit": [273567],
+ "Enchant 2H Weapon - Major Intellect": [273568],
+ "Enchant Weapon - Winter's Might": [273569],
+ "Slice of Carrie's Apple Pie": [240945],
+ "Rabbit Musk": [208180],
+ "Dun Morogh Pig Meat": [208192],
+ "Enchant Weapon - Spell Power": [273570],
+ "Enchant Weapon - Healing Power": [273571],
+ "Enchant Bracer - Healing Power": [273575],
+ "Enchant Weapon - Mighty Spirit": [273576],
+ "Enchant Gloves - Shadow Power": [273579],
+ "Enchant Gloves - Fire Power": [273581],
+ "Enchant Off-Hand - Superior Intellect": [273598],
+ "Enchant 2H Weapon - Spellblasting": [273601],
+ "Enchant Shield - Excellent Stamina": [273602],
+ "Enchant Shield - Critical Strike": [273605],
+ "Enchant Weapon - Grand Crusader": [273607],
+ "Enchant 2H Weapon - Grand Arcanist": [273608],
+ "Enchant Weapon - Grand Sorcerer": [273609],
+ "Enchant 2H Weapon - Grand Inquisitor": [273610],
+ "Enchant Bracer - Minor Intellect": [273611],
+ "Enchant Bracer - Minor Healing Power": [273612],
+ "Enchant 2H Weapon - Lesser Agility": [273617],
+ "Enchant 2H Weapon - Lesser Strength": [273618],
+ "Enchant Gloves - Advanced Skinning": [273619],
+ "Enchant Bracer - Superior Agility": [273620],
+ "Enchant 2H Weapon - Mighty Spell Power": [273621],
+ "Enchant Bracer - Greater Agility": [273616],
+ "Enchant Bracer - Lesser Healing Power": [273615],
+ "Legion Portal Tuner": [224806],
+ "Overcharged Portal Tuner": [224893],
+ "9-60 Battery Pack": [274048],
+ "Portal Tuner Tuner": [224912],
+ "Deer Musk": [208607],
+ "Teldrassil Bird Meat": [208608],
+ "Glade Flower": [208609],
+ "Glade Crown": [208760],
+ "Major Discolored Healing Potion": [241650],
+ "Enchant Gloves - Lotus Claw": [274426],
+ "Expiring Crocolisk Steak": [268913],
+ "Expiring Crab Cake": [268912],
+ "Perishable Healing Potion": [268883],
+ "Perishable Minor Healing Potion": [268881],
+ "\"Secret\" Bait": [268880],
+ "Commonplace Herb Seeds": [268415],
+ "Goretusk Haunch": [209059],
+ "Craftsman's Writ: Runecloth Bag": [264153],
+ "Craftsman's Writ: Wizardweave Turban": [264152],
+ "Craftsman's Writ: Frostsaber Boots": [264151],
+ "Craftsman's Writ: Runic Leather Bracers": [264150],
+ "Craftsman's Writ: Wicked Leather Bracers": [264147],
+ "Craftsman's Writ: Lifelike Mechanical Toad": [264136],
+ "Craftsman's Writ: Masterwork Target Dummy": [264134],
+ "Craftsman's Writ: Orcish War Leggings": [264127],
+ "Craftsman's Writ: Gift of Arthas": [264120],
+ "Craftsman's Writ: Draught of Detect Demon": [264119],
+ "Craftsman's Writ: Greater Fire Protection Potion": [264118],
+ "Craftsman's Writ: Dreamless Sleep Potion": [264117],
+ "Craftsman's Writ: Potion of Demonslaying": [264116],
+ "Craftsman's Writ: Earthen Silk Belt": [264115],
+ "Craftsman's Writ: Cindercloth Robe": [264114],
+ "Craftsman's Writ: White Bandit Mask": [264113],
+ "Craftsman's Writ: Orange Martial Shirt": [264112],
+ "Craftsman's Writ: Star Belt": [264109],
+ "Craftsman's Writ: Enchanted Mageweave Pouch": [264108],
+ "Craftsman's Writ: Shadoweave Robe": [264107],
+ "Craftsman's Writ: Crimson Silk Robe": [264106],
+ "Craftsman's Writ: Shadoweave Gloves": [264105],
+ "Craftsman's Writ: Mageweave Bag": [264104],
+ "Craftsman's Writ: Thick Leather Ammo Pouch": [264103],
+ "Craftsman's Writ: Turtle Scale Breastplate": [264102],
+ "Craftsman's Writ: Big Voodoo Robe": [264101],
+ "Craftsman's Writ: Big Voodoo Mask": [264100],
+ "Craftsman's Writ: Nightscape Shoulders": [264099],
+ "Craftsman's Writ: Swift Boots": [264098],
+ "Craftsman's Writ: Wild Leather Helmet": [264095],
+ "Craftsman's Writ: Ornate Mithril Shoulders": [264071],
+ "Craftsman's Writ: Steel Weapon Chain": [264070],
+ "Craftsman's Writ: Inlaid Mithril Cylinder": [264069],
+ "Potion of Experience - Level 23": [274709],
+ "Potion of Experience - Level 38": [274710],
+ "Potion of Experience - Level 57": [274711],
+ "Potion of Experience - Level 60": [274712],
+ "Craftsman's Writ: Shadow Oil": [264064],
+ "Craftsman's Writ: Mana Potion": [264062],
+ "Craftsman's Writ: Nature Protection Potion": [264059],
+ "Craftsman's Writ: Spider Silk Slippers": [264055],
+ "Craftsman's Writ: Greater Adept's Robe": [264054],
+ "Craftsman's Writ: Azure Silk Hood": [264049],
+ "Craftsman's Writ: Blue Overalls": [264048],
+ "Craftsman's Writ: Lesser Wizard's Robe": [264047],
+ "Craftsman's Writ: Barbaric Gloves": [264045],
+ "Craftsman's Writ: Dark Leather Shoulders": [264044],
+ "Craftsman's Writ: Heavy Quiver": [264043],
+ "Craftsman's Writ: Pilferer's Gloves": [264042],
+ "Craftsman's Writ: Dark Leather Tunic": [264041],
+ "Craftsman's Writ: Herbalist's Gloves": [264040],
+ "Craftsman's Writ: Fine Leather Pants": [264039],
+ "Craftsman's Writ: Heavy Leather Ball": [264038],
+ "Craftsman's Writ: Crafted Solid Shot": [264037],
+ "Craftsman's Writ: Big Bronze Knife": [264027],
+ "Craftsman's Writ: Green Iron Gauntlets": [264026],
+ "Craftsman's Writ: Rough Bronze Leggings": [264025],
+ "Craftsman's Writ: Heavy Bronze Mace": [264024],
+ "Craftsman's Writ: Silver Skeleton Key": [264023],
+ "Skywall Souffle": [263509],
+ "SAF-T Teleport": [260830],
+ "Stealthman 52": [260827],
+ "Ultralight Goblin Glider": [260825],
+ "Ultrasafe Rechargeable Battery": [260822],
+ "EZ-Thro Dark Bomb": [260817],
+ "EZ-Thro Thorium Grenade": [260816],
+ "Loot-A-Rang": [260812],
+ "Compact Critter Carrier": [260807],
+ "SAF-T Bomb": [260805],
+ "EZ-Thro Grenade": [260803],
+ "Shafety Sheep": [260800],
+ "SAF-T Jumbo Dynamite": [260798],
+ "SAF-T Bronze Bomb": [260797],
+ "EZ-Thro Copper Bomb XL": [260795],
+ "SAF-T Copper Bomb": [260793],
+ "SAF-T Dynamite": [260792],
+ "Sip of Lemonale": [260633],
+ "Slushberry Brandy": [260632],
+ "Arcane Wine": [260631],
+ "Spectral Spirits": [260629],
+ "Stuffed Pumpkin": [260628],
+ "Savory Shen'dralar Steak": [260627],
+ "Garnished Rice Cake": [260625],
+ "Pristine Peach": [260624],
+ "Candied Fruit Sampler": [260623],
+ "Four of Dunes": [221293],
+ "Forceful Thick Armor Kit": [252463],
+ "Brittle Trap": [274917],
+ "Shredder Autosalvage Unit": [210147],
+ "Freshwater Snapper Bait": [210410],
+ "Marshroom": [210499],
+ "Mystic Thick Armor Kit": [252462],
+ "Forceful Heavy Armor Kit": [252453],
+ "Mystic Heavy Armor Kit": [252452],
+ "Mystic Medium Armor Kit": [252436],
+ "Fresh Gustberry Bread": [252028],
+ "Eight of Plagues": [221288],
+ "Scroll: CHAP BALK WELLES": [211786],
+ "Scroll of Reintegration": [211800],
+ "Elixir of Coalesced Regret": [210708],
+ "Scroll: LOWER PING WHOMEVER": [211787],
+ "Drinkable Stratholme Holy Water": [227813],
+ "Tru-Trigger Frag Bomb": [260809],
+ "SAF-T Clever Dynamite": [260814],
+ "Scroll: KWYJIBO": [211780],
+ "Scroll: WUBBA WUBBA": [211784],
+ "Scroll: CWAL": [211785],
+ "Bottom-Left Map Piece": [203787],
+ "Scroll of Overwhelming Power": [228227],
+ "Scroll: VOCE WELL": [211853],
+ "Scroll: OMIT KESA": [211854],
+ "Scroll: STHENIC LUNATE": [211855],
+ "Scroll of Khadgar's Unlocking": [277492],
+ "Glowing Scroll of Spatial Mending": [231836],
+ "Conductive Shield Coating": [228980],
+ "Nutritious Slime Sludge": [278265],
+ "Smoked Redgill": [232438],
+ "Waylaid Crate: Journeyman Parts": [248707],
+ "Waylaid Crate: Apprentice Fabrics": [248702],
+ "Waylaid Crate: Apprentice Herbs": [248682],
+ "Savory Turtle Stew": [250068],
+ "Breakfast Omelette": [250080]
 }
