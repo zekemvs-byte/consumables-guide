@@ -1,4 +1,4 @@
-# Leveling Consumables Guide
+# Leveling Buffs and Consumables Guide
 
 A free site that shows which consumables to use at each level, with auction house prices from Blizzard's Game Data API. A GitHub job reads the prices about once an hour and updates the site. There is nothing to run on your own computer.
 
