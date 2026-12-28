@@ -27,7 +27,7 @@ nav{display:flex;flex-wrap:wrap;margin-inline:-10px}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px;min-height:44px}
 nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 .btn{min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:600}
-.ahb{border-color:var(--xpt)}.ahb span{font-weight:400}.ahb::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 4px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ahw{width:min(100%,370px)}#ahnote{margin-top:6px;font-size:14px;line-height:1.4}.ahb{border-color:var(--xpt)}.ahb span{font-weight:400}.ahb::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 4px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #ah{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;padding:26px 28px;border:3px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}#ah::backdrop{background:rgb(20 14 32/.6)}
 #ah fieldset{border:0;padding:0;margin:16px 0 0}#ah legend{font-weight:600;padding:0 0 6px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
@@ -38,7 +38,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 @media(max-width:480px){#ah{padding:20px 16px}.seg button{font-size:14px}}
 </style>
 <header class="wrap top"><div><h1>Leveling consumables guide</h1><p class="for">An unofficial fan guide for World of Warcraft: Forever</p></div>
-<nav aria-label="Sections"><a href="#planner">Your level</a><a href="#totals">Total effects</a><a href="#items">All items</a></nav><button class="btn ahb" data-ah><span>Auction house</span> <b class="ahn"></b></button></header>
+<nav aria-label="Sections"><a href="#planner">Your level</a><a href="#totals">Total effects</a><a href="#items">All items</a></nav><div class="ahw"><button class="btn ahb" data-ah aria-describedby="ahnote"><span>Auction house</span> <b class="ahn"></b></button><p id="ahnote" class="muted">Prices differ by auction house, so pick yours. The current price of one is in square brackets after each item’s name on the Your level and All items tabs.</p></div></header>
 <main>
 <div id="planner-view">
 <style>
