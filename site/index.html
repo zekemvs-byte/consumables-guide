@@ -61,6 +61,8 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 .rng::-moz-range-track{height:20px;border:3px solid #1c1826;border-radius:3px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#1c1826 calc(10% - 2px) 10%),linear-gradient(90deg,#9a4fe0 var(--f),#efe9f7 var(--f))}
 .rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:44px;margin-top:-12px;border:3px solid #1c1826;border-radius:4px;background:#fff}
 .rng::-moz-range-thumb{width:12px;height:38px;border:3px solid #1c1826;border-radius:4px;background:#fff}
+#df{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}#df label{font-weight:700}#diff{min-height:44px;padding:8px 14px;border:0;border-radius:4px;background:var(--on);color:var(--c);font-weight:700;font-size:16px}#diff option{background:#fff;color:#1c1826}@media(max-width:760px){#df{grid-column:1/-1;order:3;margin-top:6px}}
+#extra .slot{margin-top:30px}#extra h4{font-size:15px;color:var(--xpt);margin:12px 0 2px}.many{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 40px}.many .it{overflow-wrap:anywhere}#extra .ev{border-top:4px solid var(--xp);margin-top:36px;padding-top:24px}#extra .ev p{margin:8px 0 16px;max-width:75ch}#extra details{border-top:2px solid var(--ink);content-visibility:auto;contain-intrinsic-size:auto 900px}#extra summary{cursor:pointer;min-height:52px;display:list-item;padding-block:14px 8px;font-size:22px;font-weight:700;font-family:Grenze,Georgia,serif}
 .bar{position:sticky;top:0;z-index:5;background:var(--c);color:var(--on);padding-block:12px}.bar .lv{display:grid;grid-template-columns:auto 48px minmax(0,1fr) 48px;gap:12px;align-items:center}.bar label{font-weight:700;min-width:7.6em}.lvn{font-family:Grenze,Georgia,serif;font-size:28px;margin-left:4px}.bar :focus-visible{outline-color:var(--on)}@media(max-width:600px){.bar{padding-block:8px}.bar .lv{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px 10px}.bar label{grid-column:1/-1}.bar .rng,.bar .lv button{height:40px}}
 #flask{width:100%;max-height:310px;display:block}#liq{transition:transform .35s ease-out}
 @media(max-width:760px){#classes{grid-template-columns:repeat(3,1fr)}#classes button{min-height:46px}#classes button[aria-pressed=true]{padding-bottom:8px;box-shadow:inset 0 -5px var(--o)}
@@ -70,7 +72,8 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 <section id="hero"><div class="wrap"><div class="txt">
 <div id="specs" role="group" aria-label="Spec"></div>
 <h2 id="sname"></h2><p id="snote"></p>
-<div id="lv" class="lv"><label for="level">Your level</label><button data-st="-1" aria-label="One level down">−</button><input id="level" class="rng" type="range" min="1" max="60" value="24"><button data-st="1" aria-label="One level up">+</button></div></div>
+<div id="lv" class="lv"><label for="level">Your level</label><button data-st="-1" aria-label="One level down">−</button><input id="level" class="rng" type="range" min="1" max="60" value="24"><button data-st="1" aria-label="One level up">+</button></div>
+<div id="df"><label for="diff">Difficulty</label><select id="diff"><option value="normal">Normal</option><option value="hard">Hard</option><option value="insane">Insane</option></select><span id="dfn"></span></div></div>
 <svg id="flask" viewBox="0 0 240 280" role="img" aria-labelledby="ft"><title id="ft"></title>
 <defs><clipPath id="body"><path d="M96 62V112C48 128 20 160 20 194A100 74 0 0 0 220 194C220 160 192 128 144 112V62Z"/></clipPath><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b06af0"/><stop offset="1" stop-color="#6a22ad"/></linearGradient></defs>
 <ellipse cx="124" cy="268" rx="92" ry="9" fill="#1c1826" opacity=".28"/>
@@ -100,7 +103,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 @media(max-width:600px){#slots,#slots>div:last-child{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="now" class="wrap"><div class="hd"><h2 id="nowh"></h2><button class="btn" id="copy">Copy this list</button></div>
-<p id="cmsg" role="status" class="muted" hidden></p><div id="slots"></div></section>
+<p id="cmsg" role="status" class="muted" hidden></p><div id="slots"></div><div id="extra"></div></section>
 <section id="next"><div class="wrap"><h2>What to buy next</h2><div id="nx"></div></div></section>
 <style>
 #full{padding-block:40px 20px}#full .chain{margin-bottom:7px}#full table{font-size:14px;line-height:1.35;margin-top:16px}
@@ -164,6 +167,7 @@ Bandage:svg(`<path d="M22 32h16v6H20" fill="#fff" ${K}/><circle cx="19" cy="22" 
 'Healing potion':bottle('#e0364c'),'Mana potion':bottle('#2f6fe0'),
 Elixirs:svg(`<path d="M17 9h10v8l5 5v15H12V22l5-5Z" fill="#fff" ${K}/><path d="M13 25h18v11H13Z" fill="#9a4fe0"/><path d="M17 9h10v8l5 5v15H12V22l5-5Z" fill="none" ${K}/><path d="M16 5h12v5H16Z" fill="#b98350" ${K}/>`),
 'Weapon buff':svg(`<path d="M37 6 19 24l-4-4L33 5Z" fill="#fff" ${K}/><path d="m10 19 11 11M15 25l-7 9" fill="none" ${K}/><path d="M22 34h15l-3 5H25Z" fill="#8b93a6" ${K}/>`),
+Alcohol:svg(`<path d="M9 13h20v25H9Z" fill="#f2b233" ${K}/><path d="M29 18h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-4" fill="none" ${K}/><path d="M15 22v11M23 22v11" fill="none" ${K}/><path d="M7 14c-1-5 4-8 7-6 2-4 9-4 10 0 4-2 8 1 7 6-1 3-5 3-6 1-2 3-6 3-7 0-3 2-10 2-11-1Z" fill="#fff" ${K}/>`),
 Extras:svg(`<path d="M22 6c2 7 10 9 10 18a10 10 0 0 1-20 0c0-5 4-7 5-11 3 2 4 4 4 6 2-4 2-8 1-13Z" fill="#ff9a2e" ${K}/><path d="m9 38 26-6M9 32l26 6" fill="none" stroke="#7d5029" stroke-width="5" stroke-linecap="round"/>`)};
 const band=(s,L)=>s.b.find(b=>L>=b[0]&&L<=b[1]);
 // what each line of the table means at one level: the last item in it you can already use
@@ -219,13 +223,14 @@ function setHouse(h){house=h;store('ah',h);redraw();loadPrices()}
 // a page left open picks up new prices when you come back to it
 let seen=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-seen>9e5){seen=Date.now();loadPrices(true)}});
 function redraw(){ahUI();planner();show()}
+let diff=['hard','insane'].includes(store('diff'))?store('diff'):'normal';
 document.querySelectorAll('[data-ah]').forEach(b=>b.onclick=()=>{ahUI();$('ah').showModal()});
 $('ah').onclick=e=>{if(e.target===$('ah'))$('ah').close();const b=e.target.closest('.seg button');if(b){const k=+b.parentNode.dataset.k,h=house.split('/');h[k]=b.dataset.v;setHouse(h.join('/'));document.querySelector(`.seg[data-k="${k}"] [data-v="${b.dataset.v}"]`).focus()}};
 $('ahd').onclick=()=>$('ah').close();
 function lvl(){
   document.querySelectorAll('.rng').forEach(e=>{e.value=level;e.style.setProperty('--f',(level-1)/59*100+'%')});document.querySelectorAll('.lvn').forEach(e=>e.textContent=level);$('num').textContent=level;$('ft').textContent='Potion flask filled to level '+level;
   $('liq').setAttribute('style',`transform:translateY(${266-level/60*192}px)`);
-  $('nowh').textContent='Use these at level '+level;$('cmsg').hidden=true;
+  $('nowh').textContent='Use these at level '+level+(diff==='normal'?'':diff==='hard'?' on Hard':' on Insane');$('cmsg').hidden=true;
   const S=spec.cols.flatMap((h,i)=>h==='Extras'?[['Campfire',slotHTML('Campfire',i)],[h,slotHTML(h,i)]]:[[h,slotHTML(h,i)]]),pick=f=>'<div>'+S.filter(x=>f(x[0])).map(x=>x[1]).join('')+'</div>',late=h=>['Weapon buff','Campfire','Extras'].includes(h);
   $('slots').innerHTML=pick(h=>h!=='Elixirs'&&!late(h))+pick(h=>h==='Elixirs')+pick(late);
   const out=[];let prev=setAt(level);
@@ -234,27 +239,48 @@ function lvl(){
   $('full').querySelector('tbody').innerHTML=spec.b.map(b=>`<tr class="${level>=b[0]&&level<=b[1]?'on':''}"><td>${b[0]}–${b[1]}</td>`+b[2].map((c,i)=>`<td data-l="${spec.cols[i]}"><div>${c.map(ch=>`<div class="chain">${ch.map(t=>(camp.has(nm(t[0][0]).n)?'Campfire: ':'')+t[0].map(x=>esc(nm(x).n.replace(spec.cols[i]==='Bandage'?' Bandage':'\u0000',''))+ptx(x)).join(' or ')+` <b>(${spec.cols[i]==='Bandage'?'skill ':''}${t[1]})</b>`).join(' → ')}</div>`).join('')+buyRow(spec,b,i)||'<span class="muted">None</span>'}</div></td>`).join('')+'</tr>').join('');
   store('spec',spec.id);store('level',level);
 }
-const show=()=>{if(!$('items-view').hidden)items();if(!$('totals-view').hidden)refs()};
+const show=()=>{if(!$('planner-view').hidden)extra();if(!$('items-view').hidden)items();if(!$('totals-view').hidden)refs()};
 let due=0;const go=n=>{level=Math.min(60,Math.max(1,n));lvl();cancelAnimationFrame(due);due=requestAnimationFrame(show)};
 document.querySelectorAll('.rng').forEach(e=>e.addEventListener('input',()=>go(+e.value)));document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>go(level+ +b.dataset.st));
-const setSpec=(s,sel)=>{spec=s;planner();document.querySelector(sel)?.focus();try{history.replaceState(null,'','#'+s.id)}catch{}};
+$('diff').value=diff;$('diff').onchange=e=>{diff=e.target.value;store('diff',diff);lvl();show()};
+const setSpec=(s,sel)=>{spec=s;planner();extra();document.querySelector(sel)?.focus();try{history.replaceState(null,'','#'+s.id)}catch{}};
 $('classes').onclick=e=>{const c=e.target.dataset.c;if(c)setSpec(D.specs.find(s=>s.c===c),`[data-c=${c}]`)};
 $('specs').onclick=e=>{const s=e.target.dataset.s;if(s)setSpec(D.specs.find(x=>x.id===s),`[data-s=${s}]`)};
 $('copy').onclick=async()=>{
-  const t=[`${spec.s}, level ${level}`];
+  const t=[`${spec.s}, level ${level}${diff==='normal'?'':diff==='hard'?', Hard':', Insane'}`];
   spec.cols.flatMap((h,ci)=>h==='Extras'?[['Campfire',ci],[h,ci]]:[[h,ci]]).forEach(([h,ci])=>{const a=active(spec,level,ci).filter(x=>mineIn(h,x));if(a.length)t.push('',h,...a.flatMap(x=>x.map(y=>'- '+y[0].map(i=>nm(i).n+(px(i)==null?'':` [${coin(px(i))}]`)).join(' or '))),...[orBuy(spec,level,ci)].filter(Boolean).map(([w,i])=>`- ${w}: ${nm(i).n}${px(i)==null?'':` [${coin(px(i))}]`}`))});
+  if(diff!=='normal'&&ALL){const ln=x=>`- ${x[0]}${cost(x)?` [${cost(x)}]`:''}`;t.push('','Alcohol',...buffs().flat().map(ln));if(diff==='insane')rest().forEach(([g,a])=>t.push('',g+' (everything)',...a.map(ln)))}
   try{await navigator.clipboard.writeText(t.join('\n'));$('cmsg').textContent='Copied.'}catch{$('cmsg').textContent='Your browser blocked copying. Select the list and copy it by hand.'}
   $('cmsg').hidden=false;
 };
 const lead=r=>r.p.map(p=>`<p>${price(p)}</p>`).join(''),notes=r=>r.n.length?`<ul>${r.n.map(n=>`<li>${price(n)}</li>`).join('')}</ul>`:'';
 const tbl=(r,rows=r.t.slice(1))=>{const h=r.t[0];return `<table class="${h.length>3?'stack':''}"><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr>${x.map((c,i)=>`<td data-l="${esc(h[i])}"><div class="lines">${(c==='–'?'None':c).split('\n').map(l=>`<div>${price(l)}</div>`).join('')}</div></td>`).join('')}</tr>`).join('')}</tbody></table>`};
 // every usable item: a file of its own, read when the tab is first opened
-let ALL=null,asked=false;const open=new Set();
+let ALL=null,asked=null;const open=new Set(),shut=new Set();
+const loadAll=()=>asked??=fetch('all-items.json',{cache:'no-cache'}).then(a=>{if(!a.ok)throw 0;return a.json()}).then(j=>{ALL=j;return true}).catch(()=>{asked=null;return false});
+const eff=t=>typeof t==='string'?t:(t.filter(x=>x[0]<=level).pop()||t[0])[1];
+const cost=x=>{const c=!(x[6]&2)&&now()?.p[x[0]];return c?coin(c):''};
+// Hard adds alcohol to Your level. Insane adds everything, confirmed or not.
+const usable=g=>ALL.i.filter(x=>x[2]===ALL.g.indexOf(g)&&x[1]<=level&&(diff==='insane'||!(x[6]&1))),fun=x=>/alcoholic beverage|^Sets your breath/.test(eff(x[3]));
+const card=x=>`<div class="it"><b>${esc(x[0])}</b>${cost(x)?` <span class="pr">[${cost(x)}]</span>`:''}<span class="e">${esc(eff(x[3]))||'Not described in the game files'}${x[5]?'<br>Needs '+esc(x[5]):''}${x[6]&1?'<br>Not confirmed in the game':''}</span></div>`;
+const buffs=()=>{const a=usable('Alcohol');return [a.filter(x=>!fun(x)),a.filter(fun)]};
+const rest=()=>ALL.g.filter(g=>g!=='Alcohol').map(g=>[g,usable(g)]).filter(x=>x[1].length);
+async function extra(){
+  const box=$('extra');
+  $('dfn').textContent={normal:'',hard:'Adds alcohol.',insane:'Adds absolutely everything.'}[diff];
+  if(diff==='normal'){box.innerHTML='';return}
+  if(!ALL){box.innerHTML='<p class="muted" style="margin-top:24px">Loading the list.</p>';if(!await loadAll()){box.innerHTML='<p style="margin-top:24px">The list did not load. Reload the page to try again.</p>';return}return extra()}
+  const [b,f]=buffs();
+  let h=`<div class="slot">${ICON.Alcohol}<h3>Alcohol</h3><div class="in"><h4>These give a buff or restore something</h4><div class="many">${b.map(card).join('')}</div>${f.length?`<h4>These are just for fun</h4><div class="many">${f.map(card).join('')}</div>`:''}</div></div>`;
+  if(diff==='insane'){const r=rest();h+=`<div class="ev"><h2>And absolutely everything else</h2><p>All ${r.reduce((a,x)=>a+x[1].length,0).toLocaleString('en-US')} other items for level ${level} or lower. This includes items for other classes and items not confirmed in the game.</p><p><button class="btn" data-skip>Skip to What to buy next</button></p>${r.map(([g,a])=>`<details data-g="${g}"${shut.has(g)?'':' open'}><summary>${g} (${a.length})</summary><div class="many">${a.map(card).join('')}</div></details>`).join('')}</div>`}
+  box.innerHTML=h;
+}
+$('extra').onclick=e=>{if(e.target.dataset?.skip!==undefined)$('next').scrollIntoView()};
+$('extra').addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g)shut[e.target.open?'delete':'add'](g)},true);
 const NOTES=r=>({Food:'Food',Drinks:'Drinks',Bandages:'Bandages and first aid','Healing potions':'Potions','Mana potions':'Potions','Regeneration elixirs':'Elixirs and flasks','Elixirs by type':'Elixirs and flasks','Weapon buffs':'Weapon buffs','Campfire buffs':'Camping'})[r.h2]||(r.h2==='Extras'?(/oison/.test(r.h3)?'Weapon buffs':/scrolls/.test(r.h3)?'Scrolls':/stones|gems/.test(r.h3)?'Class-made items':r.h3==='Ammo'?'Ammo':/otion/.test(r.h3)?'Potions':'Other usable items'):'');
 async function items(){
-  if(!ALL){if(asked)return;asked=true;$('cnt').textContent='Loading the list.';try{const a=await fetch('all-items.json',{cache:'no-cache'});if(!a.ok)throw 0;ALL=await a.json()}catch{asked=false;$('cnt').textContent='The list did not load. Reload the page to try again.';return}}
+  if(!ALL){$('cnt').textContent='Loading the list.';if(!await loadAll()){$('cnt').textContent='The list did not load. Reload the page to try again.';return}}
   const q=$('q').value.trim().toLowerCase(),up=$('up').checked,unc=$('unc').checked,p=now()?.p||{};let n=0,above=0;
-  const eff=t=>typeof t==='string'?t:(t.filter(x=>x[0]<=level).pop()||t[0])[1];
   $('cats').innerHTML=['All',...ALL.g].map(c=>`<button data-g="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
   $('list').innerHTML=ALL.g.map((g,gi)=>{
     if(cat!=='All'&&cat!==g)return '';
