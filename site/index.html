@@ -62,7 +62,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 .rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:44px;margin-top:-12px;border:3px solid #1c1826;border-radius:4px;background:#fff}
 .rng::-moz-range-thumb{width:12px;height:38px;border:3px solid #1c1826;border-radius:4px;background:#fff}
 #df{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}#df label{font-weight:700}#diff{min-height:44px;padding:8px 14px;border:0;border-radius:4px;background:var(--on);color:var(--c);font-weight:700;font-size:16px}#diff option{background:#fff;color:#1c1826}@media(max-width:760px){#df{grid-column:1/-1;order:3;margin-top:6px}}
-#extra .slot{margin-top:30px}#extra h4{font-size:15px;color:var(--xpt);margin:12px 0 2px}.gp{max-width:75ch;margin-bottom:6px}.gs{padding-bottom:10px}.gs .it{padding-block:2px 6px}.many{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 40px}.many .it{overflow-wrap:anywhere}#extra .ev{border-top:4px solid var(--xp);margin-top:36px;padding-top:24px}#extra .ev p{margin:8px 0 16px;max-width:75ch}#extra details{border-top:2px solid var(--ink);}#extra summary{cursor:pointer;min-height:52px;display:list-item;padding-block:14px 8px;font-size:22px;font-weight:700;font-family:Grenze,Georgia,serif}
+#extra .slot{margin-top:30px}#extra h4{font-size:15px;color:var(--xpt);margin:12px 0 2px}.gp{max-width:75ch;margin-bottom:6px}.gs{padding-bottom:10px}.gs .it{padding-block:2px 6px}.many{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 40px}.many .it{overflow-wrap:anywhere}#extra .ev{border-top:4px solid var(--xp);margin-top:36px;padding-top:24px}#extra .ev p{margin:8px 0 16px;max-width:75ch}#extra .job{border-top:2px solid var(--ink);padding-block:14px 18px}#extra .job h3{margin-bottom:6px}
 .bar{position:sticky;top:0;z-index:5;background:var(--c);color:var(--on);padding-block:12px}.bar .lv{display:grid;grid-template-columns:auto 48px minmax(0,1fr) 48px;gap:12px;align-items:center}.bar label{font-weight:700;min-width:7.6em}.lvn{font-family:Grenze,Georgia,serif;font-size:28px;margin-left:4px}.bar :focus-visible{outline-color:var(--on)}@media(max-width:600px){.bar{padding-block:8px}.bar .lv{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px 10px}.bar label{grid-column:1/-1}.bar .rng,.bar .lv button{height:40px}}
 #flask{width:100%;max-height:310px;display:block}#liq{transition:transform .35s ease-out}
 @media(max-width:760px){#classes{grid-template-columns:repeat(3,1fr)}#classes button{min-height:46px}#classes button[aria-pressed=true]{padding-bottom:8px;box-shadow:inset 0 -5px var(--o)}
@@ -257,7 +257,7 @@ $('copy').onclick=async()=>{
 const lead=r=>r.p.map(p=>`<p>${price(p)}</p>`).join(''),notes=r=>r.n.length?`<ul>${r.n.map(n=>`<li>${price(n)}</li>`).join('')}</ul>`:'';
 const tbl=(r,rows=r.t.slice(1))=>{const h=r.t[0];return `<table class="${h.length>3?'stack':''}"><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr>${x.map((c,i)=>`<td data-l="${esc(h[i])}"><div class="lines">${(c==='–'?'None':c).split('\n').map(l=>`<div>${price(l)}</div>`).join('')}</div></td>`).join('')}</tr>`).join('')}</tbody></table>`};
 // every usable item: a file of its own, read when the tab is first opened
-let ALL=null,asked=null;const open=new Set(),shut=new Set();
+let ALL=null,asked=null;const open=new Set();
 const loadAll=()=>asked??=fetch('all-items.json',{cache:'no-cache'}).then(a=>{if(!a.ok)throw 0;return a.json()}).then(j=>{ALL=j;return true}).catch(()=>{asked=null;return false});
 const eff=t=>typeof t==='string'?t:(t.filter(x=>x[0]<=level).pop()||t[0])[1];
 const cost=x=>{const c=!(x[6]&2)&&now()?.p[x[0]];return c?coin(c):''};
@@ -294,7 +294,30 @@ function fits(x){
   return !own.length||own.some(t=>u.includes(t))||T.includes('hps')&&own.every(t=>t==='mana');
 }
 const card=x=>`<div class="it"><b>${esc(x[0])}</b>${cost(x)?` <span class="pr">[${cost(x)}]</span>`:''}<span class="e">${esc(eff(x[3]))||'Not described in the game files'}${x[5]?'<br>Needs '+esc(x[5]):''}${x[6]&1?'<br>Not confirmed in the game':''}</span></div>`;
-const rest=()=>ALL.g.filter(g=>g!=='Alcohol').map(g=>[g,usable(g)]).filter(x=>x[1].length);
+// Insane: one item for each job your picks do not already do. Each chain runs from weakest to strongest.
+// A job with a stat is skipped when a pick, a campfire item or a drink above gives that stat.
+const EX=x=>x.split('|').map(n=>'Elixir of '+n);
+const JOBS=[
+ ['More buffs',[
+  ['str',EX('Minor Strength|Ogre Strength|Greater Strength')],['agi',EX('Minor Agility|Lesser Agility|Agility|Greater Agility')],['int',EX('Wisdom|Lesser Intellect|Greater Intellect')],['spi',EX('Minor Spirit|Lesser Spirit|Spirit|Greater Spirit')],
+  ['armor',EX('Minor Defense|Lesser Defense|Defense|Greater Defense')],['sp',['Minor Arcane Elixir','Lesser Arcane Elixir','Arcane Elixir','Greater Arcane Elixir']],['fire',EX('Fire Power')],['frost',EX('Frost Power')],['nature',EX('Nature Power')],['holy',EX('Holy Power')],['shadow',EX('Shadow Power')],
+  ['crit',EX('Endless Opportunity')],['mhaste',['Fishliver Oil','Elixir of Endless Rapidity']],['',EX('Endless Power')],['',['Bloodkelp Elixir of Resistance']],['',EX('Endless Experience')]]],
+ ['In a fight',[['',['Explosive Rocket','Rough Copper Bomb','Coarse Dynamite','Small Bronze Bomb','Heavy Dynamite','Solid Dynamite','The Big One']],['',['Target Dummy','Advanced Target Dummy','Masterwork Target Dummy']],['',['Compact Harvest Reaper Kit']],['',['Large Rope Net','Magic Dust']],['',['Bag of Marbles']],['wdmg',['Crystal Yield']],['stone',['Minor Healthstone','Lesser Healthstone','Healthstone','Greater Healthstone','Major Healthstone']],['',['Light of Elune']],['',['Minor Soulstone','Lesser Soulstone','Soulstone','Greater Soulstone','Major Soulstone']]]],
+ ['Cures',[['',['Anti-Venom','Strong Anti-Venom','Potent Anti-Venom','Powerful Anti-Venom']],['',['Simple Poultice','Clever Poultice','Superior Poultice','Powerful Poultice']],['',['Woolen Tourniquet','Leather Tourniquet','Surgical Tourniquet']]]],
+ ['Travel and exploring',[['',['Draught of Water Breathing','Draught of Greater Water Breathing']],['',['Draught of Water Walking']],['',['Swiftness of Zanza']],['',['Gift of Galloping']],['',['Guided Buoyancy Accelerant']],['',['Colossal Parachute']],['',['SAF-T Teleport']],['hide',['Pop-Up Shrub','Stealthman 52']],['',['Catseye Draught']],['',['Draught of Detect Lesser Invisibility']],['',['Draught of Detect Undead']],['',['Draught of Detect Demon']]]],
+ ['Camp and upkeep',[['',['Basic Campfire Kit','Journeyman Campfire Kit','Expert Campfire Kit']],['',['Field Repair Bot 74A']]]]];
+const rest=()=>{
+  const picks=setNow(),u=USE[spec.s].split(' '),have=new Set(),at=n=>ALL.i.filter(x=>x[0]===n),drinks=usable('Alcohol');
+  for(const x of [...ALL.i.filter(x=>picks.has(x[0])),...drinks])(x[7]||'').split(' ').forEach(t=>have.add(t));
+  // Healthstones share a cooldown with mana gems, Dark Runes and Thistle Tea
+  if([...picks].some(n=>/Healthstone|^Mana (Agate|Jade|Citrine|Ruby)$|^Dark Rune$|^Thistle Tea$/.test(n)))have.add('stone');
+  if(['Rogue','Druid'].includes(spec.c))have.add('hide');
+  const own=x=>{const c=CLASSES.filter(c=>x[5].includes(c));return !c.length||c.includes(spec.c)};
+  return JOBS.map(([h,js])=>[h,js.map(([t,c])=>{
+    if(t&&have.has(t)||t&&!['stone','hide','wdmg'].includes(t)&&!u.includes(t)||t==='wdmg'&&!u.includes('wdmg')||/Soulstone/.test(c[0])&&spec.c!=='Warlock')return null;
+    if(c.some(n=>picks.has(n)))return null;
+    const a=c.flatMap((n,i)=>at(n).filter(x=>x[8]<=level&&own(x)).map(x=>[x[6]&1?0:1,i,+(eff(x[3]).match(/\d+/)||[0])[0],x])).sort((p,q)=>p[0]-q[0]||p[1]-q[1]||p[2]-q[2]);
+    return a.length?a.pop()[3]:null}).filter(Boolean)]).filter(x=>x[1].length)};
 // Enchants and upgrades for Hard: gear slot -> chain from weakest to strongest, for each kind of character
 const EK=(sl,x)=>x.split('|').map(n=>'Enchant '+sl+' - '+n);
 const STA={Chest:EK('Chest','Inferior Stamina|Lesser Stamina|Stamina|Greater Stamina|Superior Stamina|Major Stamina'),Bracers:EK('Bracer','Inferior Stamina|Minor Stamina|Lesser Stamina|Stamina|Greater Stamina|Superior Stamina'),Boots:EK('Boots','Minor Stamina|Lesser Stamina|Stamina|Greater Stamina'),Cloak:EK('Cloak','Minor Protection|Lesser Protection|Defense|Greater Defense|Superior Defense')};
@@ -326,16 +349,14 @@ const gear=()=>{
 const gearCard=([z,a])=>`<div class="gs"><h4>${z}</h4>${card(a).replace('</span></div>',`<br>${esc(a[4].split(';')[0])}</span></div>`)}</div>`;
 async function extra(){
   const box=$('extra');
-  $('dfn').textContent={normal:'',hard:'Adds alcohol, enchants and upgrades.',insane:'Adds everything your subclass can use.'}[diff];
+  $('dfn').textContent={normal:'',hard:'Adds alcohol, enchants and upgrades.',insane:'Adds everything else worth carrying.'}[diff];
   if(diff==='normal'){box.innerHTML='';return}
   if(!ALL){box.innerHTML='<p class="muted" style="margin-top:24px">Loading the list.</p>';if(!await loadAll()){box.innerHTML='<p style="margin-top:24px">The list did not load. Reload the page to try again.</p>';return}return extra()}
   let h=`<div class="slot">${ICON.Alcohol}<h3>Alcohol</h3><div class="in"><div class="many">${usable('Alcohol').map(card).join('')}</div></div></div>`;
   h+=`<div class="slot">${ICON.Enchants}<h3>Enchants and upgrades</h3><div class="in"><p class="gp">Each piece of gear holds one of these. These are the best ones that suit your level. For enchants, that means up to 5 Enchanting skill for each of your levels.</p><div class="many">${gear().map(gearCard).join('')}</div></div></div>`;
-  if(diff==='insane'){const r=rest();h+=`<div class="ev"><h2>Everything else for ${/^[AEIOU]/.test(spec.s)?'an':'a'} ${spec.s}</h2><p>All ${r.reduce((a,x)=>a+x[1].length,0).toLocaleString('en-US')} other items your subclass can make use of at level ${level}, including ones not confirmed in the game. Weaker versions of the same thing are left out.</p><p><button class="btn" data-skip>Skip to What to buy next</button></p>${r.map(([g,a])=>`<details data-g="${g}"${shut.has(g)?'':' open'}><summary>${g} (${a.length})</summary><div class="many">${a.map(card).join('')}</div></details>`).join('')}</div>`}
+  if(diff==='insane')h+=`<div class="ev"><h2>Everything else for ${/^[AEIOU]/.test(spec.s)?'an':'a'} ${spec.s}</h2><p>Each of these does a different job, and none repeats or replaces your picks above. You get the best one for level ${level}.</p>${rest().map(([g,a])=>`<div class="job"><h3>${g}</h3><div class="many">${a.map(card).join('')}</div></div>`).join('')}</div>`;
   box.innerHTML=h;
 }
-$('extra').onclick=e=>{if(e.target.dataset?.skip!==undefined)$('next').scrollIntoView()};
-$('extra').addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g)shut[e.target.open?'delete':'add'](g)},true);
 const NOTES=r=>({Food:'Food',Drinks:'Drinks',Bandages:'Bandages and first aid','Healing potions':'Potions','Mana potions':'Potions','Regeneration elixirs':'Elixirs and flasks','Elixirs by type':'Elixirs and flasks','Weapon buffs':'Weapon buffs','Campfire buffs':'Camping'})[r.h2]||(r.h2==='Extras'?(/oison/.test(r.h3)?'Weapon buffs':/scrolls/.test(r.h3)?'Scrolls':/stones|gems/.test(r.h3)?'Class-made items':r.h3==='Ammo'?'Ammo':/otion/.test(r.h3)?'Potions':'Other usable items'):'');
 async function items(){
   if(!ALL){$('cnt').textContent='Loading the list.';if(!await loadAll()){$('cnt').textContent='The list did not load. Reload the page to try again.';return}}
