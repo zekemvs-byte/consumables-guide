@@ -62,7 +62,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 .rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:44px;margin-top:-12px;border:3px solid #1c1826;border-radius:4px;background:#fff}
 .rng::-moz-range-thumb{width:12px;height:38px;border:3px solid #1c1826;border-radius:4px;background:#fff}
 #df{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}#df label{font-weight:700}#diff{min-height:44px;padding:8px 14px;border:0;border-radius:4px;background:var(--on);color:var(--c);font-weight:700;font-size:16px}#diff option{background:#fff;color:#1c1826}@media(max-width:760px){#df{grid-column:1/-1;order:3;margin-top:6px}}
-#extra .slot{margin-top:30px}#extra h4{font-size:15px;color:var(--xpt);margin:12px 0 2px}.many{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 40px}.many .it{overflow-wrap:anywhere}#extra .ev{border-top:4px solid var(--xp);margin-top:36px;padding-top:24px}#extra .ev p{margin:8px 0 16px;max-width:75ch}#extra details{border-top:2px solid var(--ink);content-visibility:auto;contain-intrinsic-size:auto 900px}#extra summary{cursor:pointer;min-height:52px;display:list-item;padding-block:14px 8px;font-size:22px;font-weight:700;font-family:Grenze,Georgia,serif}
+#extra .slot{margin-top:30px}#extra h4{font-size:15px;color:var(--xpt);margin:12px 0 2px}.gp{max-width:75ch;margin-bottom:6px}.gs{padding-bottom:10px}.gs .it{padding-block:2px 6px}.stg{border-top:1px dashed var(--soft);padding-top:5px}.many{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 40px}.many .it{overflow-wrap:anywhere}#extra .ev{border-top:4px solid var(--xp);margin-top:36px;padding-top:24px}#extra .ev p{margin:8px 0 16px;max-width:75ch}#extra details{border-top:2px solid var(--ink);}#extra summary{cursor:pointer;min-height:52px;display:list-item;padding-block:14px 8px;font-size:22px;font-weight:700;font-family:Grenze,Georgia,serif}
 .bar{position:sticky;top:0;z-index:5;background:var(--c);color:var(--on);padding-block:12px}.bar .lv{display:grid;grid-template-columns:auto 48px minmax(0,1fr) 48px;gap:12px;align-items:center}.bar label{font-weight:700;min-width:7.6em}.lvn{font-family:Grenze,Georgia,serif;font-size:28px;margin-left:4px}.bar :focus-visible{outline-color:var(--on)}@media(max-width:600px){.bar{padding-block:8px}.bar .lv{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px 10px}.bar label{grid-column:1/-1}.bar .rng,.bar .lv button{height:40px}}
 #flask{width:100%;max-height:310px;display:block}#liq{transition:transform .35s ease-out}
 @media(max-width:760px){#classes{grid-template-columns:repeat(3,1fr)}#classes button{min-height:46px}#classes button[aria-pressed=true]{padding-bottom:8px;box-shadow:inset 0 -5px var(--o)}
@@ -167,6 +167,7 @@ Bandage:svg(`<path d="M22 32h16v6H20" fill="#fff" ${K}/><circle cx="19" cy="22" 
 'Healing potion':bottle('#e0364c'),'Mana potion':bottle('#2f6fe0'),
 Elixirs:svg(`<path d="M17 9h10v8l5 5v15H12V22l5-5Z" fill="#fff" ${K}/><path d="M13 25h18v11H13Z" fill="#9a4fe0"/><path d="M17 9h10v8l5 5v15H12V22l5-5Z" fill="none" ${K}/><path d="M16 5h12v5H16Z" fill="#b98350" ${K}/>`),
 'Weapon buff':svg(`<path d="M37 6 19 24l-4-4L33 5Z" fill="#fff" ${K}/><path d="m10 19 11 11M15 25l-7 9" fill="none" ${K}/><path d="M22 34h15l-3 5H25Z" fill="#8b93a6" ${K}/>`),
+Enchants:svg(`<path d="M11 8h21v24a4 4 0 0 1-4 4H11Z" fill="#fff" ${K}/><path d="M11 36a4 4 0 0 1-4-4v-3h17v3a4 4 0 0 0 4 4Z" fill="#e4def0" ${K}/><path d="m21 11 2 5.500 5.500 2-5.500 2-2 5.500-2-5.500-5.500-2 5.500-2Z" fill="#9a4fe0" ${K}/>`),
 Alcohol:svg(`<path d="M9 13h20v25H9Z" fill="#f2b233" ${K}/><path d="M29 18h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-4" fill="none" ${K}/><path d="M15 22v11M23 22v11" fill="none" ${K}/><path d="M7 14c-1-5 4-8 7-6 2-4 9-4 10 0 4-2 8 1 7 6-1 3-5 3-6 1-2 3-6 3-7 0-3 2-10 2-11-1Z" fill="#fff" ${K}/>`),
 Extras:svg(`<path d="M22 6c2 7 10 9 10 18a10 10 0 0 1-20 0c0-5 4-7 5-11 3 2 4 4 4 6 2-4 2-8 1-13Z" fill="#ff9a2e" ${K}/><path d="m9 38 26-6M9 32l26 6" fill="none" stroke="#7d5029" stroke-width="5" stroke-linecap="round"/>`)};
 const band=(s,L)=>s.b.find(b=>L>=b[0]&&L<=b[1]);
@@ -249,7 +250,7 @@ $('specs').onclick=e=>{const s=e.target.dataset.s;if(s)setSpec(D.specs.find(x=>x
 $('copy').onclick=async()=>{
   const t=[`${spec.s}, level ${level}${diff==='normal'?'':diff==='hard'?', Hard':', Insane'}`];
   spec.cols.flatMap((h,ci)=>h==='Extras'?[['Campfire',ci],[h,ci]]:[[h,ci]]).forEach(([h,ci])=>{const a=active(spec,level,ci).filter(x=>mineIn(h,x));if(a.length)t.push('',h,...a.flatMap(x=>x.map(y=>'- '+y[0].map(i=>nm(i).n+(px(i)==null?'':` [${coin(px(i))}]`)).join(' or '))),...[orBuy(spec,level,ci)].filter(Boolean).map(([w,i])=>`- ${w}: ${nm(i).n}${px(i)==null?'':` [${coin(px(i))}]`}`))});
-  if(diff!=='normal'&&ALL){const ln=x=>`- ${x[0]}${cost(x)?` [${cost(x)}]`:''}`;t.push('','Alcohol',...buffs().flat().map(ln));if(diff==='insane')rest().forEach(([g,a])=>t.push('',g+' (everything)',...a.map(ln)))}
+  if(diff!=='normal'&&ALL){const ln=x=>`- ${x[0]}${cost(x)?` [${cost(x)}]`:''}`;t.push('','Alcohol',...usable('Alcohol').map(ln),'','Enchants and upgrades',...gear().map(([z,a,b])=>`- ${z}: ${[a&&a[0]+(cost(a)?` [${cost(a)}]`:''),b&&'strongest '+b[0]].filter(Boolean).join(', ')}`));if(diff==='insane')rest().forEach(([g,a])=>t.push('',g+'',...a.map(ln)))}
   try{await navigator.clipboard.writeText(t.join('\n'));$('cmsg').textContent='Copied.'}catch{$('cmsg').textContent='Your browser blocked copying. Select the list and copy it by hand.'}
   $('cmsg').hidden=false;
 };
@@ -260,19 +261,71 @@ let ALL=null,asked=null;const open=new Set(),shut=new Set();
 const loadAll=()=>asked??=fetch('all-items.json',{cache:'no-cache'}).then(a=>{if(!a.ok)throw 0;return a.json()}).then(j=>{ALL=j;return true}).catch(()=>{asked=null;return false});
 const eff=t=>typeof t==='string'?t:(t.filter(x=>x[0]<=level).pop()||t[0])[1];
 const cost=x=>{const c=!(x[6]&2)&&now()?.p[x[0]];return c?coin(c):''};
-// Hard adds alcohol to Your level. Insane adds everything, confirmed or not.
-const usable=g=>ALL.i.filter(x=>x[2]===ALL.g.indexOf(g)&&x[1]<=level&&(diff==='insane'||!(x[6]&1))),fun=x=>/alcoholic beverage|^Sets your breath/.test(eff(x[3]));
+// Hard adds alcohol and enchants to Your level. Insane adds everything the spec can use, confirmed or not.
+const usable=g=>ALL.i.filter(x=>x[2]===ALL.g.indexOf(g)&&x[1]<=level&&(diff==='insane'||!(x[6]&1))&&fits(x)&&!(x[6]&1&&ALL.i.some(y=>y[0]===x[0]&&!(y[6]&1))));
+// What each spec makes use of. An item with none of these, or only stats the spec does not use, is left out.
+const PHYS='str agi ap wdmg crit mhaste mhit armor',SPELL='sp int spi mana scrit haste shit',HEALER='heal sp int spi mana scrit haste shit',USE={
+ 'Balance Druid':SPELL+' nature arcane','Feral Druid (cat)':PHYS+' mana energy','Feral Druid (bear)':PHYS+' mana rage def threat','Restoration Druid':HEALER+' nature',
+ 'Beast Mastery Hunter':'agi ap rap crit mhaste mhit armor int mana','Marksmanship Hunter':'agi ap rap crit mhaste mhit armor int mana','Survival Hunter':PHYS+' rap int mana',
+ 'Arcane Mage':SPELL+' arcane','Fire Mage':SPELL+' fire','Frost Mage':SPELL+' frost',
+ 'Holy Paladin':HEALER+' holy','Protection Paladin':PHYS+' sp int mana holy def threat','Retribution Paladin':PHYS+' sp int mana holy',
+ 'Discipline Priest':HEALER+' holy','Holy Priest':HEALER+' holy','Shadow Priest':SPELL+' shadow',
+ 'Assassination Rogue':PHYS+' energy poison','Combat Rogue':PHYS+' energy poison','Subtlety Rogue':PHYS+' energy poison',
+ 'Elemental Shaman':SPELL+' nature fire frost','Enhancement Shaman':PHYS+' sp int mana nature fire frost','Restoration Shaman':HEALER+' nature',
+ 'Affliction Warlock':SPELL+' shadow','Demonology Warlock':SPELL+' shadow fire','Destruction Warlock':SPELL+' shadow fire',
+ 'Arms Warrior':PHYS+' rage','Fury Warrior':PHYS+' rage','Protection Warrior':PHYS+' rage def threat'};
+const ANY=new Set('sta hps res speed dmg cure cc sneak xp util'.split(' ')),CLASSES=Object.keys(C);
+const PICKS={};const mine=n=>(PICKS[spec.s]??=new Set(spec.b.flatMap(b=>b[2].flat(2).flatMap(t=>t[0].map(i=>nm(i).n))))).has(n);
+function fits(x){
+  if(mine(x[0]))return true;
+  const T=(x[7]||'').split(' ').filter(Boolean),cl=CLASSES.filter(c=>x[5].includes(c)),u=USE[spec.s].split(' ');
+  if(/Soulstone$/.test(x[0]))return spec.c==='Warlock';
+  if(cl.length&&!cl.includes(spec.c)||!T.length)return false;
+  if(T.includes('@shield')&&!['Paladin','Shaman','Warrior'].includes(spec.c)||T.includes('@2h')&&spec.c==='Rogue'||T.includes('@off')&&(!u.includes('spi')||spec.c==='Paladin'))return false;
+  const own=T.filter(t=>!ANY.has(t)&&t[0]!=='@');
+  return !own.length||own.some(t=>u.includes(t))||T.includes('hps')&&own.every(t=>t==='mana');
+}
 const card=x=>`<div class="it"><b>${esc(x[0])}</b>${cost(x)?` <span class="pr">[${cost(x)}]</span>`:''}<span class="e">${esc(eff(x[3]))||'Not described in the game files'}${x[5]?'<br>Needs '+esc(x[5]):''}${x[6]&1?'<br>Not confirmed in the game':''}</span></div>`;
-const buffs=()=>{const a=usable('Alcohol');return [a.filter(x=>!fun(x)),a.filter(fun)]};
 const rest=()=>ALL.g.filter(g=>g!=='Alcohol').map(g=>[g,usable(g)]).filter(x=>x[1].length);
+// Enchants and upgrades for Hard: gear slot -> chain from weakest to strongest, for each kind of character
+const EK=(sl,x)=>x.split('|').map(n=>'Enchant '+sl+' - '+n);
+const STA={Chest:EK('Chest','Inferior Stamina|Lesser Stamina|Stamina|Greater Stamina|Superior Stamina|Major Stamina'),Bracers:EK('Bracer','Inferior Stamina|Minor Stamina|Lesser Stamina|Stamina|Greater Stamina|Superior Stamina'),Boots:EK('Boots','Minor Stamina|Lesser Stamina|Stamina|Greater Stamina'),Cloak:EK('Cloak','Minor Protection|Lesser Protection|Defense|Greater Defense|Superior Defense')};
+const INT={Chest:EK('Chest','Minor Intellect|Lesser Intellect|Intellect|Greater Intellect|Superior Intellect|Major Intellect'),Boots:EK('Boots','Minor Stamina|Lesser Spirit|Spirit')};
+const HIT={'One-handed weapon':EK('Weapon','Minor Striking|Lesser Striking|Striking|Greater Striking|Fiery Weapon|Grand Crusader'),'Two-handed weapon':EK('2H Weapon','Minor Impact|Lesser Impact|Impact|Greater Impact|Grand Inquisitor')};
+const FIT={
+ str:{Chest:[...EK('Chest','Inferior Stamina|Lesser Stamina|Stamina|Minor Stats|Lesser Stats|Stats|Greater Stats')],Bracers:EK('Bracer','Minor Strength|Lesser Strength|Strength|Greater Strength|Superior Strength'),Gloves:EK('Gloves','Strength|Greater Strength|Superior Strength'),Boots:EK('Boots','Minor Agility|Lesser Agility|Agility|Greater Agility'),Cloak:EK('Cloak','Minor Agility|Agility'),Necklace:EK('Necklace','Strength'),'Armor kit':['Light Armor Kit','Medium Armor Kit','Forceful Medium Armor Kit','Forceful Heavy Armor Kit','Forceful Thick Armor Kit','Forceful Rugged Armor Kit'],'Head or legs':['Arcanum of Rapidity'],Shoulders:['Zandalar Signet of Might','Might of the Scourge']},
+ tank:{...STA,Gloves:EK('Gloves','Agility|Greater Agility|Superior Agility'),Necklace:EK('Necklace','Deflection'),'Armor kit':['Light Armor Kit','Medium Armor Kit','Heavy Armor Kit','Thick Armor Kit','Rugged Armor Kit','Wild Leather Armor Kit'],'Head or legs':['Lesser Arcanum of Constitution'],Shoulders:['Fortitude of the Scourge']},
+ cast:{'One-handed weapon':EK('Weapon','Revelation|Grand Sorcerer|Spell Power'),'Two-handed weapon':EK('2H Weapon','Lesser Intellect|Grand Arcanist|Spellblasting'),...INT,Bracers:EK('Bracer','Minor Intellect|Lesser Intellect|Intellect|Greater Intellect|Greater Spellpower'),Gloves:EK('Gloves','Minor Haste'),Necklace:EK('Necklace','Spell Power'),'Armor kit':['Light Armor Kit','Medium Armor Kit','Mystic Medium Armor Kit','Mystic Heavy Armor Kit','Mystic Thick Armor Kit','Mystic Rugged Armor Kit'],'Head or legs':['Arcanum of Focus'],Shoulders:['Zandalar Signet of Mojo','Power of the Scourge']},
+ heal:{'One-handed weapon':EK('Weapon','Insight|Healing Power'),'Two-handed weapon':EK('2H Weapon','Lesser Intellect|Mighty Healing Power'),...INT,Bracers:EK('Bracer','Minor Intellect|Minor Healing Power|Lesser Healing Power|Healing Power'),Gloves:EK('Gloves','Minor Haste|Healing Power'),Necklace:EK('Necklace','Healing Power'),'Armor kit':['Light Armor Kit','Medium Armor Kit','Mystic Medium Armor Kit','Mystic Heavy Armor Kit','Mystic Thick Armor Kit','Mystic Rugged Armor Kit'],'Head or legs':['Arcanum of Focus'],Shoulders:['Zandalar Signet of Serenity','Resilience of the Scourge']}};
+FIT.agi={...FIT.str,Bracers:EK('Bracer','Minor Agility|Lesser Agility|Greater Agility|Superior Agility'),Gloves:EK('Gloves','Agility|Greater Agility|Superior Agility'),Necklace:EK('Necklace','Agility')};
+const SHSTA={Shield:EK('Shield','Minor Stamina|Lesser Stamina|Stamina|Greater Stamina|Excellent Stamina')},SHSPI={Shield:EK('Shield','Lesser Spirit|Spirit|Greater Spirit|Superior Spirit|Law of Nature')};
+const W1={'One-handed weapon':HIT['One-handed weapon']},W2={'Two-handed weapon':HIT['Two-handed weapon']},STAFF={'Two-handed weapon':EK('2H Weapon','Lesser Agility|Agility')},HEADS=n=>({'Head or legs':['Arcanum of '+(n[1]||'Focus'),n[0]]});
+const SCOPE={'Bow or gun':['Crude Scope','Standard Scope','Accurate Scope','Deadly Scope','Sniper Scope']},GL=(...x)=>({Gloves:EK('Gloves','Minor Haste|'+x.join('|'))}),OFF=n=>({'Off-hand':EK('Off-Hand',n)});
+const GEAR={
+ 'Balance Druid':['cast',GL('Natural Power'),OFF('Superior Intellect')],'Feral Druid (cat)':['str',{'Two-handed weapon':EK('2H Weapon','Lesser Agility|Lesser Strength|Agility')}],'Feral Druid (bear)':['tank',STAFF],'Restoration Druid':['heal',OFF('Wisdom'),HEADS(["Animist's Caress"])],
+ 'Beast Mastery Hunter':['agi',SCOPE,STAFF,HEADS(["Falcon's Call",'Rapidity'])],'Marksmanship Hunter':['agi',SCOPE,STAFF,HEADS(["Falcon's Call",'Rapidity'])],'Survival Hunter':['agi',W1,STAFF,HEADS(["Falcon's Call",'Rapidity'])],
+ 'Arcane Mage':['cast',GL('Arcane Power'),OFF('Superior Intellect'),HEADS(['Presence of Sight'])],'Fire Mage':['cast',GL('Fire Power'),OFF('Superior Intellect'),HEADS(['Presence of Sight'])],'Frost Mage':['cast',{'One-handed weapon':EK('Weapon',"Revelation|Winter's Might|Grand Sorcerer|Spell Power")},GL('Frost Power'),OFF('Superior Intellect'),HEADS(['Presence of Sight'])],
+ 'Holy Paladin':['heal',SHSPI,HEADS(["Syncretist's Sigil"])],'Protection Paladin':['tank',W1,SHSTA],'Retribution Paladin':['str',W2],
+ 'Discipline Priest':['heal',OFF('Wisdom'),HEADS(['Prophetic Aura'])],'Holy Priest':['heal',OFF('Wisdom'),HEADS(['Prophetic Aura'])],'Shadow Priest':['cast',GL('Shadow Power'),OFF('Superior Intellect')],
+ 'Assassination Rogue':['agi',W1,HEADS(["Death's Embrace",'Rapidity'])],'Combat Rogue':['agi',W1,HEADS(["Death's Embrace",'Rapidity'])],'Subtlety Rogue':['agi',W1,HEADS(["Death's Embrace",'Rapidity'])],
+ 'Elemental Shaman':['cast',SHSPI,GL('Natural Power'),HEADS(["Vodouisant's Vigilant Embrace"])],'Enhancement Shaman':['str',W1,W2],'Restoration Shaman':['heal',SHSPI,HEADS(["Vodouisant's Vigilant Embrace"])],
+ 'Affliction Warlock':['cast',GL('Shadow Power'),OFF('Superior Intellect'),HEADS(['Hoodoo Hex'])],'Demonology Warlock':['cast',GL('Shadow Power'),OFF('Superior Intellect'),HEADS(['Hoodoo Hex'])],'Destruction Warlock':['cast',GL('Shadow Power'),OFF('Superior Intellect'),HEADS(['Hoodoo Hex'])],
+ 'Arms Warrior':['str',W2],'Fury Warrior':['str',W1],'Protection Warrior':['tank',W1,SHSTA,{'Head or legs':['Lesser Arcanum of Constitution','Presence of Might']}]};
+const SLOTS=['One-handed weapon','Two-handed weapon','Off-hand','Shield','Bow or gun','Head or legs','Necklace','Shoulders','Cloak','Chest','Bracers','Gloves','Boots','Boots, for speed','Armor kit'];
+// the level each pick suits: 5 Enchanting skill a level, or the item's own level. Arcanums are level 50 items, and shoulder enchants come from level 60 raids.
+const suits=x=>Math.max(x[1],/^Enchant /.test(x[0])?Math.ceil(+(x[4].match(/Enchanting (\d+)/)||[0,300])[1]/5):/Arcanum/.test(x[0])?50:/Zandalar|Scourge$/.test(x[0])?60:0);
+const gear=()=>{
+  const g=ALL.g.indexOf('Enchants and upgrades'),by=n=>ALL.i.find(x=>x[2]===g&&x[0]===n&&!(x[6]&1)),[k,...add]=GEAR[spec.s],m=Object.assign({},FIT[k],...add,{'Boots, for speed':EK('Boots','Minor Speed|Speed')});
+  return SLOTS.filter(z=>m[z]).map(z=>{const c=m[z].map(by),can=c.filter(x=>/^Enchant /.test(x[0])?true:suits(x)<=level),top=can[can.length-1],fit=c.filter(x=>suits(x)<=level).pop();return [z,fit,top===fit?null:top]}).filter(x=>x[1]||x[2])};
+const gearCard=([z,a,b])=>`<div class="gs"><h4>${z}</h4>${a?card(a).replace('</span></div>',`<br>${esc(a[4].split(';')[0])}</span></div>`):''}${b?`<div class="stg"><span class="why">Strongest</span>${card(b).replace('</span></div>',`<br>${esc(b[4].split(';')[0])}</span></div>`)}</div>`:''}</div>`;
 async function extra(){
   const box=$('extra');
-  $('dfn').textContent={normal:'',hard:'Adds alcohol.',insane:'Adds absolutely everything.'}[diff];
+  $('dfn').textContent={normal:'',hard:'Adds alcohol, enchants and upgrades.',insane:'Adds everything your subclass can use.'}[diff];
   if(diff==='normal'){box.innerHTML='';return}
   if(!ALL){box.innerHTML='<p class="muted" style="margin-top:24px">Loading the list.</p>';if(!await loadAll()){box.innerHTML='<p style="margin-top:24px">The list did not load. Reload the page to try again.</p>';return}return extra()}
-  const [b,f]=buffs();
-  let h=`<div class="slot">${ICON.Alcohol}<h3>Alcohol</h3><div class="in"><h4>These give a buff or restore something</h4><div class="many">${b.map(card).join('')}</div>${f.length?`<h4>These are just for fun</h4><div class="many">${f.map(card).join('')}</div>`:''}</div></div>`;
-  if(diff==='insane'){const r=rest();h+=`<div class="ev"><h2>And absolutely everything else</h2><p>All ${r.reduce((a,x)=>a+x[1].length,0).toLocaleString('en-US')} other items for level ${level} or lower. This includes items for other classes and items not confirmed in the game.</p><p><button class="btn" data-skip>Skip to What to buy next</button></p>${r.map(([g,a])=>`<details data-g="${g}"${shut.has(g)?'':' open'}><summary>${g} (${a.length})</summary><div class="many">${a.map(card).join('')}</div></details>`).join('')}</div>`}
+  let h=`<div class="slot">${ICON.Alcohol}<h3>Alcohol</h3><div class="in"><div class="many">${usable('Alcohol').map(card).join('')}</div></div></div>`;
+  h+=`<div class="slot">${ICON.Enchants}<h3>Enchants and upgrades</h3><div class="in"><p class="gp">Each piece of gear holds one of these. The first pick in each slot suits your level: it needs up to 5 Enchanting skill for each of your levels. Strongest is the best one for your spec. Enchant scrolls have no level requirement, so you can use it now if someone can make it for you.</p><div class="many">${gear().map(gearCard).join('')}</div></div></div>`;
+  if(diff==='insane'){const r=rest();h+=`<div class="ev"><h2>Everything else for ${/^[AEIOU]/.test(spec.s)?'an':'a'} ${spec.s}</h2><p>All ${r.reduce((a,x)=>a+x[1].length,0).toLocaleString('en-US')} other items your subclass can make use of at level ${level}, including ones not confirmed in the game.</p><p><button class="btn" data-skip>Skip to What to buy next</button></p>${r.map(([g,a])=>`<details data-g="${g}"${shut.has(g)?'':' open'}><summary>${g} (${a.length})</summary><div class="many">${a.map(card).join('')}</div></details>`).join('')}</div>`}
   box.innerHTML=h;
 }
 $('extra').onclick=e=>{if(e.target.dataset?.skip!==undefined)$('next').scrollIntoView()};
