@@ -61,8 +61,6 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 .rng::-moz-range-track{height:20px;border:3px solid #1c1826;border-radius:3px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#1c1826 calc(10% - 2px) 10%),linear-gradient(90deg,#9a4fe0 var(--f),#efe9f7 var(--f))}
 .rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:44px;margin-top:-12px;border:3px solid #1c1826;border-radius:4px;background:#fff}
 .rng::-moz-range-thumb{width:12px;height:38px;border:3px solid #1c1826;border-radius:4px;background:#fff}
-#df{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}#df label{font-weight:700}#diff{min-height:44px;padding:8px 14px;border:0;border-radius:4px;background:var(--on);color:var(--c);font-weight:700;font-size:16px}#diff option{background:#fff;color:#1c1826}@media(max-width:760px){#df{grid-column:1/-1;order:3;margin-top:6px}}
-#extra .slot{margin-top:30px}#extra h4{font-size:15px;color:var(--xpt);margin:12px 0 2px}.gp{max-width:75ch;margin-bottom:6px}.gs{padding-bottom:10px}.gs .it{padding-block:2px 6px}.many{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 40px}.many .it{overflow-wrap:anywhere}#extra .ev{border-top:4px solid var(--xp);margin-top:36px;padding-top:24px}#extra .ev p{margin:8px 0 16px;max-width:75ch}#extra .job{border-top:2px solid var(--ink);padding-block:14px 18px}#extra .job h3{margin-bottom:6px}
 .bar{position:sticky;top:0;z-index:5;background:var(--c);color:var(--on);padding-block:12px}.bar .lv{display:grid;grid-template-columns:auto 48px minmax(0,1fr) 48px;gap:12px;align-items:center}.bar label{font-weight:700;min-width:7.6em}.lvn{font-family:Grenze,Georgia,serif;font-size:28px;margin-left:4px}.bar :focus-visible{outline-color:var(--on)}@media(max-width:600px){.bar{padding-block:8px}.bar .lv{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px 10px}.bar label{grid-column:1/-1}.bar .rng,.bar .lv button{height:40px}}
 #flask{width:100%;max-height:310px;display:block}#liq{transition:transform .35s ease-out}
 @media(max-width:760px){#classes{grid-template-columns:repeat(3,1fr)}#classes button{min-height:46px}#classes button[aria-pressed=true]{padding-bottom:8px;box-shadow:inset 0 -5px var(--o)}
@@ -72,8 +70,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 <section id="hero"><div class="wrap"><div class="txt">
 <div id="specs" role="group" aria-label="Spec"></div>
 <h2 id="sname"></h2><p id="snote"></p>
-<div id="lv" class="lv"><label for="level">Your level</label><button data-st="-1" aria-label="One level down">−</button><input id="level" class="rng" type="range" min="1" max="60" value="24"><button data-st="1" aria-label="One level up">+</button></div>
-<div id="df"><label for="diff">Difficulty</label><select id="diff"><option value="normal">Normal</option><option value="hard">Hard</option><option value="insane">Insane</option></select><span id="dfn"></span></div></div>
+<div id="lv" class="lv"><label for="level">Your level</label><button data-st="-1" aria-label="One level down">−</button><input id="level" class="rng" type="range" min="1" max="60" value="24"><button data-st="1" aria-label="One level up">+</button></div></div>
 <svg id="flask" viewBox="0 0 240 280" role="img" aria-labelledby="ft"><title id="ft"></title>
 <defs><clipPath id="body"><path d="M96 62V112C48 128 20 160 20 194A100 74 0 0 0 220 194C220 160 192 128 144 112V62Z"/></clipPath><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b06af0"/><stop offset="1" stop-color="#6a22ad"/></linearGradient></defs>
 <ellipse cx="124" cy="268" rx="92" ry="9" fill="#1c1826" opacity=".28"/>
@@ -103,7 +100,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 @media(max-width:600px){#slots,#slots>div:last-child{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="now" class="wrap"><div class="hd"><h2 id="nowh"></h2><button class="btn" id="copy">Copy this list</button></div>
-<p id="cmsg" role="status" class="muted" hidden></p><div id="slots"></div><div id="extra"></div></section>
+<p id="cmsg" role="status" class="muted" hidden></p><div id="slots"></div></section>
 <section id="next"><div class="wrap"><h2>What to buy next</h2><div id="nx"></div></div></section>
 <style>
 #full{padding-block:40px 20px}#full .chain{margin-bottom:7px}#full table{font-size:14px;line-height:1.35;margin-top:16px}
@@ -167,8 +164,6 @@ Bandage:svg(`<path d="M22 32h16v6H20" fill="#fff" ${K}/><circle cx="19" cy="22" 
 'Healing potion':bottle('#e0364c'),'Mana potion':bottle('#2f6fe0'),
 Elixirs:svg(`<path d="M17 9h10v8l5 5v15H12V22l5-5Z" fill="#fff" ${K}/><path d="M13 25h18v11H13Z" fill="#9a4fe0"/><path d="M17 9h10v8l5 5v15H12V22l5-5Z" fill="none" ${K}/><path d="M16 5h12v5H16Z" fill="#b98350" ${K}/>`),
 'Weapon buff':svg(`<path d="M37 6 19 24l-4-4L33 5Z" fill="#fff" ${K}/><path d="m10 19 11 11M15 25l-7 9" fill="none" ${K}/><path d="M22 34h15l-3 5H25Z" fill="#8b93a6" ${K}/>`),
-Enchants:svg(`<path d="M11 8h21v24a4 4 0 0 1-4 4H11Z" fill="#fff" ${K}/><path d="M11 36a4 4 0 0 1-4-4v-3h17v3a4 4 0 0 0 4 4Z" fill="#e4def0" ${K}/><path d="m21 11 2 5.500 5.500 2-5.500 2-2 5.500-2-5.500-5.500-2 5.500-2Z" fill="#9a4fe0" ${K}/>`),
-Alcohol:svg(`<path d="M9 13h20v25H9Z" fill="#f2b233" ${K}/><path d="M29 18h4a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-4" fill="none" ${K}/><path d="M15 22v11M23 22v11" fill="none" ${K}/><path d="M7 14c-1-5 4-8 7-6 2-4 9-4 10 0 4-2 8 1 7 6-1 3-5 3-6 1-2 3-6 3-7 0-3 2-10 2-11-1Z" fill="#fff" ${K}/>`),
 Extras:svg(`<path d="M22 6c2 7 10 9 10 18a10 10 0 0 1-20 0c0-5 4-7 5-11 3 2 4 4 4 6 2-4 2-8 1-13Z" fill="#ff9a2e" ${K}/><path d="m9 38 26-6M9 32l26 6" fill="none" stroke="#7d5029" stroke-width="5" stroke-linecap="round"/>`)};
 const band=(s,L)=>s.b.find(b=>L>=b[0]&&L<=b[1]);
 // what each line of the table means at one level: the last item in it you can already use
@@ -224,14 +219,14 @@ function setHouse(h){house=h;store('ah',h);redraw();loadPrices()}
 // a page left open picks up new prices when you come back to it
 let seen=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-seen>9e5){seen=Date.now();loadPrices(true)}});
 function redraw(){ahUI();planner();show()}
-let diff=['hard','insane'].includes(store('diff'))?store('diff'):'normal';
+
 document.querySelectorAll('[data-ah]').forEach(b=>b.onclick=()=>{ahUI();$('ah').showModal()});
 $('ah').onclick=e=>{if(e.target===$('ah'))$('ah').close();const b=e.target.closest('.seg button');if(b){const k=+b.parentNode.dataset.k,h=house.split('/');h[k]=b.dataset.v;setHouse(h.join('/'));document.querySelector(`.seg[data-k="${k}"] [data-v="${b.dataset.v}"]`).focus()}};
 $('ahd').onclick=()=>$('ah').close();
 function lvl(){
   document.querySelectorAll('.rng').forEach(e=>{e.value=level;e.style.setProperty('--f',(level-1)/59*100+'%')});document.querySelectorAll('.lvn').forEach(e=>e.textContent=level);$('num').textContent=level;$('ft').textContent='Potion flask filled to level '+level;
   $('liq').setAttribute('style',`transform:translateY(${266-level/60*192}px)`);
-  $('nowh').textContent='Use these at level '+level+(diff==='normal'?'':diff==='hard'?' on Hard':' on Insane');$('cmsg').hidden=true;
+  $('nowh').textContent='Use these at level '+level;$('cmsg').hidden=true;
   const S=spec.cols.flatMap((h,i)=>h==='Extras'?[['Campfire',slotHTML('Campfire',i)],[h,slotHTML(h,i)]]:[[h,slotHTML(h,i)]]),pick=f=>'<div>'+S.filter(x=>f(x[0])).map(x=>x[1]).join('')+'</div>',late=h=>['Weapon buff','Campfire','Extras'].includes(h);
   $('slots').innerHTML=pick(h=>h!=='Elixirs'&&!late(h))+pick(h=>h==='Elixirs')+pick(late);
   const out=[];let prev=setAt(level);
@@ -240,123 +235,26 @@ function lvl(){
   $('full').querySelector('tbody').innerHTML=spec.b.map(b=>`<tr class="${level>=b[0]&&level<=b[1]?'on':''}"><td>${b[0]}–${b[1]}</td>`+b[2].map((c,i)=>`<td data-l="${spec.cols[i]}"><div>${c.map(ch=>`<div class="chain">${ch.map(t=>(camp.has(nm(t[0][0]).n)?'Campfire: ':'')+t[0].map(x=>esc(nm(x).n.replace(spec.cols[i]==='Bandage'?' Bandage':'\u0000',''))+ptx(x)).join(' or ')+` <b>(${spec.cols[i]==='Bandage'?'skill ':''}${t[1]})</b>`).join(' → ')}</div>`).join('')+buyRow(spec,b,i)||'<span class="muted">None</span>'}</div></td>`).join('')+'</tr>').join('');
   store('spec',spec.id);store('level',level);
 }
-const show=()=>{if(!$('planner-view').hidden)extra();if(!$('items-view').hidden)items();if(!$('totals-view').hidden)refs()};
+const show=()=>{if(!$('items-view').hidden)items();if(!$('totals-view').hidden)refs()};
 let due=0;const go=n=>{level=Math.min(60,Math.max(1,n));lvl();cancelAnimationFrame(due);due=requestAnimationFrame(show)};
 document.querySelectorAll('.rng').forEach(e=>e.addEventListener('input',()=>go(+e.value)));document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>go(level+ +b.dataset.st));
-$('diff').value=diff;$('diff').onchange=e=>{diff=e.target.value;store('diff',diff);lvl();show()};
-const setSpec=(s,sel)=>{spec=s;planner();extra();document.querySelector(sel)?.focus();try{history.replaceState(null,'','#'+s.id)}catch{}};
+
+const setSpec=(s,sel)=>{spec=s;planner();document.querySelector(sel)?.focus();try{history.replaceState(null,'','#'+s.id)}catch{}};
 $('classes').onclick=e=>{const c=e.target.dataset.c;if(c)setSpec(D.specs.find(s=>s.c===c),`[data-c=${c}]`)};
 $('specs').onclick=e=>{const s=e.target.dataset.s;if(s)setSpec(D.specs.find(x=>x.id===s),`[data-s=${s}]`)};
 $('copy').onclick=async()=>{
-  const t=[`${spec.s}, level ${level}${diff==='normal'?'':diff==='hard'?', Hard':', Insane'}`];
+  const t=[`${spec.s}, level ${level}`];
   spec.cols.flatMap((h,ci)=>h==='Extras'?[['Campfire',ci],[h,ci]]:[[h,ci]]).forEach(([h,ci])=>{const a=active(spec,level,ci).filter(x=>mineIn(h,x));if(a.length)t.push('',h,...a.flatMap(x=>x.map(y=>'- '+y[0].map(i=>nm(i).n+(px(i)==null?'':` [${coin(px(i))}]`)).join(' or '))),...[orBuy(spec,level,ci)].filter(Boolean).map(([w,i])=>`- ${w}: ${nm(i).n}${px(i)==null?'':` [${coin(px(i))}]`}`))});
-  if(diff!=='normal'&&ALL){const ln=x=>`- ${x[0]}${cost(x)?` [${cost(x)}]`:''}`;t.push('','Alcohol',...usable('Alcohol').map(ln),'','Enchants and upgrades',...gear().map(([z,a])=>`- ${z}: ${a[0]}${cost(a)?` [${cost(a)}]`:''}`));if(diff==='insane')rest().forEach(([g,a])=>t.push('',g+'',...a.map(ln)))}
   try{await navigator.clipboard.writeText(t.join('\n'));$('cmsg').textContent='Copied.'}catch{$('cmsg').textContent='Your browser blocked copying. Select the list and copy it by hand.'}
   $('cmsg').hidden=false;
 };
 const lead=r=>r.p.map(p=>`<p>${price(p)}</p>`).join(''),notes=r=>r.n.length?`<ul>${r.n.map(n=>`<li>${price(n)}</li>`).join('')}</ul>`:'';
 const tbl=(r,rows=r.t.slice(1))=>{const h=r.t[0];return `<table class="${h.length>3?'stack':''}"><thead><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(x=>`<tr>${x.map((c,i)=>`<td data-l="${esc(h[i])}"><div class="lines">${(c==='–'?'None':c).split('\n').map(l=>`<div>${price(l)}</div>`).join('')}</div></td>`).join('')}</tr>`).join('')}</tbody></table>`};
 // every usable item: a file of its own, read when the tab is first opened
+try{localStorage.removeItem('diff')}catch{}
 let ALL=null,asked=null;const open=new Set();
 const loadAll=()=>asked??=fetch('all-items.json',{cache:'no-cache'}).then(a=>{if(!a.ok)throw 0;return a.json()}).then(j=>{ALL=j;return true}).catch(()=>{asked=null;return false});
 const eff=t=>typeof t==='string'?t:(t.filter(x=>x[0]<=level).pop()||t[0])[1];
-const cost=x=>{const c=!(x[6]&2)&&now()?.p[x[0]];return c?coin(c):''};
-// Hard adds alcohol and enchants to Your level. Insane adds everything the spec can use, confirmed or not.
-// Only what suits the level: nothing for later levels, and of several versions of one item only the best you can use now.
-const usable=g=>{
-  const gi=ALL.g.indexOf(g),A=ALL.i.filter(x=>x[2]===gi&&x[8]<=level&&(diff==='insane'||!(x[6]&1))&&fits(x)),real=new Set(A.filter(x=>!(x[6]&1)).map(x=>x[0])),top={},key=x=>{const t=eff(x[3]);return [t?'t'+t.replace(/[\d,.]+/g,'#'):'n'+x[0],+(t.match(/[\d,.]*\d/)||['0'])[0].replace(/,/g,''),'s'+x[9],x[8]]};
-  const K=A.map(x=>[x,key(x)]);
-  for(const [x,[a,n,b,l]] of K)for(const u of x[6]&1?['u']:['u','c']){top[u+a]=Math.max(top[u+a]??0,n);top[u+b]=Math.max(top[u+b]??0,l)}
-  return K.filter(([x,[a,n,b,l]])=>{const u=x[6]&1?'u':'c';return !(x[6]&1)&&mine(x[0])&&setNow().has(x[0])||n>=top[u+a]&&l>=top[u+b]&&!(x[6]&1&&real.has(x[0]))}).map(x=>x[0]);
-};
-const setNow=()=>new Set([...setAt(level).values()].flatMap(t=>t[0].map(i=>nm(i).n)));
-// What each spec makes use of. An item with none of these, or only stats the spec does not use, is left out.
-const PHYS='str agi ap wdmg crit mhaste mhit armor',SPELL='sp int spi mana scrit haste shit',HEALER='heal sp int spi mana scrit haste shit',USE={
- 'Balance Druid':SPELL+' nature arcane','Feral Druid (cat)':PHYS+' mana energy','Feral Druid (bear)':PHYS+' mana rage def threat','Restoration Druid':HEALER+' nature',
- 'Beast Mastery Hunter':'agi ap rap crit mhaste mhit armor int mana','Marksmanship Hunter':'agi ap rap crit mhaste mhit armor int mana','Survival Hunter':PHYS+' rap int mana',
- 'Arcane Mage':SPELL+' arcane','Fire Mage':SPELL+' fire','Frost Mage':SPELL+' frost',
- 'Holy Paladin':HEALER+' holy','Protection Paladin':PHYS+' sp int mana holy def threat','Retribution Paladin':PHYS+' sp int mana holy',
- 'Discipline Priest':HEALER+' holy','Holy Priest':HEALER+' holy','Shadow Priest':SPELL+' shadow',
- 'Assassination Rogue':PHYS+' energy poison','Combat Rogue':PHYS+' energy poison','Subtlety Rogue':PHYS+' energy poison',
- 'Elemental Shaman':SPELL+' nature fire frost','Enhancement Shaman':PHYS+' sp int mana nature fire frost','Restoration Shaman':HEALER+' nature',
- 'Affliction Warlock':SPELL+' shadow','Demonology Warlock':SPELL+' shadow fire','Destruction Warlock':SPELL+' shadow fire',
- 'Arms Warrior':PHYS+' rage','Fury Warrior':PHYS+' rage','Protection Warrior':PHYS+' rage def threat'};
-const ANY=new Set('sta hps res speed dmg cure cc sneak xp util'.split(' ')),CLASSES=Object.keys(C);
-const PICKS={};const mine=n=>(PICKS[spec.s]??=new Set(spec.b.flatMap(b=>b[2].flat(2).flatMap(t=>t[0].map(i=>nm(i).n))))).has(n);
-function fits(x){
-  if(mine(x[0]))return true;
-  const T=(x[7]||'').split(' ').filter(Boolean),cl=CLASSES.filter(c=>x[5].includes(c)),u=USE[spec.s].split(' ');
-  if(/Soulstone$/.test(x[0]))return spec.c==='Warlock';
-  if(/^Mana (Agate|Jade|Citrine|Ruby)$/.test(x[0]))return spec.c==='Mage';
-  if(cl.length&&!cl.includes(spec.c)||!T.length)return false;
-  if(T.includes('@shield')&&!['Paladin','Shaman','Warrior'].includes(spec.c)||T.includes('@2h')&&spec.c==='Rogue'||T.includes('@off')&&(!u.includes('spi')||spec.c==='Paladin'))return false;
-  const own=T.filter(t=>!ANY.has(t)&&t[0]!=='@');
-  return !own.length||own.some(t=>u.includes(t))||T.includes('hps')&&own.every(t=>t==='mana');
-}
-const card=x=>`<div class="it"><b>${esc(x[0])}</b>${cost(x)?` <span class="pr">[${cost(x)}]</span>`:''}<span class="e">${esc(eff(x[3]))||'Not described in the game files'}${x[5]?'<br>Needs '+esc(x[5]):''}${x[6]&1?'<br>Not confirmed in the game':''}</span></div>`;
-// Insane: one item for each job your picks do not already do. Each chain runs from weakest to strongest.
-// A job with a stat is skipped when a pick, a campfire item or a drink above gives that stat.
-const EX=x=>x.split('|').map(n=>'Elixir of '+n);
-const JOBS=[
- ['More buffs',[
-  ['str',EX('Minor Strength|Ogre Strength|Greater Strength')],['agi',EX('Minor Agility|Lesser Agility|Agility|Greater Agility')],['int',EX('Wisdom|Lesser Intellect|Greater Intellect')],['spi',EX('Minor Spirit|Lesser Spirit|Spirit|Greater Spirit')],
-  ['armor',EX('Minor Defense|Lesser Defense|Defense|Greater Defense')],['sp',['Minor Arcane Elixir','Lesser Arcane Elixir','Arcane Elixir','Greater Arcane Elixir']],['fire',EX('Fire Power')],['frost',EX('Frost Power')],['nature',EX('Nature Power')],['holy',EX('Holy Power')],['shadow',EX('Shadow Power')],
-  ['crit',EX('Endless Opportunity')],['mhaste',['Fishliver Oil','Elixir of Endless Rapidity']],['',EX('Endless Power')],['',['Bloodkelp Elixir of Resistance']],['',EX('Endless Experience')]]],
- ['In a fight',[['',['Explosive Rocket','Rough Copper Bomb','Coarse Dynamite','Small Bronze Bomb','Heavy Dynamite','Solid Dynamite','The Big One']],['',['Target Dummy','Advanced Target Dummy','Masterwork Target Dummy']],['',['Compact Harvest Reaper Kit']],['',['Large Rope Net','Magic Dust']],['',['Bag of Marbles']],['wdmg',['Crystal Yield']],['stone',['Minor Healthstone','Lesser Healthstone','Healthstone','Greater Healthstone','Major Healthstone']],['',['Light of Elune']],['',['Minor Soulstone','Lesser Soulstone','Soulstone','Greater Soulstone','Major Soulstone']]]],
- ['Cures',[['',['Anti-Venom','Strong Anti-Venom','Potent Anti-Venom','Powerful Anti-Venom']],['',['Simple Poultice','Clever Poultice','Superior Poultice','Powerful Poultice']],['',['Woolen Tourniquet','Leather Tourniquet','Surgical Tourniquet']]]],
- ['Travel and exploring',[['',['Draught of Water Breathing','Draught of Greater Water Breathing']],['',['Draught of Water Walking']],['',['Swiftness of Zanza']],['',['Gift of Galloping']],['',['Guided Buoyancy Accelerant']],['',['Colossal Parachute']],['',['SAF-T Teleport']],['hide',['Pop-Up Shrub','Stealthman 52']],['',['Catseye Draught']],['',['Draught of Detect Lesser Invisibility']],['',['Draught of Detect Undead']],['',['Draught of Detect Demon']]]],
- ['Camp and upkeep',[['',['Basic Campfire Kit','Journeyman Campfire Kit','Expert Campfire Kit']],['',['Field Repair Bot 74A']]]]];
-const rest=()=>{
-  const picks=setNow(),u=USE[spec.s].split(' '),have=new Set(),at=n=>ALL.i.filter(x=>x[0]===n),drinks=usable('Alcohol');
-  for(const x of [...ALL.i.filter(x=>picks.has(x[0])),...drinks])(x[7]||'').split(' ').forEach(t=>have.add(t));
-  // Healthstones share a cooldown with mana gems, Dark Runes and Thistle Tea
-  if([...picks].some(n=>/Healthstone|^Mana (Agate|Jade|Citrine|Ruby)$|^Dark Rune$|^Thistle Tea$/.test(n)))have.add('stone');
-  if(['Rogue','Druid'].includes(spec.c))have.add('hide');
-  const own=x=>{const c=CLASSES.filter(c=>x[5].includes(c));return !c.length||c.includes(spec.c)};
-  return JOBS.map(([h,js])=>[h,js.map(([t,c])=>{
-    if(t&&have.has(t)||t&&!['stone','hide','wdmg'].includes(t)&&!u.includes(t)||t==='wdmg'&&!u.includes('wdmg')||/Soulstone/.test(c[0])&&spec.c!=='Warlock')return null;
-    if(c.some(n=>picks.has(n)))return null;
-    const a=c.flatMap((n,i)=>at(n).filter(x=>x[8]<=level&&own(x)).map(x=>[x[6]&1?0:1,i,+(eff(x[3]).match(/\d+/)||[0])[0],x])).sort((p,q)=>p[0]-q[0]||p[1]-q[1]||p[2]-q[2]);
-    return a.length?a.pop()[3]:null}).filter(Boolean)]).filter(x=>x[1].length)};
-// Enchants and upgrades for Hard: gear slot -> chain from weakest to strongest, for each kind of character
-const EK=(sl,x)=>x.split('|').map(n=>'Enchant '+sl+' - '+n);
-const STA={Chest:EK('Chest','Inferior Stamina|Lesser Stamina|Stamina|Greater Stamina|Superior Stamina|Major Stamina'),Bracers:EK('Bracer','Inferior Stamina|Minor Stamina|Lesser Stamina|Stamina|Greater Stamina|Superior Stamina'),Boots:EK('Boots','Minor Stamina|Lesser Stamina|Stamina|Greater Stamina'),Cloak:EK('Cloak','Minor Protection|Lesser Protection|Defense|Greater Defense|Superior Defense')};
-const INT={Chest:EK('Chest','Minor Intellect|Lesser Intellect|Intellect|Greater Intellect|Superior Intellect|Major Intellect'),Boots:EK('Boots','Minor Stamina|Lesser Spirit|Spirit')};
-const HIT={'One-handed weapon':EK('Weapon','Minor Striking|Lesser Striking|Striking|Greater Striking|Fiery Weapon|Grand Crusader'),'Two-handed weapon':EK('2H Weapon','Minor Impact|Lesser Impact|Impact|Greater Impact|Grand Inquisitor')};
-const FIT={
- str:{Chest:[...EK('Chest','Inferior Stamina|Lesser Stamina|Stamina|Minor Stats|Lesser Stats|Stats|Greater Stats')],Bracers:EK('Bracer','Minor Strength|Lesser Strength|Strength|Greater Strength|Superior Strength'),Gloves:EK('Gloves','Strength|Greater Strength|Superior Strength'),Boots:EK('Boots','Minor Agility|Lesser Agility|Agility|Greater Agility'),Cloak:EK('Cloak','Minor Agility|Agility'),Necklace:EK('Necklace','Strength'),'Armor kit':['Light Armor Kit','Medium Armor Kit','Forceful Medium Armor Kit','Forceful Heavy Armor Kit','Forceful Thick Armor Kit','Forceful Rugged Armor Kit'],'Head or legs':['Arcanum of Rapidity'],Shoulders:['Zandalar Signet of Might','Might of the Scourge']},
- tank:{...STA,Gloves:EK('Gloves','Agility|Greater Agility|Superior Agility'),Necklace:EK('Necklace','Deflection'),'Armor kit':['Light Armor Kit','Medium Armor Kit','Heavy Armor Kit','Thick Armor Kit','Rugged Armor Kit','Wild Leather Armor Kit'],'Head or legs':['Lesser Arcanum of Constitution'],Shoulders:['Fortitude of the Scourge']},
- cast:{'One-handed weapon':EK('Weapon','Revelation|Grand Sorcerer|Spell Power'),'Two-handed weapon':EK('2H Weapon','Lesser Intellect|Grand Arcanist|Spellblasting'),...INT,Bracers:EK('Bracer','Minor Intellect|Lesser Intellect|Intellect|Greater Intellect|Greater Spellpower'),Gloves:EK('Gloves','Minor Haste'),Necklace:EK('Necklace','Spell Power'),'Armor kit':['Light Armor Kit','Medium Armor Kit','Mystic Medium Armor Kit','Mystic Heavy Armor Kit','Mystic Thick Armor Kit','Mystic Rugged Armor Kit'],'Head or legs':['Arcanum of Focus'],Shoulders:['Zandalar Signet of Mojo','Power of the Scourge']},
- heal:{'One-handed weapon':EK('Weapon','Insight|Healing Power'),'Two-handed weapon':EK('2H Weapon','Lesser Intellect|Mighty Healing Power'),...INT,Bracers:EK('Bracer','Minor Intellect|Minor Healing Power|Lesser Healing Power|Healing Power'),Gloves:EK('Gloves','Minor Haste|Healing Power'),Necklace:EK('Necklace','Healing Power'),'Armor kit':['Light Armor Kit','Medium Armor Kit','Mystic Medium Armor Kit','Mystic Heavy Armor Kit','Mystic Thick Armor Kit','Mystic Rugged Armor Kit'],'Head or legs':['Arcanum of Focus'],Shoulders:['Zandalar Signet of Serenity','Resilience of the Scourge']}};
-FIT.agi={...FIT.str,Bracers:EK('Bracer','Minor Agility|Lesser Agility|Greater Agility|Superior Agility'),Gloves:EK('Gloves','Agility|Greater Agility|Superior Agility'),Necklace:EK('Necklace','Agility')};
-const SHSTA={Shield:EK('Shield','Minor Stamina|Lesser Stamina|Stamina|Greater Stamina|Excellent Stamina')},SHSPI={Shield:EK('Shield','Lesser Spirit|Spirit|Greater Spirit|Superior Spirit|Law of Nature')};
-const W1={'One-handed weapon':HIT['One-handed weapon']},W2={'Two-handed weapon':HIT['Two-handed weapon']},STAFF={'Two-handed weapon':EK('2H Weapon','Lesser Agility|Agility')},HEADS=n=>({'Head or legs':['Arcanum of '+(n[1]||'Focus'),n[0]]});
-const SCOPE={'Bow or gun':['Crude Scope','Standard Scope','Accurate Scope','Deadly Scope','Sniper Scope']},GL=(...x)=>({Gloves:EK('Gloves','Minor Haste|'+x.join('|'))}),OFF=n=>({'Off-hand':EK('Off-Hand',n)});
-const GEAR={
- 'Balance Druid':['cast',GL('Natural Power'),OFF('Superior Intellect')],'Feral Druid (cat)':['str',{'Two-handed weapon':EK('2H Weapon','Lesser Agility|Lesser Strength|Agility')}],'Feral Druid (bear)':['tank',STAFF],'Restoration Druid':['heal',OFF('Wisdom'),HEADS(["Animist's Caress"])],
- 'Beast Mastery Hunter':['agi',SCOPE,STAFF,HEADS(["Falcon's Call",'Rapidity'])],'Marksmanship Hunter':['agi',SCOPE,STAFF,HEADS(["Falcon's Call",'Rapidity'])],'Survival Hunter':['agi',W1,STAFF,HEADS(["Falcon's Call",'Rapidity'])],
- 'Arcane Mage':['cast',GL('Arcane Power'),OFF('Superior Intellect'),HEADS(['Presence of Sight'])],'Fire Mage':['cast',GL('Fire Power'),OFF('Superior Intellect'),HEADS(['Presence of Sight'])],'Frost Mage':['cast',{'One-handed weapon':EK('Weapon',"Revelation|Winter's Might|Grand Sorcerer|Spell Power")},GL('Frost Power'),OFF('Superior Intellect'),HEADS(['Presence of Sight'])],
- 'Holy Paladin':['heal',SHSPI,HEADS(["Syncretist's Sigil"])],'Protection Paladin':['tank',W1,SHSTA],'Retribution Paladin':['str',W2],
- 'Discipline Priest':['heal',OFF('Wisdom'),HEADS(['Prophetic Aura'])],'Holy Priest':['heal',OFF('Wisdom'),HEADS(['Prophetic Aura'])],'Shadow Priest':['cast',GL('Shadow Power'),OFF('Superior Intellect')],
- 'Assassination Rogue':['agi',W1,HEADS(["Death's Embrace",'Rapidity'])],'Combat Rogue':['agi',W1,HEADS(["Death's Embrace",'Rapidity'])],'Subtlety Rogue':['agi',W1,HEADS(["Death's Embrace",'Rapidity'])],
- 'Elemental Shaman':['cast',SHSPI,GL('Natural Power'),HEADS(["Vodouisant's Vigilant Embrace"])],'Enhancement Shaman':['str',W1,W2],'Restoration Shaman':['heal',SHSPI,HEADS(["Vodouisant's Vigilant Embrace"])],
- 'Affliction Warlock':['cast',GL('Shadow Power'),OFF('Superior Intellect'),HEADS(['Hoodoo Hex'])],'Demonology Warlock':['cast',GL('Shadow Power'),OFF('Superior Intellect'),HEADS(['Hoodoo Hex'])],'Destruction Warlock':['cast',GL('Shadow Power'),OFF('Superior Intellect'),HEADS(['Hoodoo Hex'])],
- 'Arms Warrior':['str',W2],'Fury Warrior':['str',W1],'Protection Warrior':['tank',W1,SHSTA,{'Head or legs':['Lesser Arcanum of Constitution','Presence of Might']}]};
-const SLOTS=['One-handed weapon','Two-handed weapon','Off-hand','Shield','Bow or gun','Head or legs','Necklace','Shoulders','Cloak','Chest','Bracers','Gloves','Boots','Boots, for speed','Armor kit'];
-const gear=()=>{
-  const g=ALL.g.indexOf('Enchants and upgrades'),by=n=>ALL.i.find(x=>x[2]===g&&x[0]===n&&!(x[6]&1)),[k,...add]=GEAR[spec.s],m=Object.assign({},FIT[k],...add,{'Boots, for speed':EK('Boots','Minor Speed|Speed')});
-  return SLOTS.filter(z=>m[z]).map(z=>{return [z,m[z].map(by).filter(x=>x[8]<=level).pop()]}).filter(x=>x[1])};
-const gearCard=([z,a])=>`<div class="gs"><h4>${z}</h4>${card(a).replace('</span></div>',`<br>${esc(a[4].split(';')[0])}</span></div>`)}</div>`;
-async function extra(){
-  const box=$('extra');
-  $('dfn').textContent={normal:'',hard:'Adds alcohol, enchants and upgrades.',insane:'Adds everything else worth carrying.'}[diff];
-  if(diff==='normal'){box.innerHTML='';return}
-  if(!ALL){box.innerHTML='<p class="muted" style="margin-top:24px">Loading the list.</p>';if(!await loadAll()){box.innerHTML='<p style="margin-top:24px">The list did not load. Reload the page to try again.</p>';return}return extra()}
-  let h=`<div class="slot">${ICON.Alcohol}<h3>Alcohol</h3><div class="in"><div class="many">${usable('Alcohol').map(card).join('')}</div></div></div>`;
-  h+=`<div class="slot">${ICON.Enchants}<h3>Enchants and upgrades</h3><div class="in"><p class="gp">Each piece of gear holds one of these. These are the best ones that suit your level. For enchants, that means up to 5 Enchanting skill for each of your levels.</p><div class="many">${gear().map(gearCard).join('')}</div></div></div>`;
-  if(diff==='insane')h+=`<div class="ev"><h2>Everything else for ${/^[AEIOU]/.test(spec.s)?'an':'a'} ${spec.s}</h2><p>Each of these does a different job, and none repeats or replaces your picks above. You get the best one for level ${level}.</p>${rest().map(([g,a])=>`<div class="job"><h3>${g}</h3><div class="many">${a.map(card).join('')}</div></div>`).join('')}</div>`;
-  box.innerHTML=h;
-}
 const NOTES=r=>({Food:'Food',Drinks:'Drinks',Bandages:'Bandages and first aid','Healing potions':'Potions','Mana potions':'Potions','Regeneration elixirs':'Elixirs and flasks','Elixirs by type':'Elixirs and flasks','Weapon buffs':'Weapon buffs','Campfire buffs':'Camping'})[r.h2]||(r.h2==='Extras'?(/oison/.test(r.h3)?'Weapon buffs':/scrolls/.test(r.h3)?'Scrolls':/stones|gems/.test(r.h3)?'Class-made items':r.h3==='Ammo'?'Ammo':/otion/.test(r.h3)?'Potions':'Other usable items'):'');
 async function items(){
   if(!ALL){$('cnt').textContent='Loading the list.';if(!await loadAll()){$('cnt').textContent='The list did not load. Reload the page to try again.';return}}
@@ -364,9 +262,9 @@ async function items(){
   $('cats').innerHTML=['All',...ALL.g].map(c=>`<button data-g="${c}" aria-pressed="${c===cat}">${c}</button>`).join('');
   $('list').innerHTML=ALL.g.map((g,gi)=>{
     if(cat!=='All'&&cat!==g)return '';
-    const hits=ALL.i.filter(x=>x[2]===gi&&(unc||!(x[6]&1))&&(!q||(x[0]+' '+eff(x[3])+' '+x[4]+' '+x[5]).toLowerCase().includes(q))),L=hits.filter(x=>x[8]<=level||up);
+    const hits=ALL.i.filter(x=>x[2]===gi&&(unc||!(x[6]&1))&&(!q||(x[0]+' '+eff(x[3])+' '+x[4]+' '+x[5]).toLowerCase().includes(q))),L=hits.filter(x=>x[7]<=level||up);
     above+=hits.length-L.length;n+=L.length;if(!L.length)return '';
-    const all=cat===g||q||open.has(g)||L.length<=30,rows=(all?L:L.slice(0,25)).map(x=>{const c=!(x[6]&2)&&p[x[0]];return `<tr><td data-l="Item"><div>${esc(x[0])}${c?` <span class="pr">[${coin(c)}]</span>`:''}${x[5]?`<span class="sm">Needs ${esc(x[5])}</span>`:''}${x[6]&1?'<span class="sm">Not confirmed in the game</span>':''}</div></td><td data-l="Level"><div>${x[1]>1||x[8]<2?x[1]||'Any':`Any<span class="sm">Suits ${x[8]}</span>`}</div></td><td data-l="Effect">${esc(eff(x[3]))||'<span class="muted">Not described in the game files</span>'}</td><td data-l="Where to get it">${esc(x[4])||'<span class="muted">Not recorded</span>'}</td></tr>`}).join('');
+    const all=cat===g||q||open.has(g)||L.length<=30,rows=(all?L:L.slice(0,25)).map(x=>{const c=!(x[6]&2)&&p[x[0]];return `<tr><td data-l="Item"><div>${esc(x[0])}${c?` <span class="pr">[${coin(c)}]</span>`:''}${x[5]?`<span class="sm">Needs ${esc(x[5])}</span>`:''}${x[6]&1?'<span class="sm">Not confirmed in the game</span>':''}</div></td><td data-l="Level"><div>${x[1]>1||x[7]<2?x[1]||'Any':`Any<span class="sm">Suits ${x[7]}</span>`}</div></td><td data-l="Effect">${esc(eff(x[3]))||'<span class="muted">Not described in the game files</span>'}</td><td data-l="Where to get it">${esc(x[4])||'<span class="muted">Not recorded</span>'}</td></tr>`}).join('');
     const notes_=q?'':D.ref.filter(r=>NOTES(r)===g&&(r.p.length||r.n.length||r.t&&r.t[0].length>3)&&r.h2!=='Campfire buffs').map(r=>`<div class="sec"><h3>${r.h3||r.h2}</h3>${lead(r)}${r.t&&r.t[0].length>3?tbl(r):''}${notes(r)}</div>`).join('');
     return `<div class="group"><h2>${g}</h2>${notes_?`<details data-n="${g}"${open.has('n'+g)?' open':''}><summary>Tips and stacking rules</summary>${notes_}</details>`:''}<table class="stack"><thead><tr><th>Item</th><th>Level</th><th>Effect</th><th>Where to get it</th></tr></thead><tbody>${rows}</tbody></table>${all?'':`<button class="btn more" data-more="${g}">Show all ${L.length} in ${g}</button>`}</div>`}).join('');
   $('cnt').textContent=(n?`${n.toLocaleString('en-US')} item${n>1?'s':''} ${up?'for all levels':'for level '+level+' or lower'}.`:'No items match.')+(above?` ${above.toLocaleString('en-US')} more need${above>1?'':'s'} a higher level.`:'')+(n?'':' Try a shorter word, or tick a box above.');
