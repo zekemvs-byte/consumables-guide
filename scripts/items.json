@@ -1,0 +1,891 @@
+{
+ "Slitherskin Mackerel": [
+  787
+ ],
+ "Longjaw Mud Snapper": [
+  4592
+ ],
+ "Smoked Sagefish": [
+  21072
+ ],
+ "Mithril Head Trout": [
+  8364
+ ],
+ "Briny Seafood Stew": [
+  274971
+ ],
+ "Spotted Yellowtail": [
+  6887
+ ],
+ "Poached Sunscale Salmon": [
+  13932
+ ],
+ "Lobster Stew": [
+  13933
+ ],
+ "Peace Tea": [
+  249865
+ ],
+ "Royal Tea": [
+  249866
+ ],
+ "Root Tea": [
+  249867
+ ],
+ "Triage Tea": [
+  249868
+ ],
+ "Sunny Tea": [
+  249869
+ ],
+ "Sage's Tea": [
+  249870
+ ],
+ "Dragonbreath Chili": [
+  12217
+ ],
+ "Refreshing Spring Water": [
+  159,
+  18005
+ ],
+ "Ice Cold Milk": [
+  1179
+ ],
+ "Melon Juice": [
+  1205
+ ],
+ "Sweet Nectar": [
+  1708
+ ],
+ "Moonberry Juice": [
+  1645
+ ],
+ "Morning Glory Dew": [
+  8766,
+  287964
+ ],
+ "Linen Bandage": [
+  1251
+ ],
+ "Heavy Linen Bandage": [
+  2581
+ ],
+ "Wool Bandage": [
+  3530
+ ],
+ "Heavy Wool Bandage": [
+  3531
+ ],
+ "Silk Bandage": [
+  6450
+ ],
+ "Heavy Silk Bandage": [
+  6451
+ ],
+ "Mageweave Bandage": [
+  8544
+ ],
+ "Heavy Mageweave Bandage": [
+  8545
+ ],
+ "Runecloth Bandage": [
+  14529
+ ],
+ "Heavy Runecloth Bandage": [
+  14530
+ ],
+ "Minor Healing Potion": [
+  118,
+  287966
+ ],
+ "Lesser Healing Potion": [
+  858,
+  287967
+ ],
+ "Healing Potion": [
+  929
+ ],
+ "Greater Healing Potion": [
+  1710,
+  223914,
+  287977
+ ],
+ "Superior Healing Potion": [
+  3928,
+  288896
+ ],
+ "Major Healing Potion": [
+  13446,
+  223913
+ ],
+ "Minor Mana Potion": [
+  2455,
+  287968
+ ],
+ "Lesser Mana Potion": [
+  3385,
+  287969
+ ],
+ "Mana Potion": [
+  3827
+ ],
+ "Greater Mana Potion": [
+  6149
+ ],
+ "Superior Mana Potion": [
+  13443,
+  288897
+ ],
+ "Major Mana Potion": [
+  13444
+ ],
+ "Minor Troll's Blood Elixir": [
+  3382
+ ],
+ "Lesser Troll's Blood Elixir": [
+  3388
+ ],
+ "Troll's Blood Elixir": [
+  3826
+ ],
+ "Major Troll's Blood Elixir": [
+  20004
+ ],
+ "Minor Mageblood Elixir": [
+  250339
+ ],
+ "Lesser Mageblood Elixir": [
+  250340
+ ],
+ "Mageblood Elixir": [
+  20007
+ ],
+ "Greater Mageblood Elixir": [
+  250341
+ ],
+ "Elixir of Minor Strength": [
+  2454
+ ],
+ "Elixir of Ogre Strength": [
+  3391
+ ],
+ "Elixir of Strength": [
+  250349
+ ],
+ "Elixir of Greater Strength": [
+  9206
+ ],
+ "Elixir of Minor Agility": [
+  2457
+ ],
+ "Elixir of Lesser Agility": [
+  3390
+ ],
+ "Elixir of Agility": [
+  8949
+ ],
+ "Elixir of Greater Agility": [
+  9187
+ ],
+ "Elixir of the Mongoose": [
+  13452
+ ],
+ "Elixir of Minor Force": [
+  247755
+ ],
+ "Minor Arcane Elixir": [
+  247754
+ ],
+ "Lesser Arcane Elixir": [
+  217398,
+  250342
+ ],
+ "Arcane Elixir": [
+  9155
+ ],
+ "Greater Arcane Elixir": [
+  13454
+ ],
+ "Elixir of Fire Power": [
+  6373
+ ],
+ "Elixir of Frost Power": [
+  17708
+ ],
+ "Elixir of Shadow Power": [
+  9264
+ ],
+ "Elixir of Holy Power": [
+  21546
+ ],
+ "Elixir of Nature Power": [
+  250343
+ ],
+ "Minor Cleric's Elixir": [
+  250330
+ ],
+ "Lesser Cleric's Elixir": [
+  250331
+ ],
+ "Cleric's Elixir": [
+  250332
+ ],
+ "Greater Cleric's Elixir": [
+  250333
+ ],
+ "Elixir of Minor Fortitude": [
+  2458
+ ],
+ "Elixir of Lesser Fortitude": [
+  3825
+ ],
+ "Elixir of Fortitude": [
+  250334
+ ],
+ "Elixir of Greater Fortitude": [
+  250335
+ ],
+ "Elixir of Minor Defense": [
+  5997
+ ],
+ "Elixir of Lesser Defense": [
+  3389
+ ],
+ "Elixir of Defense": [
+  8951
+ ],
+ "Elixir of Greater Defense": [
+  13445
+ ],
+ "Elixir of Wisdom": [
+  3383
+ ],
+ "Elixir of Lesser Intellect": [
+  250353
+ ],
+ "Elixir of Greater Intellect": [
+  9179
+ ],
+ "Elixir of Intellect": [
+  250354
+ ],
+ "Elixir of Minor Spirit": [
+  250344
+ ],
+ "Elixir of Lesser Spirit": [
+  250345
+ ],
+ "Elixir of Spirit": [
+  250346
+ ],
+ "Elixir of Greater Spirit": [
+  250347
+ ],
+ "Elixir of the Sages": [
+  13447
+ ],
+ "Elixir of Brute Force": [
+  13453
+ ],
+ "Elixir of the Grizzly": [
+  250351
+ ],
+ "Elixir of the Owl": [
+  250337
+ ],
+ "Elixir of the Whale": [
+  250348
+ ],
+ "Elixir of Sages": [
+  250338
+ ],
+ "Elixir of Cunning": [
+  250328
+ ],
+ "Elixir of Ferocity": [
+  250350
+ ],
+ "Winterfall Firewater": [
+  12820
+ ],
+ "Distilled Firewater": [
+  246948
+ ],
+ "Elixir of Giant Growth": [
+  6662
+ ],
+ "Gift of Arthas": [
+  9088
+ ],
+ "Elixir of Wicked Regeneration": [
+  250336
+ ],
+ "Elixir of the Phalanx": [
+  250329
+ ],
+ "Flask of the Titans": [
+  13510
+ ],
+ "Flask of Distilled Wisdom": [
+  13511
+ ],
+ "Flask of Supreme Power": [
+  13512
+ ],
+ "Flask of Chromatic Resistance": [
+  13513
+ ],
+ "Flask of Natural Aggression": [
+  274274
+ ],
+ "Flask of Natural Accuracy": [
+  274273
+ ],
+ "Flask of Natural Precision": [
+  274275
+ ],
+ "Flask of Natural Swiftness": [
+  274276
+ ],
+ "Rough Sharpening Stone": [
+  2862,
+  287978
+ ],
+ "Rough Weightstone": [
+  3239
+ ],
+ "Coarse Sharpening Stone": [
+  2863
+ ],
+ "Coarse Weightstone": [
+  3240
+ ],
+ "Heavy Sharpening Stone": [
+  2871
+ ],
+ "Heavy Weightstone": [
+  3241
+ ],
+ "Solid Sharpening Stone": [
+  7964
+ ],
+ "Solid Weightstone": [
+  7965
+ ],
+ "Dense Sharpening Stone": [
+  12404
+ ],
+ "Dense Weightstone": [
+  12643
+ ],
+ "Elemental Sharpening Stone": [
+  18262,
+  287980
+ ],
+ "Shadow Oil": [
+  3824
+ ],
+ "Frost Oil": [
+  3829
+ ],
+ "Minor Wizard Oil": [
+  20744
+ ],
+ "Lesser Wizard Oil": [
+  20746,
+  287979
+ ],
+ "Wizard Oil": [
+  20750
+ ],
+ "Brilliant Wizard Oil": [
+  20749
+ ],
+ "Minor Mana Oil": [
+  20745
+ ],
+ "Lesser Mana Oil": [
+  20747
+ ],
+ "Brilliant Mana Oil": [
+  20748
+ ],
+ "Rage Potion": [
+  5631
+ ],
+ "Great Rage Potion": [
+  5633
+ ],
+ "Mighty Rage Potion": [
+  13442
+ ],
+ "Minor Frenzy Potion": [
+  250938
+ ],
+ "Lesser Frenzy Potion": [
+  250939
+ ],
+ "Frenzy Potion": [
+  250940
+ ],
+ "Greater Frenzy Potion": [
+  250941
+ ],
+ "Superior Frenzy Potion": [
+  250942
+ ],
+ "Major Frenzy Potion": [
+  250943
+ ],
+ "Minor Spellblasting Potion": [
+  250932
+ ],
+ "Lesser Spellblasting Potion": [
+  250933
+ ],
+ "Spellblasting Potion": [
+  250934
+ ],
+ "Greater Spellblasting Potion": [
+  250935
+ ],
+ "Superior Spellblasting Potion": [
+  250936
+ ],
+ "Major Spellblasting Potion": [
+  250937
+ ],
+ "Minor Mender's Potion": [
+  250944
+ ],
+ "Lesser Mender's Potion": [
+  250945
+ ],
+ "Mender's Potion": [
+  250946
+ ],
+ "Greater Mender's Potion": [
+  250947
+ ],
+ "Superior Mender's Potion": [
+  250948
+ ],
+ "Major Mender's Potion": [
+  250949
+ ],
+ "Lesser Stoneshield Potion": [
+  4623
+ ],
+ "Greater Stoneshield Potion": [
+  13455
+ ],
+ "Potion of Beast Slaying": [
+  250955
+ ],
+ "Potion of Demon Slaying": [
+  9224
+ ],
+ "Potion of Elemental Purging": [
+  250954
+ ],
+ "Holy Protection Potion": [
+  6051
+ ],
+ "Shadow Protection Potion": [
+  6048
+ ],
+ "Fire Protection Potion": [
+  6049
+ ],
+ "Frost Protection Potion": [
+  6050
+ ],
+ "Nature Protection Potion": [
+  6052
+ ],
+ "Greater Frost Protection Potion": [
+  13456
+ ],
+ "Greater Fire Protection Potion": [
+  13457
+ ],
+ "Greater Arcane Protection Potion": [
+  13461
+ ],
+ "Greater Shadow Protection Potion": [
+  13459
+ ],
+ "Greater Nature Protection Potion": [
+  13458
+ ],
+ "Minor Magic Resistance Potion": [
+  3384
+ ],
+ "Magic Resistance Potion": [
+  9036
+ ],
+ "Swiftness Potion": [
+  2459,
+  287975,
+  288898
+ ],
+ "Free Action Potion": [
+  5634,
+  287976
+ ],
+ "Restorative Potion": [
+  9030
+ ],
+ "Limited Invulnerability Potion": [
+  3387
+ ],
+ "Living Action Potion": [
+  20008
+ ],
+ "Draught of Water Breathing": [
+  5996
+ ],
+ "Swim Speed Potion": [
+  6372
+ ],
+ "Lesser Invisibility Potion": [
+  3823
+ ],
+ "Draught of Water Walking": [
+  8827
+ ],
+ "Draught of Detect Lesser Invisibility": [
+  3828
+ ],
+ "Catseye Draught": [
+  10592
+ ],
+ "Draught of Greater Water Breathing": [
+  18294
+ ],
+ "Draught of Detect Undead": [
+  9154
+ ],
+ "Invisibility Potion": [
+  9172,
+  217693
+ ],
+ "Draught of Detect Demon": [
+  9233
+ ],
+ "Potion of Predatory Senses": [
+  250327
+ ],
+ "Thistle Tea": [
+  7676
+ ],
+ "Dark Rune": [
+  20520
+ ],
+ "Scroll of Rat Familiar": [
+  275069
+ ],
+ "Scroll of Frog Familiar": [
+  277483
+ ],
+ "Scroll of Cat Familiar": [
+  277493
+ ],
+ "Scroll of Imbue Lesser Flame": [
+  274947
+ ],
+ "Scroll of Imbue Flame": [
+  277497
+ ],
+ "Scroll of Imbue Greater Flame": [
+  277500
+ ],
+ "Scroll of Imbue Striking": [
+  277486
+ ],
+ "Scroll of Imbue Accuracy": [
+  277494
+ ],
+ "Scroll of Imbue Precision": [
+  277502
+ ],
+ "Scroll of Imbue Frost": [
+  277485
+ ],
+ "Scroll of Imbue Greater Frost": [
+  277501
+ ],
+ "Scroll of Imbue Quickening": [
+  277495
+ ],
+ "Scroll of Imbue Manablade": [
+  277498
+ ],
+ "Scroll of Imbue Baleflame": [
+  277487
+ ],
+ "Scroll of Imbue Balefrost": [
+  277496
+ ],
+ "Scroll of Imbue Chillknife": [
+  275067
+ ],
+ "Scroll of Imbue Iceknife": [
+  277488
+ ],
+ "Scroll of Imbue Spark": [
+  277489
+ ],
+ "Scroll of Strength": [
+  954
+ ],
+ "Scroll of Strength II": [
+  2289
+ ],
+ "Scroll of Strength III": [
+  4426
+ ],
+ "Scroll of Strength IV": [
+  10310
+ ],
+ "Scroll of Agility": [
+  3012
+ ],
+ "Scroll of Agility II": [
+  1477
+ ],
+ "Scroll of Agility III": [
+  4425
+ ],
+ "Scroll of Agility IV": [
+  10309
+ ],
+ "Scroll of Intellect": [
+  955
+ ],
+ "Scroll of Intellect II": [
+  2290
+ ],
+ "Scroll of Intellect III": [
+  4419
+ ],
+ "Scroll of Intellect IV": [
+  10308
+ ],
+ "Scroll of Spirit": [
+  1181
+ ],
+ "Scroll of Spirit II": [
+  1712
+ ],
+ "Scroll of Spirit III": [
+  4424
+ ],
+ "Scroll of Spirit IV": [
+  10306
+ ],
+ "Scroll of Protection": [
+  3013
+ ],
+ "Scroll of Protection II": [
+  1478
+ ],
+ "Scroll of Protection III": [
+  4421
+ ],
+ "Scroll of Protection IV": [
+  10305
+ ],
+ "Scroll of Stamina": [
+  1180
+ ],
+ "Scroll of Stamina II": [
+  1711
+ ],
+ "Scroll of Stamina III": [
+  4422
+ ],
+ "Scroll of Stamina IV": [
+  10307
+ ],
+ "Rough Arrow": [
+  2512
+ ],
+ "Light Shot": [
+  2516
+ ],
+ "Sharp Arrow": [
+  2515
+ ],
+ "Heavy Shot": [
+  2519
+ ],
+ "Razor Arrow": [
+  3030
+ ],
+ "Solid Shot": [
+  3033
+ ],
+ "Jagged Arrow": [
+  11285
+ ],
+ "Accurate Slugs": [
+  11284
+ ],
+ "Thorium Headed Arrow": [
+  18042
+ ],
+ "Thorium Shells": [
+  15997
+ ],
+ "Swiftfeather Arrow": [
+  274387
+ ],
+ "Swiftstrike Shot": [
+  274388
+ ],
+ "Lodestone": [
+  279960
+ ],
+ "Sharpening Wheel": [
+  279944
+ ],
+ "Camp Chair": [
+  279979
+ ],
+ "Mana Well": [
+  279956
+ ],
+ "Fish Bowl": [
+  279967
+ ],
+ "First Aid Kit": [
+  279968
+ ],
+ "Enchanted Lute": [
+  279976
+ ],
+ "Incense Candle": [
+  279962
+ ],
+ "Faction Banner": [
+  279972,
+  279973
+ ],
+ "Camp Tent": [
+  279978
+ ],
+ "Smoked Bear Meat": [
+  6890
+ ],
+ "Spiced Wolf Meat": [
+  2680
+ ],
+ "Strider Stew": [
+  5477
+ ],
+ "Boiled Clams": [
+  5525
+ ],
+ "Venomous Smoothie": [
+  249871
+ ],
+ "Dry Pork Ribs": [
+  2687
+ ],
+ "Coyote Steak": [
+  2684
+ ],
+ "Twice-Spiced Raptor Slice": [
+  250077
+ ],
+ "Crispy Lizard Tail": [
+  5479
+ ],
+ "Slimy Smoothie": [
+  249872
+ ],
+ "Lean Venison": [
+  5480
+ ],
+ "Hot Lion Chops": [
+  3727
+ ],
+ "Roast Raptor": [
+  12210
+ ],
+ "Goblin Deviled Clams": [
+  5527
+ ],
+ "Mrrggl Smrrthle": [
+  249873
+ ],
+ "Plain Ol' Paletusk": [
+  274976
+ ],
+ "Hot Wolf Ribs": [
+  13851
+ ],
+ "Barbecued Buzzard Wing": [
+  4457
+ ],
+ "Giant Clam Scorcho": [
+  6038
+ ],
+ "Calcified Smoothie": [
+  249874
+ ],
+ "Savory Stag Sliders": [
+  250065
+ ],
+ "Tender Wolf Steak": [
+  18045,
+  287973
+ ],
+ "Runn Tum Tuber Surprise": [
+  18254
+ ],
+ "Undermine Clam Chowder": [
+  16766
+ ],
+ "Spicy Smoothie": [
+  249875
+ ],
+ "Bear Bruscitti": [
+  250070
+ ],
+ "Flank au Poivre": [
+  250069
+ ],
+ "Bat Hachee": [
+  250067
+ ],
+ "Clam Linguine": [
+  250081
+ ],
+ "Wicked Smoothie": [
+  249876
+ ],
+ "Clamlette Surprise": [
+  16971
+ ],
+ "Enriched Manna Biscuit": [
+  13724
+ ],
+ "Grilled Squid": [
+  13928,
+  287974
+ ],
+ "Plated Armorfish": [
+  286152
+ ],
+ "Basic Campfire Kit": [
+  279981
+ ],
+ "Hi-Impact Mithril Slugs": [
+  10512
+ ],
+ "Mithril Gyro-Shot": [
+  10513
+ ]
+}
