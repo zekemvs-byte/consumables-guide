@@ -215,7 +215,7 @@ function classCard(){
 function campCard(){
   const a=campAt(spec,level),b=off(spec,level),skip=spec.camp.map(x=>nm(x[0]).n).filter(n=>b[n]);
   if(level<5)return slot('Campfire Buffs',none('Nothing yet. The first ones are at level 5.'));
-  return slot('Campfire Buffs',`<div class="why">Each player can place one, so start with the first. Then sit by the fire for 1 minute.</div><ol class="rk">${a.map(n=>`<li><div class="it">${label(D.items.findIndex(x=>x.n===n))}<span class="e">${esc(campTxt(n,level))}</span></div></li>`).join('')}</ol>${skip.map(n=>`<div class="it alt"><span class="e">Skip the ${n}. Your ${b[n]} switches it off.</span></div>`).join('')}`);
+  return slot('Campfire Buffs',`<div class="why">Listed in order of priority for your subclass, best first. Each player can place one, so place the first one yourself. In a group, other players can place the next ones on the list. Then sit by the fire for 1 minute.</div><ol class="rk">${a.map(n=>`<li><div class="it">${label(D.items.findIndex(x=>x.n===n))}<span class="e">${esc(campTxt(n,level))}</span></div></li>`).join('')}</ol>${skip.map(n=>`<div class="it alt"><span class="e">Skip the ${n}. Your ${b[n]} switches it off.</span></div>`).join('')}`);
 }
 function enCard(){
   const a=enAt(spec,level);
