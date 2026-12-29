@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Leveling Buffs and Consumables Guide</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&family=Grenze:wght@600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17141f);--ink:light-dark(#1c1826,#efedf5);--soft:light-dark(#5b5568,#aca5bd);--line:light-dark(#d9d5e2,#373047);--tint:light-dark(#f1eff6,#221d2e);--xp:#7a2fbf;--xpt:light-dark(#6a22ad,#c99bf5);--c:#0070dd;--on:#fff}
@@ -36,9 +37,15 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 #ah ol{margin:10px 0 0;padding-left:1.3em}#ah li{padding-block:5px}
 #ah .end{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.btn.go{background:var(--xp);border-color:var(--xp);color:#fff}
 @media(max-width:480px){#ah{padding:20px 16px}.seg button{font-size:14px}}
+.top{position:relative;padding-top:54px}
+.dk{position:absolute;top:6px;right:clamp(16px,3vw,32px);display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:15px;cursor:pointer}.dk svg{width:18px;height:18px}
+.dk input{appearance:none;-webkit-appearance:none;position:relative;width:52px;height:28px;margin:0;border:2px solid var(--ink);border-radius:14px;background:var(--tint);cursor:pointer;transition:background .2s}
+.dk input::before{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.dk input:checked{background:var(--xp)}.dk input:checked::before{transform:translateX(24px);background:#fff}
+@media(max-width:480px){.top{padding-top:14px}.top h1{padding-right:96px}.dk{top:8px}.dk span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 </style>
 <header class="wrap top"><div><h1>Leveling Buffs and Consumables Guide</h1><p class="for">An unofficial fan guide for World of Warcraft: Forever</p></div>
-<nav aria-label="Sections"><a href="#planner">Select Your Class and Level</a><a href="#totals">Total effects</a><a href="#items">All items</a></nav><div class="ahw"><button class="btn ahb" data-ah aria-describedby="ahnote"><span>Auction house</span> <b class="ahn"></b></button><p id="ahnote" class="muted">Prices differ by auction house, so pick yours. The current price of one is in square brackets after each item’s name.</p></div></header>
+<nav aria-label="Sections"><a href="#planner">Select Your Class and Level</a><a href="#totals">Total effects</a><a href="#items">All items</a></nav><div class="ahw"><button class="btn ahb" data-ah aria-describedby="ahnote"><span>Auction house</span> <b class="ahn"></b></button><p id="ahnote" class="muted">Prices differ by auction house, so pick yours. The current price of one is in square brackets after each item’s name.</p></div><label class="dk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.500A9 9 0 0 1 9.500 3.500a9 9 0 1 0 11 11Z" fill="currentColor"/></svg><span>Dark mode</span><input type="checkbox" role="switch" id="dark"></label></header>
 <main>
 <div id="planner-view">
 <style>
@@ -368,6 +375,10 @@ function route(){
   document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   show();scrollTo(0,0);if(h==='campfire')$('campfires').scrollIntoView();
 }
+// dark mode: follows the device until the switch is used, then remembers the choice
+const dev=matchMedia('(prefers-color-scheme:dark)'),dkUI=()=>{const t=document.documentElement.dataset.theme;$('dark').checked=t?t==='dark':dev.matches};
+$('dark').onchange=e=>{const t=e.target.checked?'dark':'light';document.documentElement.dataset.theme=t;store('theme',t)};
+dev.addEventListener('change',dkUI);dkUI();
 ahUI();planner();route();loadPrices();addEventListener('hashchange',route);
 }
 </script></body></html>
