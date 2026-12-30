@@ -1,15 +1,12 @@
 name: Update prices and site
+# Reads the prices and publishes the site. When it is done it starts the one-hour timer in hourly-timer.yml,
+# and that timer starts this job again.
 on:
-  schedule:
-    - cron: '23 * * * *'
-    - cron: '53 * * * *'
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -17,6 +14,10 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -38,3 +39,24 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
+  next:
+    name: Start the timer for the next update
+    needs: update
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start the timer, unless one is already waiting
+        run: |
+          for try in 1 2 3 4 5; do
+            waiting=$(gh api "repos/$GH_REPO/actions/workflows/hourly-timer.yml/runs?per_page=30" --jq '[.workflow_runs[] | select(.status | IN("waiting", "queued", "pending", "requested"))] | length') &&
+            if [ "$waiting" -gt 0 ]; then echo "A timer is already waiting."; exit 0; fi &&
+            gh workflow run hourly-timer.yml --ref main -f from="$(date +%s)" && echo "Started the timer." && exit 0
+            sleep $((try * 20))
+          done
+          exit 1

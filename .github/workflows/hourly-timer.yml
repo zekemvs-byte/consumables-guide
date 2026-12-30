@@ -1,0 +1,37 @@
+name: Hourly timer
+# Waits an hour, then starts "Update prices and site" again.
+# The hour is the wait timer of the hourly-refresh environment, under Settings > Environments. No machine runs while it waits.
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: Start time, filled in by the update job. Leave it empty to start an update at once.
+        required: false
+        type: string
+permissions:
+  actions: write
+jobs:
+  wait:
+    name: Wait, then start the next update
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: hourly-refresh
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      FROM: ${{ inputs.from }}
+    steps:
+      - name: Start the next update
+        run: |
+          waited=$(( ($(date +%s) - ${FROM:-0}) / 60 ))
+          echo "Waited $waited minutes."
+          # Without a wait timer this would start updates one after another, so stop here.
+          if [ "$waited" -lt 20 ]; then
+            echo "::warning title=No wait timer::Set a wait timer of 60 minutes on the hourly-refresh environment, under Settings > Environments."
+            exit 0
+          fi
+          for try in 1 2 3 4 5; do
+            gh workflow run update-prices.yml --ref main && echo "Started the next update." && exit 0
+            sleep $((try * 30))
+          done
+          exit 1

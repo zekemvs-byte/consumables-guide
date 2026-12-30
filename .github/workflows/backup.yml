@@ -1,0 +1,73 @@
+name: Restart the updates if they stop
+# The updates normally start each other (see hourly-timer.yml). This checks on them, and starts one if the last is too old.
+# GitHub skipped most runs of a line that repeats every hour, so each run has a line of its own.
+on:
+  schedule:
+    - cron: '17 0 * * *'
+    - cron: '47 0 * * *'
+    - cron: '17 1 * * *'
+    - cron: '47 1 * * *'
+    - cron: '17 2 * * *'
+    - cron: '47 2 * * *'
+    - cron: '17 3 * * *'
+    - cron: '47 3 * * *'
+    - cron: '17 4 * * *'
+    - cron: '47 4 * * *'
+    - cron: '17 5 * * *'
+    - cron: '47 5 * * *'
+    - cron: '17 6 * * *'
+    - cron: '47 6 * * *'
+    - cron: '17 7 * * *'
+    - cron: '47 7 * * *'
+    - cron: '17 8 * * *'
+    - cron: '47 8 * * *'
+    - cron: '17 9 * * *'
+    - cron: '47 9 * * *'
+    - cron: '17 10 * * *'
+    - cron: '47 10 * * *'
+    - cron: '17 11 * * *'
+    - cron: '47 11 * * *'
+    - cron: '17 12 * * *'
+    - cron: '47 12 * * *'
+    - cron: '17 13 * * *'
+    - cron: '47 13 * * *'
+    - cron: '17 14 * * *'
+    - cron: '47 14 * * *'
+    - cron: '17 15 * * *'
+    - cron: '47 15 * * *'
+    - cron: '17 16 * * *'
+    - cron: '47 16 * * *'
+    - cron: '17 17 * * *'
+    - cron: '47 17 * * *'
+    - cron: '17 18 * * *'
+    - cron: '47 18 * * *'
+    - cron: '17 19 * * *'
+    - cron: '47 19 * * *'
+    - cron: '17 20 * * *'
+    - cron: '47 20 * * *'
+    - cron: '17 21 * * *'
+    - cron: '47 21 * * *'
+    - cron: '17 22 * * *'
+    - cron: '47 22 * * *'
+    - cron: '17 23 * * *'
+    - cron: '47 23 * * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Start an update if the last one is too old
+        run: |
+          waiting=$(gh api "repos/$GH_REPO/actions/workflows/hourly-timer.yml/runs?status=waiting&per_page=1" --jq .total_count) || waiting=0
+          if ! last=$(gh api "repos/$GH_REPO/actions/workflows/update-prices.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].updated_at // "2026-01-01T00:00:00Z"'); then echo "GitHub did not answer. The next check will try again."; exit 0; fi
+          age=$(( ($(date +%s) - $(date -d "$last" +%s)) / 60 ))
+          echo "The last update finished $age minutes ago. Timers waiting: $waiting."
+          if [ "$age" -lt 45 ]; then echo "The prices are fresh."; exit 0; fi
+          if [ "$waiting" -gt 0 ] && [ "$age" -lt 100 ]; then echo "The timer will start the next update."; exit 0; fi
+          gh workflow run update-prices.yml --ref main && echo "Started an update."

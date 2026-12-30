@@ -1,6 +1,6 @@
 # Leveling Buffs and Consumables Guide
 
-A free site that shows which consumables to use at each level, with auction house prices from Blizzard's Game Data API. A GitHub job reads the prices several times a day and updates the site. There is nothing to run on your own computer.
+A free site that shows which consumables to use at each level, with auction house prices from Blizzard's Game Data API. A GitHub job reads the prices about once an hour and updates the site. There is nothing to run on your own computer.
 
 ## Setup
 
@@ -24,16 +24,21 @@ In Settings > Secrets and variables > Actions, add two repository secrets:
 - `BLIZZARD_CLIENT_ID`
 - `BLIZZARD_CLIENT_SECRET`
 
-**4. Upload the files**
+**4. Set the timer**
 
-Add everything in this folder to the repository's `main` branch, including the `.github` folder. Some computers hide folders that start with a dot. If `.github` did not upload, choose Add file > Create new file, name it `.github/workflows/update-prices.yml`, and paste in the contents of that file.
+In Settings > Environments, choose New environment and name it `hourly-refresh`. Tick **Wait timer**, enter 60 minutes and choose Save protection rules.
+
+**5. Upload the files**
+
+Add everything in this folder to the repository's `main` branch, including the `.github` folder. Some computers hide folders that start with a dot. If `.github` did not upload, choose Add file > Create new file, name it `.github/workflows/update-prices.yml`, and paste in the contents of that file. Do the same for the other two files in that folder.
 
 The first update starts by itself. Watch it under the Actions tab. When it finishes, the site is at `https://YOUR-NAME.github.io/YOUR-REPOSITORY/`.
 
 ## Good to know
 
-- **Timing.** The job is set to run twice an hour, but GitHub can start scheduled jobs hours late when it is busy. To update at once, open Actions > Update prices and site > Run workflow.
-- **After 60 days** with no changes to the repository, GitHub turns scheduled jobs off. Turn it back on under the Actions tab.
+- **Timing.** Each update starts a timer when it finishes, and the timer starts the next update an hour later. The hour is the wait timer of the `hourly-refresh` environment. Without it, the updates do not start each other. To update at once, open Actions > Update prices and site > Run workflow.
+- **Backup.** A second job checks on the updates and starts one if the last is too old. It runs on GitHub's own schedule, which can be hours late when GitHub is busy.
+- **After 60 days** with no changes to the repository, GitHub turns scheduled jobs off. That stops the backup, not the hourly updates. Turn it back on under the Actions tab.
 - **If Blizzard changes something.** Its WoW Forever auction data is not officially documented. The list of which house is which came from players, and is at the top of `scripts/fetch-prices.mjs`. If one house fails, the site keeps its last prices for up to 30 days. If all fail, the job stops and the site stays as it was.
 - **Blizzard's terms.** Keep the site free, keep the credit in the footer, and keep the privacy page.
 
@@ -42,4 +47,6 @@ The first update starts by itself. Watch it under the Actions tab. When it finis
 - `site/` is the website
 - `scripts/fetch-prices.mjs` reads the auction houses and works out prices
 - `scripts/items.json` matches each item to its game ID
-- `.github/workflows/update-prices.yml` is the schedule
+- `.github/workflows/update-prices.yml` reads the prices and publishes the site
+- `.github/workflows/hourly-timer.yml` waits an hour and starts the next update
+- `.github/workflows/backup.yml` restarts the updates if they stop
