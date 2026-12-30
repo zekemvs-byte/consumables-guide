@@ -42,9 +42,18 @@ The first update starts by itself. Watch it under the Actions tab. When it finis
 - **If Blizzard changes something.** Its WoW Forever auction data is not officially documented. The list of which house is which came from players, and is at the top of `scripts/fetch-prices.mjs`. If one house fails, the site keeps its last prices for up to 30 days. If all fail, the job stops and the site stays as it was.
 - **Blizzard's terms.** Keep the site free, keep the credit in the footer, and keep the privacy page.
 
+## Languages
+
+English is the page itself. Every other language is a pair of files in `site/lang/`: `de.json` has the page's own words, names and sentences, and `de-items.json` has the All items list. The globe button lists the languages, and `?lang=de` in the address opens one directly.
+
+- **New or changed texts.** Any text without a translation shows in English. To translate it, add it to the language files. In `u` and `n` the key is the English text itself. In `x` every number is written as `#`, and in a translation `#b` means the second number, `[[Name]]` an item or spell, `[[!Name]]` the same with its icon, and `[$]` the price of the name before it.
+- **All items.** The rows of `de-items.json` follow the order of `site/all-items.json`: name, effect, source and note. If the number of rows differs, the list stays in English, so change both files together. An empty text means the English one is shown.
+- **Names.** Item, spell, creature and place names are the game's own, taken from the game data collected by ForeverDB (GPL-3.0), QuestieDB (GPL-3.0) and pfQuest (MIT).
+
 ## Files
 
 - `site/` is the website
+- `site/lang/` has the translations
 - `scripts/fetch-prices.mjs` reads the auction houses and works out prices
 - `scripts/items.json` matches each item to its game ID
 - `.github/workflows/update-prices.yml` reads the prices and publishes the site

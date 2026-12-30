@@ -5,9 +5,17 @@
 <p>The guide itself does not ask for personal information, and it has no accounts.</p>
 <p>The site uses Google AdSense to show ads, which help pay for running it. Google and other ad companies use cookies to choose ads based on your earlier visits to this site and to others. You can turn off personalized ads in <a href="https://adssettings.google.com">Google’s Ads Settings</a>, or for other companies at <a href="https://www.aboutads.info/choices/">aboutads.info</a>. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</p>
 <p>Visits to the guide are counted with GoatCounter, to see how many people use the site. It records totals for things like the page viewed, the site you came from, and your browser, system, screen width, language and country. It uses your internet address to work out the country and to avoid counting you twice, but does not store it. See <a href="https://www.goatcounter.com/help/privacy">GoatCounter’s privacy details</a>.</p>
-<p>Your browser remembers the class, level and auction house you last picked. That stays on your device, and clearing your browser data removes it.</p>
+<p>Your browser remembers the language, class, level and auction house you last picked. That stays on your device, and clearing your browser data removes it.</p>
 <p>The site is hosted by GitHub Pages and loads its fonts from Google Fonts. Both can see your internet address when you visit, under their own privacy policies.</p>
 <p>Auction prices are worked out from data that Blizzard Entertainment supplies through its Game Data API. They cover items only, not players or characters, and are replaced about once an hour. The data is provided "as is", with no guarantee that it is correct or available.</p>
 <p>The item icons load from Blizzard Entertainment’s picture server, so your browser connects to it when you view the guide.</p>
 <p><a href="./">Back to the guide</a></p>
-</main></body></html>
+</main>
+<script>
+// in another language: one text for the heading and for each paragraph, [words](1) is the first link of the English paragraph
+(async()=>{const q=new URLSearchParams(location.search).get('lang');let l=q;try{l=l||localStorage.getItem('lang')}catch{}
+const c={de:'de',es:'es',mx:'es-MX',fr:'fr',pt:'pt-BR',ru:'ru',ko:'ko',cn:'zh-CN',tw:'zh-TW'}[l];if(!c)return;
+const t=(await fetch('lang/privacy.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))?.[l];if(!t)return;
+document.querySelectorAll('h1,p').forEach((p,i)=>{const a=[...p.querySelectorAll('a')].map(x=>x.getAttribute('href')+(q&&x.getAttribute('href')==='./'?'?lang='+l:''));p.innerHTML=t[i].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[(.+?)\]\((\d)\)/g,(m,x,n)=>`<a href="${a[n-1]}">${x}</a>`)});
+document.documentElement.lang=c;document.title=t[0]+' - '+t[9]})();
+</script></body></html>
