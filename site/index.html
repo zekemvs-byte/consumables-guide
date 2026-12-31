@@ -245,7 +245,7 @@ const kinds=(h,a,f,t)=>h!=='Elixirs'?f(a):['Sustain','Offensive','Defensive'].ma
 function slotHTML(h,ci){
   const a=active(spec,level,ci),c=band(spec,level)[2][ci],top=a.filter(onTop),main=a.filter(x=>!onTop(x));
   let why='';
-  if(h==='Elixirs'&&a.length>1)why=tr('Use all of these together.');
+  if(h==='Elixirs'&&a.length>1)why=tr('Use any or all of these together to fill gaps in stats, make up for a lack of world and raid buffs, or to make the most of your time.');
   if((h==='Food'||h==='Weapon buff')&&main.length>1)why=tr('Pick one.');
   if(h==='Extras'&&a.filter(x=>isPotion(nm(x[0][0][0]).n)).length>1)why=tr('Potions share one cooldown, so use one at a time.');
   const lines=a=>a.map(x=>x.map(t=>line(t,h)).join('')).join('');
