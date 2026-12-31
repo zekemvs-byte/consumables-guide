@@ -78,7 +78,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 #specs button[aria-pressed=true]{background:var(--on);color:var(--c)}
 #hero :focus-visible{outline-color:var(--on)}
 #sname{font-size:clamp(38px,5vw,52px)}#snote{margin-top:10px}#snote p+p{margin-top:8px}
-@media(min-width:981px){#hero .wrap{min-height:clamp(420px,40vw,600px);display:flex;align-items:center}}
+@media(min-width:981px){#hero .wrap{padding-block:26px}}
 #lv{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:12px;align-items:center;margin-top:24px}
 #lv label{grid-column:1/-1;font-weight:700}
 .lv button{height:48px;border:0;border-radius:4px;background:var(--on);color:var(--c);font-size:26px;font-weight:700;line-height:1}
@@ -89,8 +89,10 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 .rng::-moz-range-thumb{width:12px;height:38px;border:3px solid #1c1826;border-radius:4px;background:#fff}
 .bar{position:sticky;top:0;z-index:5;background:var(--c);color:var(--on);padding-block:12px}.bar .lv{display:grid;grid-template-columns:auto 48px minmax(0,1fr) 48px;gap:12px;align-items:center}.bar label{font-weight:700;min-width:7.6em}.lvn{font-family:var(--hf);font-size:28px;margin-left:4px}.bar :focus-visible{outline-color:var(--on)}@media(max-width:600px){.bar{padding-block:8px}.bar .lv{grid-template-columns:44px minmax(0,1fr) 44px;gap:4px 10px}.bar label{grid-column:1/-1}.bar .rng,.bar .lv button{height:40px}}
 #hero{position:relative;overflow:hidden}#hero .wrap{position:relative}
-#art{position:absolute;inset:0 0 0 auto;width:min(56%,820px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}
-@media(min-width:1700px){#art{right:calc(50% - 860px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 40px),transparent)}}
+/* the band is as tall as its text. The scene fills that height and keeps the whole bottle, only its top is cropped */
+#art{position:absolute;inset:0 0 0 auto;min-height:100%;aspect-ratio:1000/500;max-width:56%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}
+@media(min-width:1200px){#hero .txt{width:min(100%,50vw - 80px,620px)}#art{max-width:min(50vw + 30px,690px)}}
+@media(min-width:1500px){#art{right:calc(50% - 720px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 40px),transparent)}}
 #flask{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s}
 /* moving lights: f F fire, c C candle, e eyes, r runes, o orbs, b embers, w windows, m moon, star a glint */
 .lf,.lc,.le,.lr,.lo,.lb,.lw,.lm{opacity:.7}.star{opacity:0}
@@ -102,7 +104,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 .rest *{animation-play-state:paused!important}
 .mote{animation:mote 9s ease-in-out infinite}@keyframes mote{0%{opacity:0;transform:translateY(40px)}40%,60%{opacity:.9}100%{opacity:0;transform:translateY(-50px)}}
 @media(max-width:760px){#classes{grid-template-columns:repeat(3,1fr)}#classes button{min-height:46px}#classes button[aria-pressed=true]{padding-bottom:8px;box-shadow:inset 0 -5px var(--o)}}
-@media(max-width:980px){#hero{display:flex;flex-direction:column}#hero .wrap,#hero .txt{display:contents}#specs,#sname,#lv,#snote{margin-inline:clamp(16px,3vw,32px)}#specs{order:0;margin-block:18px 8px}#sname{order:1}#art{order:2;position:relative;inset:auto;width:100%;height:clamp(260px,74vw,620px);margin-top:4px;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}#lv{order:3;margin-block:14px 0}#snote{order:4;margin-block:16px 22px}}
+@media(max-width:980px){#hero{display:flex;flex-direction:column}#hero .wrap,#hero .txt{display:contents}#specs,#sname,#lv,#snote{margin-inline:clamp(16px,3vw,32px)}#specs{order:0;margin-block:14px 6px}#sname{order:1}#art{order:2;position:relative;inset:auto;width:100%;height:clamp(190px,56vw,440px);min-height:0;aspect-ratio:auto;max-width:none;margin-top:2px;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}#lv{order:3;margin-block:10px 0}#snote{order:4;margin-block:10px 16px}}
 </style>
 <div id="classes" role="group" aria-label="Class"></div>
 <section id="hero"><div id="art"><svg id="flask" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="ft"><title id="ft"></title>
@@ -239,9 +241,14 @@ function orBuy(s,L,ci){
 }
 const buyRow=(s,b,ci)=>{const o=[];let w='',p=-1;for(let L=b[0];L<=b[1];L++){const c=orBuy(s,L,ci),i=c?c[1]:-1;if(i!==p&&c){w=c[0];o.push(`<span class="st">${ic(nm(i).i)}${esc(N(nm(i).n))}${ptx(i)} <b>(${L})</b></span>`)}p=i}return o.length?`<div class="chain alt">${tr(w)}${CO.trimEnd()}${o.join('')}</div>`:''};
 const onTop=ch=>nm(ch[0][0][0]).n==='Dragonbreath Chili';
-// elixirs and scrolls in three groups, by what the first one of a chain gives
-const kind=i=>/every 5 sec|^\d+ healing|Spirit|Intellect/.test(nm(i).e)?'Sustain':/maximum health|armor|Stamina/.test(nm(i).e)?'Defensive':'Offensive';
-const kinds=(h,a,f,t)=>h!=='Elixirs'?f(a):['Sustain','Offensive','Defensive'].map(k=>{const l=a.filter(x=>kind(x[0][0][0])===k);return l.length?t(tr(k))+f(l):''}).join('');
+// elixirs and scrolls in three groups, by what they do for this subclass at this level.
+// Intellect and Spirit are mana and regeneration, but from these levels a talent turns Intellect into damage:
+// Mental Dexterity, Careful Aim, Arcane Blast and Champion of the Light. Healing power, and crit for a healer, keep people alive.
+const INTDMG={'Enhancement Shaman':15,'Marksmanship Hunter':15,'Arcane Mage':20,'Retribution Paladin':35,'Beast Mastery Hunter':46,'Survival Hunter':46},
+  HEALS=/^(Restoration|Holy|Discipline) /;
+const kind=(i,L)=>{const e=nm(i).e;return /every 5 sec|^\d+ healing/.test(e)?'Sustain':/maximum health|armor|Stamina/.test(e)?'Defensive':
+  /Intellect/.test(e)&&L>=INTDMG[spec.s]?'Offensive':/Intellect|Spirit/.test(e)&&(HEALS.test(spec.s)||!/crit/.test(e))?'Sustain':'Offensive'};
+const kinds=(h,a,L,f,t)=>h!=='Elixirs'?f(a):['Sustain','Offensive','Defensive'].map(k=>{const l=a.filter(x=>kind(x[x.length-1][0][0],L)===k);return l.length?t(tr(k))+f(l):''}).join('');
 function slotHTML(h,ci){
   const a=active(spec,level,ci),c=band(spec,level)[2][ci],top=a.filter(onTop),main=a.filter(x=>!onTop(x));
   let why='';
@@ -249,7 +256,7 @@ function slotHTML(h,ci){
   if((h==='Food'||h==='Weapon buff')&&main.length>1)why=tr('Pick one.');
   if(h==='Extras'&&a.filter(x=>isPotion(nm(x[0][0][0]).n)).length>1)why=tr('Potions share one cooldown, so use one at a time.');
   const lines=a=>a.map(x=>x.map(t=>line(t,h)).join('')).join('');
-  const body=a.length?kinds(h,main,lines,k=>`<h4>${k}</h4>`)+(top.length?`<div class="it"></div><div class="why sub">${tr('Then eat this too. It works on top of your food.')}</div>${lines(top)}`:''):`<p class="muted">${c.length?_`Nothing yet. The first one is at level ${Math.min(...c.map(x=>x[0][1]))}.`:tr('Nothing at this level.')}</p>`;
+  const body=a.length?kinds(h,main,level,lines,k=>`<h4>${k}</h4>`)+(top.length?`<div class="it"></div><div class="why sub">${tr('Then eat this too. It works on top of your food.')}</div>${lines(top)}`:''):`<p class="muted">${c.length?_`Nothing yet. The first one is at level ${Math.min(...c.map(x=>x[0][1]))}.`:tr('Nothing at this level.')}</p>`;
   const alt=orBuy(spec,level,ci);
   return slot(h,`${why?`<div class="why">${why}</div>`:''}${body}${alt?`${wi(nm(alt[1]).i,`<span class="why">${tr(alt[0])}</span><br>${label(alt[1])}<span class="e">${esc(X(nm(alt[1]).e))}</span>`,' alt')}`:''}`);
 }
@@ -341,7 +348,7 @@ function lvl(){
   const out=[];let prev=setAt(level);
   for(let L=level+1;L<=60&&out.length<4;L++){const now=setAt(L),add=[...now].filter(([i])=>!prev.has(i));if(add.length)out.push([L,add]);prev=now}
   $('nx').innerHTML=out.length?out.map(([L,a])=>`<div><h3>${_`Level ${L}`}</h3><div class="g">${a.map(x=>x[1]).join('')}</div></div>`).join(''):`<p>${tr('Nothing left to upgrade. You already have the best item for every slot.')}</p>`;
-  $('full').querySelector('tbody').innerHTML=spec.b.map(b=>`<tr class="${level>=b[0]&&level<=b[1]?'on':''}"><td>${b[0]}–${b[1]}</td>`+b[2].map((c,i)=>`<td data-l="${ttl(spec,spec.cols[i])}"><div>${kinds(spec.cols[i],c,c=>c.map(ch=>`<div class="chain${onTop(ch)?' alt">'+tr('On top of your food:'):'">'}${ch.map((t,j)=>t[0].map((x,k)=>`<span class="st">${ic(nm(x).i)}`+esc(T?N(nm(x).n):nm(x).n.replace(spec.cols[i]==='Bandage'?' Bandage':'\u0000',''))+ptx(x)+(k<t[0].length-1?OR.trimEnd():` <b>(${spec.cols[i]==='Bandage'?_`skill ${t[1]}`:t[1]})</b>`+(j<ch.length-1?' →':''))+'</span>').join('')).join('')}</div>`).join(''),k=>`<div class="kd">${k}</div>`)+buyRow(spec,b,i)||`<span class="muted">${tr('None')}</span>`}</div></td>`).join('')+'</tr>').join('');
+  $('full').querySelector('tbody').innerHTML=spec.b.map(b=>`<tr class="${level>=b[0]&&level<=b[1]?'on':''}"><td>${b[0]}–${b[1]}</td>`+b[2].map((c,i)=>`<td data-l="${ttl(spec,spec.cols[i])}"><div>${kinds(spec.cols[i],c,Math.ceil((b[0]+b[1])/2),c=>c.map(ch=>`<div class="chain${onTop(ch)?' alt">'+tr('On top of your food:'):'">'}${ch.map((t,j)=>t[0].map((x,k)=>`<span class="st">${ic(nm(x).i)}`+esc(T?N(nm(x).n):nm(x).n.replace(spec.cols[i]==='Bandage'?' Bandage':'\u0000',''))+ptx(x)+(k<t[0].length-1?OR.trimEnd():` <b>(${spec.cols[i]==='Bandage'?_`skill ${t[1]}`:t[1]})</b>`+(j<ch.length-1?' →':''))+'</span>').join('')).join('')}</div>`).join(''),k=>`<div class="kd">${k}</div>`)+buyRow(spec,b,i)||`<span class="muted">${tr('None')}</span>`}</div></td>`).join('')+'</tr>').join('');
   $('four').innerHTML=['Your class buffs','Class buffs from your group','Campfire Buffs, best first'].map((h,i)=>four(tr(h),spec.ln[i].map(x=>{if(T)return rich(x);const j=x.indexOf(i===1?':':' (');return icAt(x)+(j<0?esc(x):`<b>${esc(x.slice(0,j))}</b>`+(i===1?x.slice(j+2).split(/(, or |; |, )/).reduce((a,y)=>a+icAt(y)+esc(y),': '):esc(x.slice(j))))}))).join('')+four(ttl(spec,'Enchants'),spec.ench.map(([sl,c])=>`<b>${tr(sl)}${CO.trimEnd()}</b> ${c.map(([n,l],i)=>'<span class="st">'+ic(EN[n].i)+esc(T?N(n):i&&/Kit$/.test(n)?EN[n].n.replace(' Armor Kit',''):EN[n].n)+enPrice(n)+` (${l})${i<c.length-1?' →':''}</span>`).join('')}`));
   $('ovt').innerHTML=tbl({t:[['Only one counts','With the class buff','Without it']]},spec.ov).replace('class=""','class="stack"');
   store('spec',spec.id);store('level',level);
@@ -355,7 +362,7 @@ $('classes').onclick=e=>{const c=e.target.dataset.c;if(c)setSpec(D.specs.find(s=
 $('specs').onclick=e=>{const s=e.target.dataset.s;if(s)setSpec(D.specs.find(x=>x.id===s),`[data-s=${s}]`)};
 $('copy').onclick=async()=>{
   const t=[big(_`${SN(spec)}, level ${level}`)],pt=i=>px(i)==null?'':` [${coin(px(i))}]`;
-  spec.cols.forEach((h,ci)=>{const a=active(spec,level,ci);if(a.length)t.push('',big(ttl(spec,h)),...kinds(h,a,a=>a.flatMap(x=>x.map(y=>'- '+y[0].map(i=>N(nm(i).n)+pt(i)).join(OR)+(onTop(x)?tr(', on top of your food'):''))).join('\n')+'\n',k=>k+CO.trimEnd()+'\n').trimEnd().split('\n'),...[orBuy(spec,level,ci)].filter(Boolean).map(([w,i])=>`- ${tr(w)}${CO}${N(nm(i).n)}${pt(i)}`))});
+  spec.cols.forEach((h,ci)=>{const a=active(spec,level,ci);if(a.length)t.push('',big(ttl(spec,h)),...kinds(h,a,level,a=>a.flatMap(x=>x.map(y=>'- '+y[0].map(i=>N(nm(i).n)+pt(i)).join(OR)+(onTop(x)?tr(', on top of your food'):''))).join('\n')+'\n',k=>k+CO.trimEnd()+'\n').trimEnd().split('\n'),...[orBuy(spec,level,ci)].filter(Boolean).map(([w,i])=>`- ${tr(w)}${CO}${N(nm(i).n)}${pt(i)}`))});
   const add=(h,l)=>{if(l.length)t.push('',big(h),...l.map(x=>'- '+x))};
   add(tr('Your class buffs'),mine(spec,level).map(o=>`${N(CB[o[0]].n)}${CO}${X(bv(o[0],level)+o[3])}`));add(tr('Class buffs from your group'),grpAt(spec,level).flatMap(([c,l])=>l.map(x=>`${N(c)}${CO}${x.map(y=>y[1]).join(tr(', or')+' ')}`)));add(tr('Campfire Buffs, best first'),campAt(spec,level).map(n=>`${N(n)}${CO}${X(campTxt(n,level))}`));add(ttl(spec,'Enchants'),enAt(spec,level).map(([sl,n])=>`${tr(sl)}${CO}${EM(n)}${tr(', ')}${X(EN[n].e)}`));
   try{await navigator.clipboard.writeText(t.join('\n'));$('cmsg').textContent=tr('Copied.')}catch{$('cmsg').textContent=tr('Your browser blocked copying. Select the list and copy it by hand.')}
