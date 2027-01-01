@@ -56,6 +56,7 @@ English is the page itself. Every other language is a pair of files in `site/lan
 - `site/all-items.json` has the All Items list and the facts in the tooltips. A row is the name, required level, type, effect (one text, or a list of level and text), source, note, a flag (1 not confirmed in the game, 2 cannot be sold), suggested level, icon and facts. The facts are `q` quality, `b` binding, `u` unique, `c` classes, `k` skill, `r` reputation, `s` sell price, `v` vendor price, `d` cooldown, `h` charges, `z` stack size, `m` materials, `f` flavor text, `j` conjured and `n` a text without “Use:”
 - `site/favicon.svg`, `favicon.png` and `apple-touch-icon.png` are the browser tab and home screen icons
 - `site/robots.txt` and `site/sitemap.xml` are for search engines
+- `site/404.html` is shown for wrong addresses
 - `site/lang/` has the translations
 - `scripts/fetch-prices.mjs` reads the auction houses and works out prices
 - `scripts/items.json` matches each item to its game ID
