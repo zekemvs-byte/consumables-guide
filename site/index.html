@@ -192,6 +192,22 @@ th,td{text-align:center!important;padding-inline:8px!important}td .st{width:fit-
 /* class name, level slider and artwork: side by side, centered as one group of 1280px */
 @media(min-width:1344px){#hero .wrap{max-width:1280px;padding-inline:0}#hero .txt{width:620px}#art{right:calc(50% - 640px);max-width:640px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 40px),transparent)}#wq,#wp{right:48px}}
 </style>
+<style>
+/* computers: sections only as wide as their content, centered */
+@media(min-width:981px){
+#over{width:fit-content;max-width:100%;margin-inline:auto;justify-self:center}
+#over table,#ovt table,#full>table,#tot table{width:auto;max-width:100%;margin-inline:auto}
+#over th,#over td{padding:4px 18px!important}#over td .st{margin-bottom:2px}#over p{margin-bottom:4px}
+#ovt th,#ovt td,#tot th,#tot td{padding-inline:16px!important}#full>table th,#full>table td{padding-inline:12px!important}
+#ovt th{width:auto!important}#tot .big{max-width:1400px;margin-inline:auto}.bar .wrap{max-width:1280px;padding-inline:20px}
+#list .group{max-width:1400px;margin-inline:auto}
+#nx{width:fit-content;max-width:100%;margin-inline:auto}#nx>div{padding-inline:24px}
+#four{grid-template-columns:repeat(4,minmax(0,360px));justify-content:center}
+#slots,#buffs{grid-template-columns:repeat(3,minmax(0,360px));justify-content:center}
+}
+@media(min-width:981px) and (max-width:1040px){#four{grid-template-columns:repeat(2,minmax(0,360px))}}
+@media(min-width:1800px){#now{grid-template-columns:repeat(2,minmax(0,1060px));justify-content:center}#slots,#buffs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </main>
 <footer style="background:var(--xp);color:#fff"><div class="wrap" style="padding-block:26px"><p id="foot"></p><p style="margin-top:8px">A fan-made guide for players of World of Warcraft: Forever. Auction data and item icons are from Blizzard Entertainment and are provided as is. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Blizzard did not make this site and does not endorse it.</p><p style="margin-top:8px"><a href="about.html" style="color:inherit;margin-right:18px;display:inline-block">About Us</a><a href="contact.html" style="color:inherit;margin-right:18px;display:inline-block">Contact Us</a><a href="privacy.html" style="color:inherit">Privacy</a></p></div></footer>
 <dialog id="fbd" aria-labelledby="fbh"><h2 id="fbh">Send Feedback</h2>
