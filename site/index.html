@@ -27,7 +27,7 @@ h1,h2,h3{font-family:var(--hf);font-weight:700;line-height:1.08;margin:0;text-wr
 h2{font-size:34px}h3{font-size:24px}p{margin:0;max-width:70ch}ul{margin:0;padding-left:1.1em}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--xpt);outline-offset:2px}
-.wrap{max-width:1272px;margin:auto;padding-inline:var(--g)}
+.wrap{max-width:1272px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
 .pr{color:var(--soft);font-weight:400;white-space:nowrap}
 .muted{color:var(--soft)}
 table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:6px 10px 6px 0;vertical-align:bottom}td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top}td:first-child{font-weight:600}
@@ -52,13 +52,13 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 #ah .end{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.btn.go{background:var(--xp);border-color:var(--xp);color:#fff}
 @media(max-width:480px){#ah{padding:20px 16px}.seg button{font-size:14px}}
 /* the language button keeps its place at the top right; the header leaves room for it */
-.top{position:relative}#lg{position:absolute;top:10px;right:var(--g);z-index:20}
+.top{position:relative}#lg{position:absolute;top:10px;right:clamp(16px,3vw,32px);z-index:20}
 #lgb{display:grid;place-items:center;width:44px;height:44px;margin-right:-7px;padding:0;border:0;border-radius:50%;background:none;color:var(--xpt)}#lgb:hover,#lgb[aria-expanded=true]{color:var(--ink);background:var(--tint)}#lgb svg{width:30px;height:30px}
 #langs{position:absolute;top:50px;right:0;width:236px;max-height:calc(100dvh - 72px);overflow:auto;padding:12px 0 8px;border:2px solid var(--xpt);border-radius:6px;background:var(--bg);box-shadow:0 10px 30px rgb(0 0 0/.55)}
 #langs b{display:block;padding:0 16px 8px;font-family:var(--hf);font-size:21px;line-height:1.1}
 #langs a{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:4px 16px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}#langs a:hover{background:var(--tint)}#langs a:focus-visible{outline-offset:-3px}
 #langs [aria-current]{color:var(--xpt)}#langs [aria-current]::after{content:"";width:7px;height:13px;margin:-5px 5px 0 0;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
-@media(min-width:761px){.top{padding-right:calc(var(--g) + 56px)}}@media(max-width:760px){.top h1{padding-right:50px}}
+@media(min-width:761px){.top{padding-right:calc(clamp(16px,3vw,32px) + 56px)}}@media(max-width:760px){.top h1{padding-right:50px}}
 </style>
 <header class="wrap top"><div><h1>Leveling Buffs and Consumables Guide</h1><p class="for">An unofficial fan guide for World of Warcraft: Forever</p></div>
 <nav aria-label="Sections"><a href="#planner">Select Your Class and Level</a><a href="#totals">Total Effects</a><a href="#items">All Items</a></nav><div class="ahw"><button class="btn ahb" data-ah aria-describedby="ahnote"><span>Auction house</span> <b class="ahn"></b></button><p id="ahnote" class="muted">Prices differ by auction house, so pick yours. The current price of one is in square brackets after each item’s name.</p></div>
@@ -108,7 +108,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 .rest *{animation-play-state:paused!important}
 .mote{animation:mote 9s ease-in-out infinite}@keyframes mote{0%{opacity:0;transform:translateY(40px)}40%,60%{opacity:.9}100%{opacity:0;transform:translateY(-50px)}}
 @media(max-width:760px){#classes{grid-template-columns:repeat(3,1fr)}#classes button{min-height:46px}#classes button[aria-pressed=true]{padding-bottom:8px;box-shadow:inset 0 -5px var(--o)}}
-@media(max-width:980px){#hero{display:flex;flex-direction:column}#hero .wrap,#hero .txt{display:contents}#specs,#sname,#lv,#snote{margin-inline:var(--g)}#specs{order:0;margin-block:14px 6px}#sname{order:1}#art{order:2;position:relative;inset:auto;width:100%;height:clamp(190px,56vw,440px);min-height:0;aspect-ratio:auto;max-width:none;margin-top:2px;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}#lv{order:3;margin-block:10px 0}#snote{order:4;margin-block:10px 16px}}
+@media(max-width:980px){#hero{display:flex;flex-direction:column}#hero .wrap,#hero .txt{display:contents}#specs,#sname,#lv,#snote{margin-inline:clamp(16px,3vw,32px)}#specs{order:0;margin-block:14px 6px}#sname{order:1}#art{order:2;position:relative;inset:auto;width:100%;height:clamp(190px,56vw,440px);min-height:0;aspect-ratio:auto;max-width:none;margin-top:2px;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}#lv{order:3;margin-block:10px 0}#snote{order:4;margin-block:10px 16px}}
 </style>
 <div id="classes" role="group" aria-label="Class"></div>
 <section id="hero"><div id="art"><svg id="flask" viewBox="0 0 1000 760" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="ft"><title id="ft"></title>
@@ -165,20 +165,6 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 <div id="items-view" hidden><div class="bar"><div class="wrap lv"><label for="lvi">Your level <b class="lvn"></b></label><button data-st="-1" aria-label="One level down">−</button><input id="lvi" class="rng" type="range" min="1" max="60" value="24"><button data-st="1" aria-label="One level up">+</button></div></div><section class="wrap view"><h2>All consumables, enchants and other usable items</h2><p style="margin-top:8px;max-width:75ch">Every consumable in the game, plus enchants, armor kits, quest items and other items with a use. The list follows the level slider. Items with no level requirement show the level they suit, worked out from their item level or the skill needed to make or use them. Recipes, gear, keys, mounts, pets and quest items that you only hand in are left out. The price for one is in square brackets after each name, when it is for sale on your auction house.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search items or effects" aria-label="Search items or effects"><label class="chk"><input type="checkbox" id="up"><span>Show items above your level</span></label><label class="chk"><input type="checkbox" id="unc"><span>Show items not confirmed in the game</span></label></div><div id="cats" role="group" aria-label="Type of item"></div><p id="cnt" role="status" class="muted" style="margin-top:12px"></p><div id="list"></div></section></div>
 <div id="totals-view" hidden><div class="bar"><div class="wrap lv"><label for="lvt">Your level <b class="lvn"></b></label><button data-st="-1" aria-label="One level down">−</button><input id="lvt" class="rng" type="range" min="1" max="60" value="24"><button data-st="1" aria-label="One level up">+</button></div></div><section class="wrap view"><h2>Total effects of your buffs, consumables, enchants and armor kits</h2><p id="toti" style="margin-top:8px;max-width:75ch"></p><div class="tools"><label class="chk"><input type="checkbox" id="allc"><span>Show all classes</span></label><span id="totc" role="status" class="muted"></span></div><div id="tot"></div></section></div>
-<style>
-/* two columns on phones, so that no half of the screen stays empty */
-:root{--g:clamp(16px,3vw,32px)}
-@media(max-width:680px){.stack tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}.stack td,.stack td:first-child{display:block;padding:0}.stack td:first-child,.stack td:nth-child(n+4){grid-column:1/-1}.stack td:not(:first-child)::before{display:block;font-size:13px;line-height:1.5}
-#list .stack tr{grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}#list .stack td:first-child{grid-column:1}#list .stack td:nth-child(n+3){grid-column:1/-1}#list .stack td:nth-child(2){display:flex;padding-top:2px}#list .stack td:nth-child(2)::before,#list .stack td:nth-child(4)::before{display:inline;font-size:inherit;margin-right:.4em}#list .stack td:nth-child(3)::before{content:none}.stack tr.me{background:var(--tint);margin-inline:calc(-1*var(--g));padding-inline:var(--g);box-shadow:inset 5px 0 var(--xp)}.stack tr.me td,.stack tr.me td:first-child{background:none;box-shadow:none;padding-left:0}}
-@media(max-width:600px){:root{--g:12px}.ahw{width:100%}.ahb{width:100%;padding-inline:8px}.top h1{font-size:25px}#full tr.on{margin-inline:calc(-1*var(--g));padding-inline:var(--g)}#full tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:8px 14px}#full td,#full td:first-child{display:block;padding:0}#full td:first-child,#full td:has(.kd){grid-column:1/-1}#full td:not(:first-child)::before{display:block}#full td:has(.kd)>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}#full .kd{grid-column:1/-1}#full .chain.alt{margin-top:2px}}
-@media(min-width:350px) and (max-width:600px){
-#slots>div:first-child{display:block;columns:2;column-gap:14px}#slots>div:first-child .slot{break-inside:avoid}
-#slots>div:not(:first-child){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}#slots>div:not(:first-child) .slot:not(.half){grid-column:1/-1}
-#slots>div:not(:first-child) .slot:not(.half) .in,#buffs .in,.rk,#nx .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}#now .in>:is(h4,.why,.rk,.muted,.it:empty,.it.alt:not(.wi)){grid-column:1/-1}#now .in>.it:empty{padding:0}
-.slot{padding-block:12px}.slot h3{font-size:21px}#now .wi,#nx .wi{gap:8px}#now .ics .ic,#nx .ics .ic{width:30px;height:30px}.rk{padding:0;list-style-position:inside;counter-reset:n}.rk li{list-style:none;counter-increment:n;position:relative}.rk .wi{padding-left:18px}.rk li::before{content:counter(n)".";position:absolute;left:0;top:10px;font-weight:600}
-.rk li:last-child:nth-child(odd),#nx .g>:last-child:nth-child(odd),#now h4+.it:is(:last-child,:has(+h4)){grid-column:1/-1}html:not([lang=en]) :is(#now .in,#nx .g,#over td,#four,.stack td){hyphens:auto;overflow-wrap:anywhere}
-#four{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;font-size:14px}}
-</style>
 </main>
 <footer style="background:var(--xp);color:#fff"><div class="wrap" style="padding-block:26px"><p id="foot"></p><p style="margin-top:8px">A fan-made guide for players of World of Warcraft: Forever. Auction data and item icons are from Blizzard Entertainment and are provided as is. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Blizzard did not make this site and does not endorse it.</p><p style="margin-top:8px"><a href="about.html" style="color:inherit;margin-right:18px;display:inline-block">About Us</a><a href="contact.html" style="color:inherit;margin-right:18px;display:inline-block">Contact Us</a><a href="privacy.html" style="color:inherit">Privacy</a></p></div></footer>
 <dialog id="ah" aria-labelledby="aht"><h2 id="aht">Choose your auction house</h2>
@@ -362,8 +348,6 @@ function lvl(){
   $('nowh').textContent=_`Use these at level ${level}`;$('cmsg').hidden=true;
   const S=spec.cols.map((h,i)=>[h,slotHTML(h,i)]),pick=f=>'<div>'+S.filter(x=>f(x[0])).map(x=>x[1]).join('')+'</div>',late=h=>['Weapon buff','Extras'].includes(h);
   $('slots').innerHTML=pick(h=>h!=='Elixirs'&&!late(h))+pick(h=>h==='Elixirs')+pick(late);
-  // two sections in a row with one item each share a row on phones
-  document.querySelectorAll('#slots>div:not(:first-child)').forEach(d=>{const a=[...d.children],one=e=>{const c=e.querySelector('.in').children;return c.length===1&&c[0].matches('.it.wi,.muted')};for(let i=0;i<a.length-1;i++)if(one(a[i])&&one(a[i+1])){a[i].classList.add('half');a[++i].classList.add('half')}});
   $('buffs').innerHTML=[classCard(),campCard(),enCard()].map(x=>`<div>${x}</div>`).join('');overUI();
   const out=[];let prev=setAt(level);
   for(let L=level+1;L<=60&&out.length<4;L++){const now=setAt(L),add=[...now].filter(([i])=>!prev.has(i));if(add.length)out.push([L,add]);prev=now}
