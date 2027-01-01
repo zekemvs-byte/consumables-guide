@@ -208,8 +208,14 @@ th,td{text-align:center!important;padding-inline:8px!important}td .st{width:fit-
 @media(min-width:981px) and (max-width:1040px){#four{grid-template-columns:repeat(2,minmax(0,360px))}}
 @media(min-width:1800px){#now{grid-template-columns:repeat(2,minmax(0,1060px));justify-content:center}#slots,#buffs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
+<style>
+#tip{position:fixed;z-index:60;left:0;top:0;width:max-content;max-width:min(340px,calc(100vw - 16px));padding:10px 12px;border:1px solid #8b86a0;border-radius:5px;background:rgb(13 10 24/.96);color:#f1eef6;box-shadow:0 6px 22px rgb(0 0 0/.6);font-size:14px;line-height:1.4;text-align:left;pointer-events:none;overflow-wrap:break-word}
+#tip .h{display:flex;gap:9px;align-items:center;margin-bottom:3px}#tip .h img{width:36px;height:36px;margin:0;flex:none}#tip .h b{font-size:16px;line-height:1.25}#tip .use{color:#62e35c;margin-top:3px}#tip .tl{color:#b9b3c9;margin-top:4px;font-size:13px}#tip .tl i{font-style:normal;color:#ffd35c}
+@media(hover:hover){[data-tip]{cursor:help}}
+</style>
 </main>
 <footer style="background:var(--xp);color:#fff"><div class="wrap" style="padding-block:26px"><p id="foot"></p><p style="margin-top:8px">A fan-made guide for players of World of Warcraft: Forever. Auction data and item icons are from Blizzard Entertainment and are provided as is. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Blizzard did not make this site and does not endorse it.</p><p style="margin-top:8px"><a href="about.html" style="color:inherit;margin-right:18px;display:inline-block">About Us</a><a href="contact.html" style="color:inherit;margin-right:18px;display:inline-block">Contact Us</a><a href="privacy.html" style="color:inherit">Privacy</a></p></div></footer>
+<div id="tip" role="tooltip" hidden></div>
 <dialog id="fbd" aria-labelledby="fbh"><h2 id="fbh">Send Feedback</h2>
 <fieldset><legend>What is it about?</legend><div class="seg" id="fbk"><button data-v="Mistake" aria-pressed="true">Mistake</button><button data-v="Idea" aria-pressed="false">Idea</button><button data-v="Question" aria-pressed="false">Question</button></div></fieldset>
 <label for="fbt">Your message</label><textarea id="fbt" maxlength="1500"></textarea>
@@ -283,7 +289,7 @@ let spec=D.specs.find(s=>s.id===store('spec'))||D.specs.find(s=>s.id==='enhancem
 const band=(s,L)=>s.b.find(b=>L>=b[0]&&L<=b[1]);
 // what each line of the table means at one level: the last item in it you can already use
 const active=(s,L,ci)=>band(s,L)[2][ci].map(ch=>s.cols[ci]==='Bandage'?ch:ch.filter(t=>t[1]<=L).slice(-1)).filter(x=>x.length);
-const nm=i=>D.items[i],made=/^Conjured |(Health|Fire|Spell)stone$|Poison|^Mana (Agate|Jade|Citrine|Ruby)/,ptx=i=>px(i)==null?'':` <span class="pr">[${coin(px(i))}]</span>`,label=i=>`<b>${esc(N(nm(i).n))}</b>`+(ptx(i)||(made.test(nm(i).n)||!now()?'':` <span class="pr">[${tr('none for sale')}]</span>`));
+const nm=i=>D.items[i],made=/^Conjured |(Health|Fire|Spell)stone$|Poison|^Mana (Agate|Jade|Citrine|Ruby)/,ptx=i=>px(i)==null?'':` <span class="pr">[${coin(px(i))}]</span>`,label=i=>`<b data-tip="${esc(nm(i).n)}">${esc(N(nm(i).n))}</b>`+(ptx(i)||(made.test(nm(i).n)||!now()?'':` <span class="pr">[${tr('none for sale')}]</span>`));
 const isPotion=n=>/Potion/.test(n)&&!/Draught/.test(n);
 const line=(t,h)=>{const n=nm(t[0][0]);return wi(t[0].map(i=>nm(i).i),`${t[0].map(label).join(OR)}<span class="e">${h==='Bandage'?_`Needs ${t[1]} First Aid.`+SP:''}${esc(X(n.e))}</span>`)};
 // Mages can buy a drink instead of conjuring one, as long as it restores at least as much
@@ -294,7 +300,7 @@ function orBuy(s,L,ci){
   const cur=active(s,L,ci)[0][0][0][0],b=BUY.filter(t=>t[1]<=L).pop()[0];
   return cur===b||mana(b)<mana(cur)?null:['Or buy',b];
 }
-const buyRow=(s,b,ci)=>{const o=[];let w='',p=-1;for(let L=b[0];L<=b[1];L++){const c=orBuy(s,L,ci),i=c?c[1]:-1;if(i!==p&&c){w=c[0];o.push(`<span class="st">${ic(nm(i).i)}${esc(N(nm(i).n))}${ptx(i)} <b>(${L})</b></span>`)}p=i}return o.length?`<div class="chain alt">${tr(w)}${CO.trimEnd()}${o.join('')}</div>`:''};
+const buyRow=(s,b,ci)=>{const o=[];let w='',p=-1;for(let L=b[0];L<=b[1];L++){const c=orBuy(s,L,ci),i=c?c[1]:-1;if(i!==p&&c){w=c[0];o.push(`<span class="st" data-tip="${esc(nm(i).n)}">${ic(nm(i).i)}${esc(N(nm(i).n))}${ptx(i)} <b>(${L})</b></span>`)}p=i}return o.length?`<div class="chain alt">${tr(w)}${CO.trimEnd()}${o.join('')}</div>`:''};
 const onTop=ch=>nm(ch[0][0][0]).n==='Dragonbreath Chili';
 // elixirs and scrolls in three groups, by what they do for this subclass at this level.
 // Intellect and Spirit are mana and regeneration, but from these levels a talent turns Intellect into damage:
@@ -331,11 +337,11 @@ const campAt=(s,L)=>{const b=off(s,L);return L<5?[]:s.camp.filter(x=>L<=x[1]&&!b
 const campTxt=(n,L)=>CAMP[n](D.camp[n]?last(D.camp[n],L)[1]:0);
 const enAt=(s,L)=>s.ench.map(([sl,c])=>[sl,c.filter(x=>x[1]<=L).pop()?.[0]]).filter(x=>x[1]);
 const enPrice=n=>{const p=now()?.p,m=EN[n].m;if(!p)return '';const v=m?m.reduce((t,[a,b])=>t+(p[a]??NaN)*b,0):p[n];return v>=0?` <span class="pr">[${coin(v)}]</span>`:` <span class="pr">[${tr(m?'not all materials for sale':'none for sale')}]</span>`};
-const EM=n=>T?N(n):EN[n].n,enLine=(sl,n)=>wi(EN[n].i,`<b>${tr(sl)}${CO}${esc(EM(n))}</b>${enPrice(n)}<span class="e">${esc(X(EN[n].e))}</span>`);
+const EM=n=>T?N(n):EN[n].n,enLine=(sl,n)=>wi(EN[n].i,`<b data-tip="+${esc(n)}">${tr(sl)}${CO}${esc(EM(n))}</b>${enPrice(n)}<span class="e">${esc(X(EN[n].e))}</span>`);
 const none=t=>`<p class="muted">${t}</p>`;
 function classCard(){
   const o=mine(spec,level),g=grpAt(spec,level);
-  return slot('Class buffs',(spec.own.length?`<div class="why">${tr('Cast these yourself.')}</div>`+(o.length?o.map(x=>wi(CB[x[0]].i,`<b>${esc(N(CB[x[0]].n))}</b><span class="e">${esc(X(bv(x[0],level)+x[3]))}</span>`,x[4]?' alt':'')).join(''):none(tr('Nothing yet.'))):none(tr('Rogues have no buffs to cast.')))+`<div class="it"></div><div class="why sub">${tr('Ask for these in a group. The numbers are for a caster of your level.')}</div>`+g.map(([c,l])=>`<div class="it"><b>${N(c)}</b>${l.map(x=>`<span class="e">${x.map(([n,y],i,a)=>`<span class="st">${icAt(n)}${esc(y)}${i<a.length-1?tr(', or'):''}</span>`).join('')}</span>`).join('')}</div>`).join(''));
+  return slot('Class buffs',(spec.own.length?`<div class="why">${tr('Cast these yourself.')}</div>`+(o.length?o.map(x=>wi(CB[x[0]].i,`<b data-tip="${esc(CB[x[0]].n)}">${esc(N(CB[x[0]].n))}</b><span class="e">${esc(X(bv(x[0],level)+x[3]))}</span>`,x[4]?' alt':'')).join(''):none(tr('Nothing yet.'))):none(tr('Rogues have no buffs to cast.')))+`<div class="it"></div><div class="why sub">${tr('Ask for these in a group. The numbers are for a caster of your level.')}</div>`+g.map(([c,l])=>`<div class="it"><b>${N(c)}</b>${l.map(x=>`<span class="e">${x.map(([n,y],i,a)=>`<span class="st">${icAt(n)}${esc(y)}${i<a.length-1?tr(', or'):''}</span>`).join('')}</span>`).join('')}</div>`).join(''));
 }
 function campCard(){
   const a=campAt(spec,level),b=off(spec,level),skip=spec.camp.map(x=>nm(x[0]).n).filter(n=>b[n]);
@@ -410,11 +416,42 @@ function lvl(){
   const out=[];let prev=setAt(level);
   for(let L=level+1;L<=60&&out.length<4;L++){const now=setAt(L),add=[...now].filter(([i])=>!prev.has(i));if(add.length)out.push([L,add]);prev=now}
   $('nx').innerHTML=out.length?out.map(([L,a])=>`<div><h3>${_`Level ${L}`}</h3><div class="g">${a.map(x=>x[1]).join('')}</div></div>`).join(''):`<p>${tr('Nothing left to upgrade. You already have the best item for every slot.')}</p>`;
-  $('full').querySelector('tbody').innerHTML=spec.b.map(b=>`<tr class="${level>=b[0]&&level<=b[1]?'on':''}"><td>${b[0]}–${b[1]}</td>`+b[2].map((c,i)=>`<td data-l="${ttl(spec,spec.cols[i])}"><div>${kinds(spec.cols[i],c,Math.ceil((b[0]+b[1])/2),c=>c.map(ch=>`<div class="chain${onTop(ch)?' alt">'+tr('On top of your food:'):'">'}${ch.map((t,j)=>t[0].map((x,k)=>`<span class="st">${ic(nm(x).i)}`+esc(T?N(nm(x).n):nm(x).n.replace(spec.cols[i]==='Bandage'?' Bandage':'\u0000',''))+ptx(x)+(k<t[0].length-1?OR.trimEnd():` <b>(${spec.cols[i]==='Bandage'?_`skill ${t[1]}`:t[1]})</b>`+(j<ch.length-1?' →':''))+'</span>').join('')).join('')}</div>`).join(''),k=>`<div class="kd">${k}</div>`)+buyRow(spec,b,i)||`<span class="muted">${tr('None')}</span>`}</div></td>`).join('')+'</tr>').join('');
-  $('four').innerHTML=['Your class buffs','Class buffs from your group','Campfire Buffs, best first'].map((h,i)=>four(tr(h),spec.ln[i].map(x=>{if(T)return rich(x);const j=x.indexOf(i===1?':':' (');return icAt(x)+(j<0?esc(x):`<b>${esc(x.slice(0,j))}</b>`+(i===1?x.slice(j+2).split(/(, or |; |, )/).reduce((a,y)=>a+icAt(y)+esc(y),': '):esc(x.slice(j))))}))).join('')+four(ttl(spec,'Enchants'),spec.ench.map(([sl,c])=>`<b>${tr(sl)}${CO.trimEnd()}</b> ${c.map(([n,l],i)=>'<span class="st">'+ic(EN[n].i)+esc(T?N(n):i&&/Kit$/.test(n)?EN[n].n.replace(' Armor Kit',''):EN[n].n)+enPrice(n)+` (${l})${i<c.length-1?' →':''}</span>`).join('')}`));
+  $('full').querySelector('tbody').innerHTML=spec.b.map(b=>`<tr class="${level>=b[0]&&level<=b[1]?'on':''}"><td>${b[0]}–${b[1]}</td>`+b[2].map((c,i)=>`<td data-l="${ttl(spec,spec.cols[i])}"><div>${kinds(spec.cols[i],c,Math.ceil((b[0]+b[1])/2),c=>c.map(ch=>`<div class="chain${onTop(ch)?' alt">'+tr('On top of your food:'):'">'}${ch.map((t,j)=>t[0].map((x,k)=>`<span class="st" data-tip="${esc(nm(x).n)}">${ic(nm(x).i)}`+esc(T?N(nm(x).n):nm(x).n.replace(spec.cols[i]==='Bandage'?' Bandage':'\u0000',''))+ptx(x)+(k<t[0].length-1?OR.trimEnd():` <b>(${spec.cols[i]==='Bandage'?_`skill ${t[1]}`:t[1]})</b>`+(j<ch.length-1?' →':''))+'</span>').join('')).join('')}</div>`).join(''),k=>`<div class="kd">${k}</div>`)+buyRow(spec,b,i)||`<span class="muted">${tr('None')}</span>`}</div></td>`).join('')+'</tr>').join('');
+  $('four').innerHTML=['Your class buffs','Class buffs from your group','Campfire Buffs, best first'].map((h,i)=>four(tr(h),spec.ln[i].map(x=>{if(T)return rich(x);const j=x.indexOf(i===1?':':' (');return icAt(x)+(j<0?esc(x):`<b>${esc(x.slice(0,j))}</b>`+(i===1?x.slice(j+2).split(/(, or |; |, )/).reduce((a,y)=>a+icAt(y)+esc(y),': '):esc(x.slice(j))))}))).join('')+four(ttl(spec,'Enchants'),spec.ench.map(([sl,c])=>`<b>${tr(sl)}${CO.trimEnd()}</b> ${c.map(([n,l],i)=>`<span class="st" data-tip="+${esc(n)}">`+ic(EN[n].i)+esc(T?N(n):i&&/Kit$/.test(n)?EN[n].n.replace(' Armor Kit',''):EN[n].n)+enPrice(n)+` (${l})${i<c.length-1?' →':''}</span>`).join('')}`));
   $('ovt').innerHTML=tbl({t:[['Only one counts','With the class buff','Without it']]},spec.ov).replace('class=""','class="stack"');
   store('spec',spec.id);store('level',level);
 }
+// tooltips. data-tip holds the English name, + for an enchant, # for a row of the full list. Names in running text get theirs when the mouse first reaches them
+const KN=new Map(ICN.map(n=>[T?.n[n]||n,n]).concat(ICN.filter(n=>!T).map(n=>[n,n]))),KR=new RegExp((T&&/^(zh|ko)/.test(T.l)?'':'(?<![\\p{L}\\d])')+'('+[...KN.keys()].filter(x=>x.length>1).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')'+(T&&/^(zh|ko)/.test(T.l)?'':'(?![\\p{L}\\d])'),'gu');
+const SPELL=D.ref.find(x=>x.h3==='Class buffs for special cases')?.t||[];
+function names(el){if(el.tipped)return;el.tipped=1;const w=document.createTreeWalker(el,4),l=[];while(w.nextNode())if(!w.currentNode.parentElement.closest('[data-tip]'))l.push(w.currentNode);
+  for(const n of l){KR.lastIndex=0;if(!KR.test(n.data))continue;const h=document.createElement('template');h.innerHTML=esc(n.data).replace(/&#(\d+);/g,(m,c)=>String.fromCharCode(c)==='<'||String.fromCharCode(c)==='&'||String.fromCharCode(c)==='>'?m:String.fromCharCode(c)).replace(KR,m=>`<span data-tip="${esc(KN.get(m))}">${m}</span>`);n.replaceWith(h.content)}}
+function tipKey(e){
+  const t=e.target;if(!t.closest)return;
+  const a=t.closest('#art');if(a&&!t.closest('#wq,#wp')){const b=$('shape').getBBox(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('flask').getScreenCTM().inverse());return q.x>b.x&&q.x<b.x+b.width&&q.y>b.y-90&&q.y<b.y+b.height?ART[spec.s].p:undefined}
+  let k=t.closest('[data-tip]');if(k)return k.dataset.tip;
+  const b=t.closest('#now .wi,#now .st,#nx .wi,main td .st,main td,main li,.sec p,#now .it');if(!b)return;
+  names(b);const all=[...b.querySelectorAll('[data-tip]')];if(!all.length)return;
+  if(t.matches('img.ic')){const g=t.closest('.ics');return (g?all[[...g.children].indexOf(t)]:all.find(x=>t.compareDocumentPosition(x)&4))?.dataset.tip}
+  if(all.length===1&&b.matches('.wi,.st,li,td'))return all[0].dataset.tip;
+  return document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-tip]')?.dataset.tip}
+const tipRow=(k,v)=>v?`<div class="tl"><i>${tr(k)}${CO.trimEnd()}</i> ${v}</div>`:'',tipHead=(i,n)=>`<div class="h">${ic(i)}<b>${esc(n)}</b></div>`;
+function tipHTML(k){
+  const en=k[0]==='+'?k.slice(1):Object.keys(EN).find(x=>EN[x].f===k),E=EN[en],n=E?E.f:k;
+  const c=k[0]!=='+'&&Object.values(CB).find(x=>x.n===k);
+  if(c){const now_=last(c.r,level),v=now_||c.r[0];return tipHead(c.i,N(c.n))+`<div>${esc(N(c.c))}${c.t?` · ${esc(tr(c.t))}`:''}</div>${now_?'':`<div>${_`Requires level ${v[0]}`}</div>`}<div class="use">${esc(X(v[1]+(c.w||'')))}</div>`+tipRow('Lasts',c.d&&esc(X(c.d)))+tipRow('Switches off',c.x&&esc(N(c.x)))}
+  const x=k[0]==='#'?ALL?.i[+k.slice(1)]:ALL&&(l=>l.find(x=>!(x[6]&1))||l[0])(ALL.i.filter(x=>x[0]===n)),d=D.items.find(y=>y.n===(x?x[0]:k));
+  if(!x&&!d&&!E){const h=SPELL[0],q=SPELL.find((y,i)=>i&&y[0]===k);return q?tipHead(IC.get(k),N(k))+h.slice(1).map((y,i)=>q[i+1]&&q[i+1]!=='–'?tipRow(y,price(q[i+1])):'').join(''):''}
+  const p=now()?.p||{},key=x?x[0]:k;let cost='';
+  if(E){cost=enPrice(en).replace(/^ <span class="pr">\[(.*)\]<\/span>$/,'$1')}else if(!x||!(x[6]&2)){const v=p[key];cost=typeof v==='number'?coin(v):''}
+  const mats=E?.m&&(!T||E.m.every(([m])=>T.n[m]))?E.m.map(([m,q])=>`${q} ${esc(T?T.n[m]:m)}`).join(', '):'';
+  return tipHead(x?x[8]:(d||E).i,x?x.t[0]:N(E?en:k))+(x&&x[1]>1?`<div>${_`Requires level ${x[1]}`}</div>`:'')+(x&&x[5]?`<div>${_`Needs ${esc(x.t[3])}`}</div>`:'')
+    +`<div class="use">${x?esc(eff(x.t[1])||(d?X(d.e):'')):esc(X(d&&CAMP[d.n]?campTxt(d.n,Math.max(5,level)):(d||E).e))}</div>`+(mats?tipRow('Materials',mats):'')+(cost?tipRow('Auction house',cost):'')+(x&&x.t[2]?tipRow('Where to get it',esc(x.t[2])):'')}
+if(matchMedia('(hover:hover)').matches){const t=$('tip');let cur,ev;
+  const hide=()=>{cur=undefined;t.hidden=true},put=()=>{const w=t.offsetWidth,h=t.offsetHeight,x=ev.clientX+16,y=ev.clientY+18;t.style.transform=`translate(${Math.max(8,x+w>innerWidth-8?ev.clientX-w-12:x)}px,${Math.max(8,y+h>innerHeight-8?Math.max(8,ev.clientY-h-12):y)}px)`},
+    draw=()=>{const h=cur?tipHTML(cur):'';t.innerHTML=h;t.hidden=!h;if(h)put()};
+  addEventListener('mousemove',e=>{ev=e;if(document.querySelector('dialog[open]')||e.buttons)return hide();const k=tipKey(e);if(k===undefined)return hide();if(k!==cur){cur=k;draw();if(!ALL)loadAll().then(()=>{if(cur===k)draw()})}else put()},{passive:true});
+  document.documentElement.addEventListener('mouseleave',hide);addEventListener('scroll',hide,{passive:true});addEventListener('keydown',e=>{if(e.key==='Escape')hide()});addEventListener('mousedown',hide)}
 const show=()=>{if(!$('items-view').hidden)items();if(!$('totals-view').hidden)refs()};
 let due=0;const go=n=>{level=Math.min(60,Math.max(1,n));lvl();cancelAnimationFrame(due);due=requestAnimationFrame(show)};
 document.querySelectorAll('.rng').forEach(e=>e.addEventListener('input',()=>go(+e.value)));document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>go(level+ +b.dataset.st));
@@ -448,7 +485,7 @@ async function items(){
     if(cat!=='All'&&cat!==g)return '';
     const hits=ALL.i.filter(x=>x[2]===gi&&(unc||!(x[6]&1))&&(!q||(x[0]+' '+eff(x.t[1])+' '+x.t[2]+' '+x.t[3]+(T?' '+x.t[0]:'')).toLowerCase().includes(q))),L=hits.filter(x=>x[7]<=level||up);
     above+=hits.length-L.length;n+=L.length;if(!L.length)return '';
-    const all=cat===g||q||open.has(g)||L.length<=30,rows=(all?L:L.slice(0,25)).map(x=>{const c=!(x[6]&2)&&p[x[0]];return `<tr><td data-l="${tr('Item')}"><div class="wi"><span class="ics">${ic(x[8],1)}</span><div>${esc(x.t[0])}${c?` <span class="pr">[${coin(c)}]</span>`:''}${x[5]?`<span class="sm">${_`Needs ${esc(x.t[3])}`}</span>`:''}${x[6]&1?`<span class="sm">${tr('Not confirmed in the game')}</span>`:''}</div></div></td><td data-l="${tr('Level')}"><div>${x[1]>1||x[7]<2?x[1]||tr('Any'):`${tr('Any')}<span class="sm">${_`Suits ${x[7]}`}</span>`}</div></td><td data-l="${tr('Effect')}">${esc(eff(x.t[1]))||`<span class="muted">${tr('No description')}</span>`}</td><td data-l="${tr('Where to get it')}">${esc(x.t[2])||`<span class="muted">${tr('Not recorded')}</span>`}</td></tr>`}).join('');
+    const all=cat===g||q||open.has(g)||L.length<=30,rows=(all?L:L.slice(0,25)).map(x=>{const c=!(x[6]&2)&&p[x[0]];return `<tr><td data-l="${tr('Item')}"><div class="wi" data-tip="#${ALL.i.indexOf(x)}"><span class="ics">${ic(x[8],1)}</span><div>${esc(x.t[0])}${c?` <span class="pr">[${coin(c)}]</span>`:''}${x[5]?`<span class="sm">${_`Needs ${esc(x.t[3])}`}</span>`:''}${x[6]&1?`<span class="sm">${tr('Not confirmed in the game')}</span>`:''}</div></div></td><td data-l="${tr('Level')}"><div>${x[1]>1||x[7]<2?x[1]||tr('Any'):`${tr('Any')}<span class="sm">${_`Suits ${x[7]}`}</span>`}</div></td><td data-l="${tr('Effect')}">${esc(eff(x.t[1]))||`<span class="muted">${tr('No description')}</span>`}</td><td data-l="${tr('Where to get it')}">${esc(x.t[2])||`<span class="muted">${tr('Not recorded')}</span>`}</td></tr>`}).join('');
     const notes_=q?'':D.ref.filter(r=>NOTES(r)===g&&(r.p.length||r.n.length||r.t&&r.t[0].length>3)).map(r=>`<div class="sec"><h3>${tr(r.h3||TIP[r.h2]||r.h2)}</h3>${lead(r)}${r.t&&r.t[0].length>3&&r.h2!=='Enchants'?tbl(r):''}${notes(r)}</div>`).join('');
     return `<div class="group"><h2>${tr(g)}</h2>${notes_?`<details data-n="${g}"${open.has('n'+g)?' open':''}><summary>${tr('Tips and stacking rules')}</summary>${notes_}</details>`:''}<table class="stack"><thead><tr><th>${tr('Item')}</th><th>${tr('Level')}</th><th>${tr('Effect')}</th><th>${tr('Where to get it')}</th></tr></thead><tbody>${rows}</tbody></table>${all?'':`<button class="btn more" data-more="${g}">${_`Show all ${L.length} in ${tr(g)}`}</button>`}</div>`}).join('');
   const nn=n.toLocaleString(LC),na=above.toLocaleString(LC);
