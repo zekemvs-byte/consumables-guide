@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>About Us - Leveling Buffs and Consumables Guide</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>:root{color-scheme:dark}body{max-width:68ch;margin:auto;padding:40px 20px;font:17px/1.6 "Segoe UI",sans-serif;background:#17141f;color:#efedf5}a{color:#c99bf5}</style></head><body><main>
+<h1>About Us</h1>
+<p>This is a free, unofficial fan guide for World of Warcraft: Forever, made by a player.</p>
+<p>Pick your class, subclass and level, and the guide shows the food, potions, elixirs, scrolls, weapon buffs, enchants, class buffs and campfire buffs to use at that level. It covers all 9 classes and 28 subclasses, from level 1 to 60.</p>
+<p>The choices are meant for leveling, not for raiding. Prices come from the auction houses in the game and are updated about once an hour.</p>
+<p>Ads help pay for running the site. You never need an account, and the guide costs nothing to use.</p>
+<p>Blizzard Entertainment did not make this site and does not endorse it.</p>
+<p><a href="./">Back to the guide</a></p>
+</main>
+<script>
+// in another language: one text for the heading and for each paragraph, [words](1) is the first link of the English paragraph
+(async()=>{const q=new URLSearchParams(location.search).get('lang');let l=q;try{l=l||localStorage.getItem('lang')}catch{}
+const c={de:'de',es:'es',mx:'es-MX',fr:'fr',pt:'pt-BR',ru:'ru',ko:'ko',cn:'zh-CN',tw:'zh-TW'}[l];if(!c)return;
+const t=(await fetch('lang/about.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))?.[l];if(!t)return;
+document.querySelectorAll('h1,p').forEach((p,i)=>{const a=[...p.querySelectorAll('a')].map(x=>x.getAttribute('href')+(q&&x.getAttribute('href')==='./'?'?lang='+l:''));p.innerHTML=t[i].replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\[(.+?)\]\((\d)\)/g,(m,x,n)=>`<a href="${a[n-1]}">${x}</a>`)});
+document.documentElement.lang=c;document.title=t[0]+' - '+t[7]})();
+</script></body></html>
