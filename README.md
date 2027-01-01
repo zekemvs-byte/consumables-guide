@@ -47,12 +47,15 @@ The first update starts by itself. Watch it under the Actions tab. When it finis
 English is the page itself. Every other language is a pair of files in `site/lang/`: `de.json` has the page's own words, names and sentences, and `de-items.json` has the All Items list. The globe button lists the languages, and `?lang=de` in the address opens one directly.
 
 - **New or changed texts.** Any text without a translation shows in English. To translate it, add it to the language files. In `u` and `n` the key is the English text itself. In `x` every number is written as `#`, and in a translation `#b` means the second number, `[[Name]]` an item or spell, `[[!Name]]` the same with its icon, and `[$]` the price of the name before it.
-- **All Items.** The rows of `de-items.json` follow the order of `site/all-items.json`: name, effect, source and note. If the number of rows differs, the list stays in English, so change both files together. An empty text means the English one is shown.
+- **All Items.** `de-items.json` has two lists. `r` follows the order of the rows (`i`) in `site/all-items.json`: name, effect, source, note and the item's flavor text. If the number of rows differs, the list stays in English, so change both files together. `m` follows the order of the material names (`m`) there. An empty text means the English one is shown.
 - **Names.** Item, spell, creature and place names are the game's own, taken from the game data collected by ForeverDB (GPL-3.0), QuestieDB (GPL-3.0) and pfQuest (MIT).
 
 ## Files
 
 - `site/` is the website
+- `site/all-items.json` has the All Items list and the facts in the tooltips. A row is the name, required level, type, effect (one text, or a list of level and text), source, note, a flag (1 not confirmed in the game, 2 cannot be sold), suggested level, icon and facts. The facts are `q` quality, `b` binding, `u` unique, `c` classes, `k` skill, `r` reputation, `s` sell price, `v` vendor price, `d` cooldown, `h` charges, `z` stack size, `m` materials, `f` flavor text, `j` conjured and `n` a text without “Use:”
+- `site/favicon.svg`, `favicon.png` and `apple-touch-icon.png` are the browser tab and home screen icons
+- `site/robots.txt` and `site/sitemap.xml` are for search engines
 - `site/lang/` has the translations
 - `scripts/fetch-prices.mjs` reads the auction houses and works out prices
 - `scripts/items.json` matches each item to its game ID
