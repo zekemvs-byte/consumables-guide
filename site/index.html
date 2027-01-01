@@ -170,6 +170,22 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 @media(min-width:1200px){p,#items-view p,#totals-view p{max-width:120ch!important}#ahnote{max-width:none!important}}
 @media(min-width:1800px){#now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}#now>:not(#slots,#buffs){grid-column:1/-1}#slots,#buffs{column-gap:40px;align-content:start}}
 </style>
+<style>
+/* computers: everything centered. Groups of items are centered as a block, so that their icons stay in line */
+@media(min-width:981px){
+main,header,footer{text-align:center}p,#items-view p,#totals-view p{margin-inline:auto;text-wrap:balance}
+.top{flex-wrap:wrap!important;justify-content:center;gap:8px 28px;padding-inline:clamp(16px,3vw,32px)!important}.top>div:first-child{flex:1 0 100%!important}.ahw{flex:none;width:300px}
+#specs{justify-content:center}#lv{text-align:center}
+.hd{flex-direction:column;justify-content:center}#over p{margin-inline:auto}#now .in>.it.alt:not(.wi){text-align:center}
+.slot .in{width:fit-content;max-width:100%;margin-inline:auto}.slot .in :is(.it,.rk){text-align:left}.slot .in>:is(.why,.muted,h4){text-align:center}
+.slot .in{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center}.slot .in>:is(.why,.muted,h4){width:0;min-width:100%}
+#nx>div{grid-template-columns:minmax(0,1fr)!important;gap:6px}#nx .g{display:flex;flex-wrap:wrap;justify-content:center;gap:0 36px}#nx .it{text-align:left;max-width:270px}
+th,td{text-align:center!important;padding-inline:8px!important}td .st{width:fit-content;max-width:100%;margin-inline:auto;text-align:left}
+#full table td>div{width:fit-content;max-width:100%;margin-inline:auto}#full td .chain .st{margin-inline:0}
+#four ul{width:fit-content;max-width:100%;margin-inline:auto;text-align:left}
+#list th:first-child{text-align:left!important}.tools,#cats{justify-content:center}#list summary{justify-content:center}#list details ul,.sec ul{width:fit-content;max-width:100%;margin-inline:auto;text-align:left}
+}
+</style>
 </main>
 <footer style="background:var(--xp);color:#fff"><div class="wrap" style="padding-block:26px"><p id="foot"></p><p style="margin-top:8px">A fan-made guide for players of World of Warcraft: Forever. Auction data and item icons are from Blizzard Entertainment and are provided as is. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Blizzard did not make this site and does not endorse it.</p><p style="margin-top:8px"><a href="about.html" style="color:inherit;margin-right:18px;display:inline-block">About Us</a><a href="contact.html" style="color:inherit;margin-right:18px;display:inline-block">Contact Us</a><a href="privacy.html" style="color:inherit">Privacy</a></p></div></footer>
 <dialog id="ah" aria-labelledby="aht"><h2 id="aht">Choose your auction house</h2>
