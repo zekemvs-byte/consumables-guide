@@ -353,7 +353,7 @@ function lvl(){
   $('nowh').textContent=_`Use these at level ${level}`;$('cmsg').hidden=true;
   const S=spec.cols.map((h,i)=>[h,slotHTML(h,i)]),pick=f=>'<div>'+S.filter(x=>f(x[0])).map(x=>x[1]).join('')+'</div>',late=h=>['Weapon buff','Extras'].includes(h);
   $('slots').innerHTML=pick(h=>h!=='Elixirs'&&!late(h))+pick(h=>h==='Elixirs')+pick(late);
-  $('buffs').innerHTML=[classCard(),campCard(),enCard()].map(x=>`<div>${x}</div>`).join('');overUI();
+  $('buffs').innerHTML=[enCard(),campCard(),classCard()].map(x=>`<div>${x}</div>`).join('');overUI();
   const out=[];let prev=setAt(level);
   for(let L=level+1;L<=60&&out.length<4;L++){const now=setAt(L),add=[...now].filter(([i])=>!prev.has(i));if(add.length)out.push([L,add]);prev=now}
   $('nx').innerHTML=out.length?out.map(([L,a])=>`<div><h3>${_`Level ${L}`}</h3><div class="g">${a.map(x=>x[1]).join('')}</div></div>`).join(''):`<p>${tr('Nothing left to upgrade. You already have the best item for every slot.')}</p>`;
