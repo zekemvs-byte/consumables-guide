@@ -174,7 +174,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 /* computers: everything centered. Groups of items are centered as a block, so that their icons stay in line */
 @media(min-width:981px){
 main,header,footer{text-align:center}p,#items-view p,#totals-view p{margin-inline:auto;text-wrap:balance}
-.top{flex-wrap:wrap!important;justify-content:center;gap:8px 28px;padding-inline:clamp(16px,3vw,32px)!important}.top>div:first-child{flex:1 0 100%!important}.ahw{flex:none;width:300px}
+.top{justify-content:center}.top h1{text-wrap:balance}
 #specs{justify-content:center}#lv{text-align:center}
 .hd{flex-direction:column;justify-content:center}#over p{margin-inline:auto}#now .in>.it.alt:not(.wi){text-align:center}
 .slot .in{width:fit-content;max-width:100%;margin-inline:auto}.slot .in :is(.it,.rk){text-align:left}.slot .in>:is(.why,.muted,h4){text-align:center}
@@ -185,6 +185,10 @@ th,td{text-align:center!important;padding-inline:8px!important}td .st{width:fit-
 #four ul{width:fit-content;max-width:100%;margin-inline:auto;text-align:left}
 #list th:first-child{text-align:left!important}.tools,#cats{justify-content:center}#list summary{justify-content:center}#list details ul,.sec ul{width:fit-content;max-width:100%;margin-inline:auto;text-align:left}
 }
+@media(min-width:981px) and (max-width:1179px){.top{flex-wrap:wrap;gap:8px 28px;padding-inline:clamp(16px,3vw,32px)}.top>div:first-child{flex:1 0 100%}}
+@media(min-width:1180px){.top{column-gap:28px;align-items:flex-start}.top h1{padding-top:7px}.top>div:first-child{flex:0 1 auto}}@media(min-width:1400px){.top{column-gap:44px;padding-inline:88px}}
+/* class name, level slider and artwork: side by side, centered as one group of 1280px */
+@media(min-width:1344px){#hero .wrap{max-width:1280px;padding-inline:0}#hero .txt{width:620px}#art{right:calc(50% - 640px);max-width:640px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 40px),transparent)}#wq,#wp{right:48px}}
 </style>
 </main>
 <footer style="background:var(--xp);color:#fff"><div class="wrap" style="padding-block:26px"><p id="foot"></p><p style="margin-top:8px">A fan-made guide for players of World of Warcraft: Forever. Auction data and item icons are from Blizzard Entertainment and are provided as is. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Blizzard did not make this site and does not endorse it.</p><p style="margin-top:8px"><a href="about.html" style="color:inherit;margin-right:18px;display:inline-block">About Us</a><a href="contact.html" style="color:inherit;margin-right:18px;display:inline-block">Contact Us</a><a href="privacy.html" style="color:inherit">Privacy</a></p></div></footer>
