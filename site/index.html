@@ -27,7 +27,7 @@ h1,h2,h3{font-family:var(--hf);font-weight:700;line-height:1.08;margin:0;text-wr
 h2{font-size:34px}h3{font-size:24px}p{margin:0;max-width:70ch}ul{margin:0;padding-left:1.1em}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--xpt);outline-offset:2px}
-.wrap{max-width:1272px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
+.wrap{max-width:2400px;margin:auto;padding-inline:clamp(16px,3vw,32px)}
 .pr{color:var(--soft);font-weight:400;white-space:nowrap}
 .muted{color:var(--soft)}
 table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:6px 10px 6px 0;vertical-align:bottom}td{border-bottom:1px solid var(--line);padding:7px 10px 7px 0;vertical-align:top}td:first-child{font-weight:600}
@@ -91,13 +91,13 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 #hero{position:relative;overflow:hidden}#hero .wrap{position:relative}
 /* the band is as tall as its text. The scene fills that height and keeps the whole bottle, only its top is cropped */
 #art{position:absolute;inset:0 0 0 auto;min-height:100%;aspect-ratio:1000/500;max-width:56%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%);mask-image:linear-gradient(90deg,transparent,#000 8%)}
-@media(min-width:1200px){#hero .txt{width:min(100%,50vw - 80px,620px)}#art{max-width:min(50vw + 30px,690px)}}
-@media(min-width:1500px){#art{right:calc(50% - 720px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 40px),transparent)}}
+@media(min-width:1200px){#hero .txt{width:min(1200px,100% + 10px - min(50vw + 30px,690px))}#art{max-width:min(50vw + 30px,690px)}}
+@media(min-width:2401px){#art{right:calc(50% - 1200px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 64px,#000 calc(100% - 40px),transparent)}}
 #flask{position:absolute;inset:0;width:100%;height:100%;transition:opacity .3s}
 /* the tiny ? that names the potion behind the bottle */
 #wq{position:absolute;right:8px;bottom:8px;width:15px;height:15px;padding:0;border:0;border-radius:50%;background:rgb(15 12 22/.55);color:#fff;font:700 10px/15px var(--bf,sans-serif);text-align:center;opacity:.75;cursor:pointer}#wq::before{content:"";position:absolute;inset:-15px -8px -8px -15px}#wq:hover,#wq[aria-expanded=true]{opacity:1;background:rgb(15 12 22/.85)}#art #wq:focus-visible{outline-color:#fff}
 #wp{position:absolute;right:8px;bottom:30px;max-width:calc(100% - 32px);padding:7px 12px;font-weight:600;border-radius:6px;background:rgb(15 12 22/.93);color:#f1eef6;font-size:14px;line-height:1.35}
-@media(min-width:981px){#hero .wrap{pointer-events:none}#hero .txt{pointer-events:auto}}@media(min-width:1500px){#wq,#wp{right:48px}}
+@media(min-width:981px){#hero .wrap{pointer-events:none}#hero .txt{pointer-events:auto}}@media(min-width:2401px){#wq,#wp{right:48px}}
 /* moving lights: f F fire, c C candle, e eyes, r runes, o orbs, b embers, w windows, m moon, star a glint */
 .lf,.lc,.le,.lr,.lo,.lb,.lw,.lm{opacity:.7}.star{opacity:0}
 .lf{animation:fire 7.5s ease-in-out infinite}.lc{animation:fire 9s ease-in-out infinite}
@@ -165,6 +165,11 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 <div id="items-view" hidden><div class="bar"><div class="wrap lv"><label for="lvi">Your level <b class="lvn"></b></label><button data-st="-1" aria-label="One level down">−</button><input id="lvi" class="rng" type="range" min="1" max="60" value="24"><button data-st="1" aria-label="One level up">+</button></div></div><section class="wrap view"><h2>All consumables, enchants and other usable items</h2><p style="margin-top:8px;max-width:75ch">Every consumable in the game, plus enchants, armor kits, quest items and other items with a use. The list follows the level slider. Items with no level requirement show the level they suit, worked out from their item level or the skill needed to make or use them. Recipes, gear, keys, mounts, pets and quest items that you only hand in are left out. The price for one is in square brackets after each name, when it is for sale on your auction house.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search items or effects" aria-label="Search items or effects"><label class="chk"><input type="checkbox" id="up"><span>Show items above your level</span></label><label class="chk"><input type="checkbox" id="unc"><span>Show items not confirmed in the game</span></label></div><div id="cats" role="group" aria-label="Type of item"></div><p id="cnt" role="status" class="muted" style="margin-top:12px"></p><div id="list"></div></section></div>
 <div id="totals-view" hidden><div class="bar"><div class="wrap lv"><label for="lvt">Your level <b class="lvn"></b></label><button data-st="-1" aria-label="One level down">−</button><input id="lvt" class="rng" type="range" min="1" max="60" value="24"><button data-st="1" aria-label="One level up">+</button></div></div><section class="wrap view"><h2>Total effects of your buffs, consumables, enchants and armor kits</h2><p id="toti" style="margin-top:8px;max-width:75ch"></p><div class="tools"><label class="chk"><input type="checkbox" id="allc"><span>Show all classes</span></label><span id="totc" role="status" class="muted"></span></div><div id="tot"></div></section></div>
+<style>
+/* wide screens: six columns of items next to each other, and longer lines of text */
+@media(min-width:1200px){p,#items-view p,#totals-view p{max-width:120ch!important}#ahnote{max-width:none!important}}
+@media(min-width:1800px){#now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}#now>:not(#slots,#buffs){grid-column:1/-1}#slots,#buffs{column-gap:40px;align-content:start}}
+</style>
 </main>
 <footer style="background:var(--xp);color:#fff"><div class="wrap" style="padding-block:26px"><p id="foot"></p><p style="margin-top:8px">A fan-made guide for players of World of Warcraft: Forever. Auction data and item icons are from Blizzard Entertainment and are provided as is. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Blizzard did not make this site and does not endorse it.</p><p style="margin-top:8px"><a href="about.html" style="color:inherit;margin-right:18px;display:inline-block">About Us</a><a href="contact.html" style="color:inherit;margin-right:18px;display:inline-block">Contact Us</a><a href="privacy.html" style="color:inherit">Privacy</a></p></div></footer>
 <dialog id="ah" aria-labelledby="aht"><h2 id="aht">Choose your auction house</h2>
