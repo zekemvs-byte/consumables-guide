@@ -40,6 +40,7 @@ The first update starts by itself. Watch it under the Actions tab. When it finis
 - **Backup.** A second job checks on the updates and starts one if the last is too old. It runs on GitHub's own schedule, which can be hours late when GitHub is busy.
 - **After 60 days** with no changes to the repository, GitHub turns scheduled jobs off. That stops the backup, not the hourly updates. Turn it back on under the Actions tab.
 - **If Blizzard changes something.** Its WoW Forever auction data is not officially documented. The list of which house is which came from players, and is at the top of `scripts/fetch-prices.mjs`. If one house fails, the site keeps its last prices for up to 30 days. If all fail, the job stops and the site stays as it was.
+- **News line.** `site/news.json` has the notices at the top of the page, the newest first. `d` is the date of Blizzard's post, `u` is the number in its address, and then there is one line of text per language. The texts are our own words, not Blizzard's headlines, and have no links in them. The page makes the links. Notices older than 60 days disappear by themselves, and without any notice the whole line is gone. `node scripts/check-news.mjs` checks the file. If it has a mistake, the site goes out without the news.
 - **Blizzard's terms.** Keep the site free, keep the credit in the footer, and keep the privacy page.
 
 ## Languages
@@ -56,6 +57,7 @@ English is the page itself. Every other language is a pair of files in `site/lan
 - `site/all-items.json` has the All Items list and the facts in the tooltips. A row is the name, required level, type, effect (one text, or a list of level and text), source, note, a flag (1 not confirmed in the game, 2 cannot be sold), suggested level, icon and facts. The facts are `q` quality, `b` binding, `u` unique, `c` classes, `k` skill, `r` reputation, `s` sell price, `v` vendor price, `d` cooldown, `h` charges, `z` stack size, `m` materials, `f` flavor text, `j` conjured and `n` a text without “Use:”
 - `site/logo/` has the logo: `dragon-*.webp` for the top of the page, `icon-*.png` for the browser tab and the home screen, and `share.jpg` for shared links
 - `site/favicon.ico` and `site/apple-touch-icon.png` are the same logo, in the places where browsers and iPhones look first
+- `site/news.json` has the notices for the news line, and `scripts/check-news.mjs` checks them
 - `site/robots.txt` and `site/sitemap.xml` are for search engines
 - `site/404.html` is shown for wrong addresses
 - `site/lang/` has the translations

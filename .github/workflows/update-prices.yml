@@ -34,6 +34,8 @@ jobs:
           BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - name: Check the news line. With a mistake in it, the site goes out without the news
+        run: node scripts/check-news.mjs || rm -f site/news.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
