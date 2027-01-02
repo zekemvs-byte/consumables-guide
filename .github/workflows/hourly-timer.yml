@@ -1,37 +1,55 @@
 name: Hourly timer
-# Waits an hour, then starts "Update prices and site" again.
-# The hour is the wait timer of the hourly-refresh environment, under Settings > Environments. No machine runs while it waits.
+# Starts "Update prices and site" a minute and a half before every full hour, so the new prices are on the site when the hour strikes.
+# For most of the hour no machine runs: that wait is the wait timer of the hourly-refresh environment, 60 minutes, under Settings > Environments.
+# The timer wakes up to five minutes early, starts the timer for the next hour and waits for the right moment. Each round begins
+# a few seconds later than the one before. When the spare time is used up, after a day or two, it stays awake for an hour to get it back.
+# Started by hand, it stays awake until the next full hour and goes on from there.
 on:
   workflow_dispatch:
     inputs:
       from:
-        description: Start time, filled in by the update job. Leave it empty to start an update at once.
+        description: Leave this empty. The timer fills it in when it sets itself for the next hour.
         required: false
         type: string
 permissions:
   actions: write
 jobs:
   wait:
-    name: Wait, then start the next update
+    name: Wait, then start the update for the full hour
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment: hourly-refresh
+    timeout-minutes: 80
+    environment: ${{ inputs.from && 'hourly-refresh' || '' }}
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       FROM: ${{ inputs.from }}
     steps:
-      - name: Start the next update
+      - name: Start the update for the full hour
         run: |
+          start=3510 spare=300 # an update starts 58 minutes and 30 seconds past the hour, and the timer wakes up to 5 minutes before that
           waited=$(( ($(date +%s) - ${FROM:-0}) / 60 ))
-          echo "Waited $waited minutes."
-          # Without a wait timer this would start updates one after another, so stop here.
+          # Without a wait timer this would start timers one after another, so stop here.
           if [ "$waited" -lt 20 ]; then
             echo "::warning title=No wait timer::Set a wait timer of 60 minutes on the hourly-refresh environment, under Settings > Environments."
             exit 0
           fi
-          for try in 1 2 3 4 5; do
-            gh workflow run update-prices.yml --ref main && echo "Started the next update." && exit 0
-            sleep $((try * 30))
-          done
-          exit 1
+          runs="repos/$GH_REPO/actions/workflows"
+          others() { gh api "$runs/hourly-timer.yml/runs?per_page=30" --jq "[.workflow_runs[] | select(.status != \"completed\" and .id != $GITHUB_RUN_ID)] | length"; }
+          update() { for try in 1 2 3 4 5; do gh workflow run update-prices.yml --ref main && echo "$(date +%T) Started the update." && return 0; sleep $((try * 5)); done; return 1; }
+          timer() { for try in 1 2 3 4 5; do n=$(others) && { [ "$n" -gt 0 ] || gh workflow run hourly-timer.yml --ref main -f from="$(date +%s)"; } && echo "$(date +%T) The timer for the next hour is set." && return 0; sleep 5; done; return 1; }
+          until_() { s=$(( $1 - $(date +%s) )); if [ "$s" -gt 0 ]; then sleep "$s"; fi; }
+          now=$(date +%s); left=$(( (start - now % 3600 + 3600) % 3600 )); at=$((now + left)); bad=0
+          echo "$(date +%T) Awake, $left seconds before the next update is due."
+          if [ "$left" -le "$spare" ]; then
+            if [ "$left" -ge 30 ]; then timer || bad=1; fi
+            until_ $at; update || bad=1
+            if [ "$left" -ge 30 ]; then exit $bad; fi
+            at=$((at + 3600)) # the spare time is used up
+          else # started by hand or after a stop, or GitHub was late
+            if n=$(others) && [ "$n" -gt 0 ]; then echo "Another timer is on duty."; exit 0; fi
+            last=$(gh api "$runs/update-prices.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at | fromdate') || last=0
+            if [ $((now - last)) -gt 3000 ]; then update || bad=1; fi
+          fi
+          until_ $((at - spare)); timer || bad=1
+          until_ $at; update || bad=1
+          exit $bad
