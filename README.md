@@ -54,7 +54,8 @@ English is the page itself. Every other language is a pair of files in `site/lan
 
 - `site/` is the website
 - `site/all-items.json` has the All Items list and the facts in the tooltips. A row is the name, required level, type, effect (one text, or a list of level and text), source, note, a flag (1 not confirmed in the game, 2 cannot be sold), suggested level, icon and facts. The facts are `q` quality, `b` binding, `u` unique, `c` classes, `k` skill, `r` reputation, `s` sell price, `v` vendor price, `d` cooldown, `h` charges, `z` stack size, `m` materials, `f` flavor text, `j` conjured and `n` a text without “Use:”
-- `site/favicon.svg`, `favicon.png` and `apple-touch-icon.png` are the browser tab and home screen icons
+- `site/logo/` has the logo: `dragon-*.webp` for the top of the page, `icon-*.png` for the browser tab and the home screen, and `share.jpg` for shared links
+- `site/favicon.ico` and `site/apple-touch-icon.png` are the same logo, in the places where browsers and iPhones look first
 - `site/robots.txt` and `site/sitemap.xml` are for search engines
 - `site/404.html` is shown for wrong addresses
 - `site/lang/` has the translations
