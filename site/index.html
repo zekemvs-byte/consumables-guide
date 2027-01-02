@@ -44,7 +44,6 @@ if(c){const h=document.documentElement;h.lang=c;h.className='wait';window.LANG=[
 .wait body{visibility:hidden}
 /* longer words than in English: they may break, and headings are a little smaller on narrow phones */
 html:not([lang=en]) :is(h1,h2,h3,h4,.st,.btn,nav a){overflow-wrap:anywhere}html:not([lang=en]) :is(#full td,#full th){hyphens:auto;hyphenate-limit-chars:11 5 5;overflow-wrap:anywhere}:lang(ko){word-break:keep-all}
-html:not([lang=en]) .ahb{display:flex;align-items:center;gap:.35em;padding-inline:9px;font-size:14.5px;text-align:left}html:not([lang=en]) .ahb span{flex:none}html:not([lang=en]) .ahb::after{flex:none;margin-left:6px}
 @media(max-width:400px){html:not([lang=en]) h2{font-size:28px}html:not([lang=en]) #sname{font-size:31px}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -68,7 +67,19 @@ nav{display:flex;flex-wrap:wrap;margin-inline:-10px}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;padding:10px;min-height:44px}
 nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 .btn{min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:4px;background:none;font-weight:600}
-.ahw{width:min(100%,312px)}@media(min-width:1180px){.top{flex-wrap:nowrap;column-gap:16px}.top>div:first-child{flex:1 1 0}nav{flex:none;margin-inline:-8px}nav a{padding-inline:8px}.ahw{flex:none;width:300px}.top .ahb{padding-inline:12px}}@media(max-width:480px){nav a{font-size:14px;padding-inline:6px}nav{margin-inline:-6px}}#ahnote{margin-top:4px;font-size:11px;line-height:1.35}.ahb{border-color:var(--xpt)}.ahb span{font-weight:400}.ahb::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 4px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@media(min-width:1180px){.top{flex-wrap:nowrap;column-gap:16px}.top>div:first-child{flex:1 1 0}nav{flex:none;margin-inline:-8px}nav a{padding-inline:8px}.ahw{flex:none}}@media(max-width:480px){nav a{font-size:14px;padding-inline:6px}nav{margin-inline:-6px}}#ahnote{font-size:11px;line-height:1.35}
+/* the auction house: emblem of the faction, button, note, and the realm's clock like Time Info in the game. The clock is right of the button where there is room, otherwise left of the note */
+.ahw{display:grid;grid-template:"em ab ab" auto "ti ti no" auto/50px max-content minmax(0,1fr);gap:8px;align-items:start;width:min(100%,372px)}
+@media(max-width:345px){.ahw{grid-template:"em ab" auto "ti ti" auto "no no" auto/50px minmax(0,1fr)}#ti{justify-self:start}}
+@media(min-width:600px){.ahw{grid-template:"em ab ti" auto "no no ti" 1fr/50px 242px auto;row-gap:4px;width:auto}#ti{margin-left:6px}}@media(min-width:1600px){.ahw{grid-template-columns:50px 262px auto}}
+@media(min-width:1180px) and (max-width:1439px){html:is(:lang(en),:lang(ko),:lang(zh)) .ahw{grid-template:"em ab ab" auto "ti ti no" auto/50px max-content minmax(0,1fr);row-gap:8px;width:330px}html:is(:lang(en),:lang(ko),:lang(zh)) #ti{margin-left:0}}
+@media(min-width:1440px) and (max-width:1679px){html:is(:lang(de),:lang(es),:lang(fr),:lang(pt),:lang(ru)) .ahw{grid-template:"em ab ab" auto "ti ti no" auto/50px max-content minmax(0,1fr);row-gap:8px;width:372px}html:is(:lang(de),:lang(es),:lang(fr),:lang(pt),:lang(ru)) #ti{margin-left:0}}
+#em{grid-area:em;position:relative;height:50px;border-radius:6px;overflow:hidden;background:#1d3a84;cursor:pointer}#em[data-f=horde]{background:#8c1f10}#em[data-f=blackwater]{background:#33475a}#em img{display:block;width:50px;height:50px}#em::after{content:"";position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgb(255 255 255/.22)}
+/* Blackwater's emblem is on a tabard: only the skull and the cutlasses are shown */
+#em[data-f=blackwater] img{width:62px;height:62px;margin:-4px 0 0 -12px;filter:contrast(1.5) brightness(1.08)}
+.ahb{grid-area:ab;position:relative;min-height:50px;padding:4px 34px 5px 12px;border-color:var(--xpt);line-height:1.2;text-align:left}.ahb span{display:block;font-size:12.5px;font-weight:400;color:var(--soft)}.ahb b{display:block;font-weight:600}
+.ahb::after{content:"";position:absolute;top:50%;right:15px;width:8px;height:8px;margin-top:-7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}#ahnote{grid-area:no}
+#ti{grid-area:ti;padding:5px 9px 7px;border:2px solid #7d7d86;border-radius:6px;background:rgb(8 10 30/.95);color:#fff;box-shadow:0 0 0 1px #000,inset 0 0 0 1px rgb(0 0 0/.7);font:13px/1.35 "Friz Quadrata TT","Friz Quadrata",Verdana,"Open Sans",sans-serif;text-align:left;white-space:nowrap}#ti b{display:block;font-size:15px;font-weight:400;line-height:1.3}#ti dl{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:0 12px;margin:0}#ti dt{color:#ffd100}#ti dd{margin:0;text-align:right}#ti.h12 dd{min-width:8ch}@media print{#ti{display:none}}
 #ah{width:min(620px,calc(100vw - 24px));max-height:88vh;max-height:calc(100dvh - 32px);overflow:auto;padding:26px 28px;border:3px solid var(--ink);border-radius:6px;background:var(--bg);color:var(--ink)}#ah::backdrop{background:rgb(20 14 32/.6)}
 #ah fieldset{border:0;padding:0;margin:16px 0 0}#ah legend{font-weight:600;padding:0 0 6px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:2px solid var(--ink);border-radius:4px;overflow:hidden}
@@ -93,7 +104,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 @media(max-width:760px){.br{column-gap:9px}.top h1{padding-right:80px;font-size:min(30px,calc((100vw - 180px)/8.65))}.br .for{margin-top:2px;font-size:15px;line-height:1.4;text-wrap:balance}#lg{top:7px}}
 @media(max-width:389px){.br{column-gap:8px}.logo{height:50px}.top h1{font-size:calc((100vw - 170px)/8.65)}}@media(max-width:340px){.logo{height:46px}.top h1{font-size:22px}}
 @media(min-width:981px){.br{grid-template-columns:auto minmax(0,max-content);justify-content:center}.br p{margin-inline:0!important}}
-@media(min-width:1180px) and (max-width:1342px){html[lang=en] .top h1{font-size:min(34px,calc((100vw - 964px)/8.65))}}
+@media(min-width:1180px){.top h1{white-space:nowrap}}@media(min-width:1180px) and (max-width:1342px){html:is(:lang(en),:lang(ko),:lang(zh)) .top h1{font-size:min(34px,calc((100vw - 964px)/8.65))}}
 @media(min-width:1500px){.br{column-gap:12px}.logo{height:64px}}
 /* news line: slides slowly, stops under the mouse, with the keyboard and with the button */
 #nw{display:flex;align-items:center;height:36px;border-bottom:1px solid var(--line);background:#0e0b15;font-size:14px;line-height:1;text-align:left}#nw>b{flex:none;display:flex;align-items:center;align-self:stretch;padding:0 14px 0 clamp(16px,3vw,32px);color:#ffc53a;font:700 18px/1 var(--hf);white-space:nowrap}#nw b i{font-style:normal}#nw b i+i{display:none}
@@ -104,7 +115,7 @@ nav a[aria-current]{box-shadow:inset 0 -4px var(--xp)}
 </style>
 <section id="nw" aria-label="News"><b><i>Forever News</i><i>News</i></b><div><ul></ul></div><button type="button" aria-label="Pause the news"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3.4v12H3zM9.6 2H13v12H9.6z"/></svg></button></section>
 <header class="wrap top"><div class="br"><img class="logo" src="logo/dragon-64.webp" srcset="logo/dragon-56.webp 53w, logo/dragon-64.webp 61w, logo/dragon-80.webp 76w, logo/dragon-96.webp 92w, logo/dragon-112.webp 107w, logo/dragon-128.webp 122w, logo/dragon-192.webp 183w" sizes="(min-width:1500px) 61px, (min-width:390px) 53px, 42px" width="61" height="64" alt=""><h1>Forever Leveling <span class="au">Buffs</span></h1><p class="for">A Consumables Guide for World of Warcraft: Forever</p></div>
-<nav aria-label="Sections"><a href="#planner">Select Your Class and Level</a><a href="#totals">Total Effects</a><a href="#items">All Items</a></nav><div class="ahw"><button class="btn ahb" data-ah aria-describedby="ahnote"><span>Auction house</span> <b class="ahn"></b></button><p id="ahnote" class="muted">Prices differ by auction house, so pick yours. The current price of one is in square brackets after each item’s name.</p></div>
+<nav aria-label="Sections"><a href="#planner">Select Your Class and Level</a><a href="#totals">Total Effects</a><a href="#items">All Items</a></nav><div class="ahw"><span id="em" data-ah></span><button class="btn ahb" data-ah aria-describedby="ahnote"><span>Auction house</span> <b class="ahn"></b></button><p id="ahnote" class="muted">Prices differ by auction house, so pick yours. The current price of one is in square brackets after each item’s name.</p><div id="ti"><b>Time Info</b><dl><dt>Realm time:</dt><dd></dd><dt>Local time:</dt><dd></dd></dl></div></div>
 <div id="lg"><button id="fb" aria-haspopup="dialog" aria-label="Feedback" title="Feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3h15A2.5 2.5 0 0 1 22 5.5v10a2.5 2.5 0 0 1-2.5 2.5H12l-5.4 4.3V18H4.5A2.5 2.5 0 0 1 2 15.5v-10A2.5 2.5 0 0 1 4.5 3z" fill="currentColor"/><path d="M6.5 8.3h11M6.5 12.4h7" stroke="#17141f" stroke-width="1.7" stroke-linecap="round"/></svg></button><button id="lgb" aria-expanded="false" aria-controls="langs" aria-label="Language" title="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><g fill="none" stroke="#17141f" stroke-width="1.5"><ellipse cx="12" cy="12" rx="4.6" ry="10.5"/><path d="M12 1.5v21M1.5 12h21M3.4 6.6h17.2M3.4 17.4h17.2"/></g></svg></button>
 <div id="langs" hidden><b>Language</b><a href="?lang=de" lang="de">Deutsch</a><a href="?lang=en" lang="en">English</a><a href="?lang=es" lang="es">Español</a><a href="?lang=mx" lang="es-MX">Español (México)</a><a href="?lang=fr" lang="fr">Français</a><a href="?lang=pt" lang="pt-BR">Português (Brasil)</a><a href="?lang=ru" lang="ru">Русский</a><a href="?lang=ko" lang="ko">한국어</a><a href="?lang=cn" lang="zh-CN">简体中文</a><a href="?lang=tw" lang="zh-TW">繁體中文</a></div></div><!--/lg--></header>
 <main><noscript><p style="max-width:62ch;margin:0 auto;padding:40px 20px">The lists need JavaScript. Please turn it on for this page, then load the page again.</p></noscript>
@@ -231,7 +242,7 @@ th,td{text-align:center!important;padding-inline:8px!important}td .st{width:fit-
 #list .group>table th:first-child{text-align:left!important}.tools,#cats{justify-content:center}#list summary{justify-content:center}#list details ul,.sec ul{width:fit-content;max-width:min(100%,120ch);margin-inline:auto;text-align:left}
 }
 @media(min-width:981px) and (max-width:1179px){.top{flex-wrap:wrap;gap:8px 28px;padding-inline:clamp(16px,3vw,32px)}.top>div:first-child{flex:1 0 100%}}
-@media(min-width:1180px){.top{column-gap:clamp(24px,calc((100vw - 1318px)/2),40px);padding-inline:24px 122px;align-items:flex-start}.top h1{padding-top:4px}.top>div:first-child{flex:0 1 auto}}@media(min-width:1180px) and (max-width:1439px){html:not([lang=en]) .top{flex-wrap:wrap;gap:8px 28px;padding-inline:clamp(16px,3vw,32px)}html:not([lang=en]) .top>div:first-child{flex:1 0 100%}}@media(min-width:1500px){html[lang=en] .top{padding-inline:118px}}@media(min-width:1600px){.top{padding-inline:118px}}
+@media(min-width:1180px){.top{column-gap:clamp(16px,calc((100vw - 1318px)/2),40px);padding-inline:24px 122px;align-items:flex-start}.top h1{padding-top:4px}.top>div:first-child{flex:0 1 auto}}@media(min-width:1440px){.top{column-gap:clamp(18px,calc((100vw - 1494px)/2),40px)}}@media(min-width:1180px) and (max-width:1439px){html:is(:lang(de),:lang(es),:lang(fr),:lang(pt),:lang(ru)) .top{flex-wrap:wrap;gap:8px 28px;padding-inline:clamp(16px,3vw,32px)}html:is(:lang(de),:lang(es),:lang(fr),:lang(pt),:lang(ru)) .top>div:first-child{flex:1 0 100%}}@media(min-width:1700px){html:is(:lang(en),:lang(ko),:lang(zh)) .top{padding-inline:118px}}@media(min-width:1900px){.top{padding-inline:118px}}
 /* class name, level slider and artwork: side by side, centered as one group of 1280px */
 @media(min-width:1344px){#hero .wrap{max-width:1280px;padding-inline:0}#hero .txt{width:620px}#art{right:calc(50% - 640px);max-width:640px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 40px),transparent)}}
 </style>
@@ -318,6 +329,8 @@ b.onclick=()=>open(m.hidden);addEventListener('click',e=>{if(!m.hidden&&!$('lg')
 $('lg').onkeydown=e=>{if(e.key==='Escape'&&!m.hidden){open(false);b.focus()}};$('lg').addEventListener('focusout',e=>{if(e.relatedTarget&&!$('lg').contains(e.relatedTarget))open(false)})}
 // ---- prices: copper per item, for the chosen auction house, from prices/<region>.json
 const AH=[[['eu','EU'],['us','US'],['kr','KR'],['tw','TW']],[['normal','Normal'],['pvp','PvP'],['rp','RP'],['rp-pvp','RP-PvP']],[['alliance','Alliance'],['horde','Horde'],['blackwater','Blackwater']]],START='us/normal/horde';
+// the emblems are on Blizzard's picture server too. All realms of a region share one clock: the American ones run on Central time
+const EMB={alliance:'ui_allianceicon',horde:'ui_hordeicon',blackwater:'inv_tabard_blackwater_b_01'},emb=f=>`https://render.worldofwarcraft.com/us/icons/56/${EMB[f]}.jpg`,ZONE={us:'America/Chicago',eu:'Europe/Paris',kr:'Asia/Seoul',tw:'Asia/Taipei'};
 let house=START;const files={};
 const now=()=>{const f=files[house.slice(0,2)],h=f?.houses?.[house.slice(3)];if(h)for(const _ in h.p)return Date.now()-Date.parse(h.t)<30*864e5?h:null;return null};
 const hname=h=>h.split('/').map((x,i)=>tr(AH[i].find(y=>y[0]===x)[1])).join(' ');
@@ -435,7 +448,15 @@ function planner(){
   lvl();
 }
 const stamp=()=>{const h=now(),n=hname(house);return h?_`${n} prices from ${when(h.t)}. They change by the hour.`:files[house.slice(0,2)]?_`No prices for ${n} right now.`:_`Loading ${n} prices.`};
+// Time Info as the game's own clock shows it: 12 hours with AM and PM where that is usual, otherwise 24 hours
+const H12=new Intl.DateTimeFormat(LC,{hour:'numeric'}).resolvedOptions().hour12,clock=(h,m)=>H12?tr(h<12?'{0} AM':'{0} PM').replace('{0}',`${h%12||12}:${m}`):`${String(h).padStart(2,'0')}:${m}`;
+function timeInfo(){
+  const t=new Date(),[h,m]=t.toLocaleTimeString('en-US',{timeZone:ZONE[house.slice(0,2)],hour12:false,hour:'2-digit',minute:'2-digit'}).split(':'),d=$('ti').querySelectorAll('dd');
+  d[0].textContent=clock(h%24,m);d[1].textContent=clock(t.getHours(),String(t.getMinutes()).padStart(2,'0'));
+}
 function ahUI(){
+  const f=house.split('/')[2],e=$('em');if(e.dataset.f!==f){e.dataset.f=f;e.innerHTML=`<img src="${emb(f)}" alt="" width="50" height="50">`;e.firstChild.onerror=()=>e.replaceChildren()}
+  timeInfo();
   document.querySelectorAll('.ahn').forEach(e=>e.textContent=hname(house));
   const h=house.split('/');document.querySelectorAll('.seg[data-k]').forEach(g=>{const k=+g.dataset.k;g.innerHTML=AH[k].map(([v,n])=>`<button data-v="${v}" aria-pressed="${h[k]===v}">${tr(n)}</button>`).join('')});
   $('ahs').textContent=stamp();
@@ -451,7 +472,8 @@ function setHouse(h){house=h;store('ah',h);redraw();loadPrices()}
 let seen=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-seen>9e5){seen=Date.now();loadPrices(true)}});
 function redraw(){ahUI();planner();show()}
 
-document.querySelectorAll('[data-ah]').forEach(b=>b.onclick=()=>{ahUI();$('ah').showModal()});
+document.querySelectorAll('[data-ah]').forEach(b=>b.onclick=()=>{ahUI();$('ah').showModal();for(const f in EMB)new Image().src=emb(f)});
+$('ti').classList.toggle('h12',H12);(function tick(){timeInfo();setTimeout(tick,60050-Date.now()%6e4)})();document.addEventListener('visibilitychange',timeInfo);addEventListener('pageshow',timeInfo);
 $('ah').onclick=e=>{if(e.target===$('ah'))$('ah').close();const b=e.target.closest('.seg button');if(b){const k=+b.parentNode.dataset.k,h=house.split('/');h[k]=b.dataset.v;setHouse(h.join('/'));document.querySelector(`.seg[data-k="${k}"] [data-v="${b.dataset.v}"]`).focus()}};
 $('ahd').onclick=()=>$('ah').close();
 // feedback: writes an email, nothing is sent by the site itself
