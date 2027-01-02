@@ -303,9 +303,9 @@ if(!T){
       for(const e of document.querySelectorAll('td[data-l]')){const t=e.dataset.l,c=cap(t,...ends(t));if(c!==t)e.dataset.l=c}};
   titles();new MutationObserver(titles).observe(document.body,{childList:true,subtree:true});
 }
-// news line: short notices that link to Blizzard's own posts. They are in news.json; without notices from the last 60 days the line is gone
+// news line: short notices that link to Blizzard's own posts. They are in news.json, where l names the languages that have the post themselves (the others get the English one). Without notices from the last 60 days the line is gone
 (async()=>{const e=$('nw'),L=(await fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])).filter(x=>Date.now()-Date.parse(x.d)<60*864e5).slice(0,8);if(!L.length){e.remove();return}
-  const loc={de:'de-de',es:'es-es',mx:'es-mx',fr:'fr-fr',pt:'pt-br',ru:'ru-ru',ko:'ko-kr',cn:'zh-tw',tw:'zh-tw'}[T?LANG[0]:'']||'en-us',one=h=>L.map(x=>`<li${h?' aria-hidden="true"':''}><a${h?' tabindex="-1"':''} href="https://worldofwarcraft.blizzard.com/${loc}/news/${x.u}" target="_blank" rel="noopener">${esc(T&&x[LANG[0]]||x.en)}</a></li>`).join('');
+  const LOC={de:'de-de',es:'es-es',mx:'es-mx',fr:'fr-fr',pt:'pt-br',ko:'ko-kr',tw:'zh-tw'},me=T?LANG[0]==='cn'?'tw':LANG[0]:'',loc=x=>(x.l||'').split(' ').includes(me)?LOC[me]:'en-us',one=h=>L.map(x=>`<li${h?' aria-hidden="true"':''}><a${h?' tabindex="-1"':''} href="https://worldofwarcraft.blizzard.com/${loc(x)}/news/${x.u}" target="_blank" rel="noopener">${esc(T&&x[LANG[0]]||x.en)}</a></li>`).join('');
   const u=e.querySelector('ul'),b=e.querySelector('button');u.innerHTML=one();const w=u.scrollWidth,n=Math.max(1,Math.ceil(Math.max(innerWidth,screen.width)/w));u.innerHTML=(one()+one(1).repeat(n-1))+one(1).repeat(n);e.style.setProperty('--d',Math.round(w*n/38)+'s');
   u.parentNode.addEventListener('focusout',()=>{u.parentNode.scrollLeft=0});
   b.onclick=()=>{const o=e.classList.toggle('off'),s=tr(o?'Play the news':'Pause the news');b.setAttribute('aria-label',s);b.querySelector('path').setAttribute('d',o?'M4 2l9.5 6L4 14z':'M3 2h3.4v12H3zM9.6 2H13v12H9.6z')}})();
