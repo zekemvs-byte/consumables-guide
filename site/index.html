@@ -468,17 +468,18 @@ function ahUI(){
   $('foot').textContent=stamp()+SP+tr('Check before you buy.');
 }
 async function loadPrices(again){
-  const r=house.slice(0,2);if(files[r]&&!again)return;
+  const r=house.slice(0,2),t=now()?.t;if(files[r]&&!again)return;
   try{const a=await fetch(`prices/${r}.json`,{cache:'no-cache'});if(!a.ok)throw 0;files[r]=await a.json()}catch{files[r]??={}}
-  redraw();
+  if(!again||now()?.t!==t)redraw();
 }
 function setHouse(h){house=h;store('ah',h);redraw();loadPrices()}
-// a page left open picks up new prices when you come back to it
-let seen=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-seen>9e5){seen=Date.now();loadPrices(true)}});
-function redraw(){ahUI();planner();show()}
+// the site gets new prices for every full hour. An open page picks them up by itself: it asks in the first minutes of the hour, and every ten minutes if they are late. A hidden page asks when you come back to it
+function hourly(back){const d=Date.now(),m=Math.floor(d%36e5/6e4),age=d-d%36e5-Date.parse(now()?.t);if(files[house.slice(0,2)]&&!document.hidden&&!(age<=3e6)&&(back===true||m<6||m%10===0)&&getSelection()?.type!=='Range')loadPrices(true)}
+// the buttons are made anew, so the one that had the keyboard gets it back
+function redraw(){const f=()=>[...document.querySelectorAll('a[href],button,input,summary,textarea,[tabindex]')],i=f().indexOf(document.activeElement);ahUI();planner();show();if(i>=0&&document.activeElement===document.body)f()[i]?.focus({preventScroll:true})}
 
 document.querySelectorAll('[data-ah]').forEach(b=>b.onclick=()=>{ahUI();$('ah').showModal();for(const f in EMB)new Image().src=emb(f)});
-$('ti').classList.toggle('h12',H12);(function tick(){timeInfo();setTimeout(tick,60050-Date.now()%6e4)})();document.addEventListener('visibilitychange',timeInfo);addEventListener('pageshow',timeInfo);
+$('ti').classList.toggle('h12',H12);(function tick(){timeInfo();hourly();setTimeout(tick,60050-Date.now()%6e4)})();for(const[o,e]of[[document,'visibilitychange'],[window,'pageshow']])o.addEventListener(e,()=>{timeInfo();hourly(true)});
 $('ah').onclick=e=>{if(e.target===$('ah'))$('ah').close();const b=e.target.closest('.seg button');if(b){const k=+b.parentNode.dataset.k,h=house.split('/');h[k]=b.dataset.v;setHouse(h.join('/'));document.querySelector(`.seg[data-k="${k}"] [data-v="${b.dataset.v}"]`).focus()}};
 $('ahd').onclick=()=>$('ah').close();
 // feedback: writes an email, nothing is sent by the site itself
