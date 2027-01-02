@@ -18,6 +18,7 @@ jobs:
       contents: read
       pages: write
       id-token: write
+      actions: read
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -28,6 +29,23 @@ jobs:
           node-version: 22
       - id: pages
         uses: actions/configure-pages@v5
+      - name: If the archive with yesterday's prices is missing, take them from the last copies of the site
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          code=$(curl -sL -o /dev/null -w '%{http_code}' --retry 3 "$SITE_URL/prices/past-us.json.gz")
+          if [ "$code" != 404 ]; then echo "The archive is there ($code)."; exit 0; fi
+          last=0
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=github-pages&per_page=100" --jq '.artifacts[] | select(.expired | not) | "\(.created_at | fromdate) \(.id)"' | sort -n > copies.txt
+          while read -r at id; do
+            if [ $((at - last)) -lt 2400 ]; then continue; fi
+            if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > a.zip && unzip -qo a.zip artifact.tar && mkdir -p "past/$at" && tar -xf artifact.tar -C "past/$at" --wildcards './prices/*.json'; then last=$at; fi
+            rm -f a.zip artifact.tar
+          done < copies.txt
+          ls past | wc -l
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - name: Read prices from Blizzard
         run: node scripts/fetch-prices.mjs
         env:

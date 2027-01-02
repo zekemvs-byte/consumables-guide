@@ -41,6 +41,7 @@ The first update starts by itself. Watch it under the Actions tab. When it finis
 - **After 60 days** with no changes to the repository, GitHub turns scheduled jobs off. That stops the backup, not the hourly updates. Turn it back on under the Actions tab.
 - **If Blizzard changes something.** Its WoW Forever auction data is not officially documented. The list of which house is which came from players, and is at the top of `scripts/fetch-prices.mjs`. If one house fails, the site keeps its last prices for up to 30 days. If all fail, the job stops and the site stays as it was.
 - **News line.** `site/news.json` has the notices at the top of the page, the newest first. `d` is the date of Blizzard's post, `u` is the number in its address, `l` names the languages in which Blizzard's own page has the same news (readers of the others get the English post), and then there is one line of text per language. The texts are our own words, not Blizzard's headlines, and have no links in them. The page makes the links. Notices older than 60 days disappear by themselves, and without any notice the whole line is gone. `node scripts/check-news.mjs` checks the file. If it has a mistake, the site goes out without the news.
+- **Price line.** The bar below the top of the page shows the consumables of the open page with their price and the change since a day ago: green means dearer, red means cheaper. `scripts/fetch-prices.mjs` works out the changes. It keeps the prices of the last 26 hours in `prices/past-REGION.json.gz` on the site itself and reads them back with every update. If that archive is missing, the job takes the older prices from the last copies of the site, which GitHub keeps for a day. Without older prices the bar shows a dash instead of a percentage.
 - **Emblem and realm clock.** The emblem next to the auction house button comes from Blizzard's picture server, like the item icons. `EMB` in `site/index.html` has the three names. `ZONE`, in the same place, has the time zone of each region for Time Info. All rulesets of a region share one clock: the Americas run on Central time, Europe on Paris time. The words in the box are the game's own, in every language.
 - **Blizzard's terms.** Keep the site free, keep the credit in the footer, and keep the privacy page.
 
@@ -62,7 +63,7 @@ English is the page itself. Every other language is a pair of files in `site/lan
 - `site/robots.txt` and `site/sitemap.xml` are for search engines
 - `site/404.html` is shown for wrong addresses
 - `site/lang/` has the translations
-- `scripts/fetch-prices.mjs` reads the auction houses and works out prices
+- `scripts/fetch-prices.mjs` reads the auction houses and works out prices and their changes. In `prices/REGION.json` every house has `t` the time, `p` the prices, `a` the time of the older prices and `c` the changes in percent, in the same order as `p`
 - `scripts/items.json` matches each item to its game ID
 - `.github/workflows/update-prices.yml` reads the prices and publishes the site
 - `.github/workflows/hourly-timer.yml` waits an hour and starts the next update

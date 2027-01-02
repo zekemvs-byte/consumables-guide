@@ -1,6 +1,7 @@
 // Reads WoW Forever auction houses from Blizzard's API and writes one small price file per region.
 // Needs BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET. No other packages.
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
+import { gzipSync, gunzipSync } from 'node:zlib';
 
 const ID = process.env.BLIZZARD_CLIENT_ID, SECRET = process.env.BLIZZARD_CLIENT_SECRET;
 const REGIONS = (process.env.REGIONS || 'us,eu,kr,tw').split(',').map(x => x.trim());
@@ -14,7 +15,7 @@ const HOUSES = {
   'rp/alliance': 119, 'rp/horde': 120, 'rp/blackwater': 121,
   'rp-pvp/alliance': 123, 'rp-pvp/horde': 124, 'rp-pvp/blackwater': 125,
 };
-const DAY = 864e5, wait = ms => new Promise(r => setTimeout(r, ms));
+const DAY = 864e5, HOUR = 36e5, wait = ms => new Promise(r => setTimeout(r, ms));
 const nameOf = new Map();
 for (const [name, ids] of Object.entries(JSON.parse(await readFile(new URL('items.json', import.meta.url))))) for (const id of ids) nameOf.set(id, name);
 
@@ -42,6 +43,39 @@ export function market(lots) {
   return Math.max(1, Math.round(sum / units));
 }
 
+// The change of each price since yesterday. The site keeps an archive per region with the prices of every update from the
+// last 26 hours: n has the names, h has for each house a list of [time, prices in the order of n, 0 for none].
+// If the archive is missing, the job puts the prices of the last copies of the site into the folder past/ first.
+async function archive(region) {
+  const A = new Map(), add = (key, t, p) => { if (t) (A.get(key) || A.set(key, new Map()).get(key)).set(t, p); };
+  for (const d of await readdir('past').catch(() => [])) try {
+    for (const [key, h] of Object.entries(JSON.parse(await readFile(`past/${d}/prices/${region}.json`)).houses)) add(key, Date.parse(h.t), h.p);
+  } catch { /* a copy without this region */ }
+  for (let n = 0; SITE && n < 3; n++) try {
+    const r = await fetch(`${SITE.replace(/\/$/, '')}/prices/past-${region}.json.gz?${Date.now()}`, { signal: AbortSignal.timeout(60000) });
+    if (r.status === 404) break;
+    if (!r.ok) throw new Error(`answered ${r.status}`);
+    const b = Buffer.from(await r.arrayBuffer()), j = JSON.parse(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b);
+    for (const [key, l] of Object.entries(j.h)) for (const [t, p] of l) add(key, t, Object.fromEntries(p.flatMap((v, i) => (v ? [[j.n[i], v]] : []))));
+    break;
+  } catch (e) { console.warn(`${region}: yesterday's prices: ${e.message}`); await wait(3000); }
+  return A;
+}
+export function change(h, past) { // adds a, the time of the older prices, and c, the changes in percent in the order of h.p
+  const t = Date.parse(h.t), old = [...past].filter(x => x[0] <= t - HOUR).sort((a, b) => Math.abs(a[0] - t + DAY) - Math.abs(b[0] - t + DAY));
+  if (!old.length) return h;
+  const near = old.filter(x => Math.abs(x[0] - old[0][0]) <= 3 * HOUR); // not for sale just then: the next best time
+  return { ...h, a: new Date(old[0][0]).toISOString(), c: Object.entries(h.p).map(([n, v]) => {
+    const o = near.find(x => x[1][n])?.[1][n], c = o ? (v / o - 1) * 100 : null;
+    return c === null ? null : Math.abs(c) < 9.95 ? Math.round(c * 10) / 10 || 0 : Math.round(c);
+  }) };
+}
+function pack(A) {
+  const n = [...new Set([...A.values()].flatMap(m => [...m.values()].flatMap(Object.keys)))].sort(), h = {};
+  for (const [key, m] of A) { const last = Math.max(...m.keys()); h[key] = [...m].filter(x => x[0] >= last - 26 * HOUR).sort((a, b) => a[0] - b[0]).map(([t, p]) => [t, n.map(x => p[x] || 0)]); }
+  return gzipSync(JSON.stringify({ n, h }), { level: 9 });
+}
+
 async function house(region, id, auth) {
   const base = `${API(region)}/data/wow/ruleset/2/auctions/${id}`, q = `?namespace=dynamic-forever-${region}&locale=en_US`;
   const lots = new Map(), add = (item, price, qty) => { const n = nameOf.get(item); if (n && price > 0 && qty > 0) (lots.get(n) || lots.set(n, []).get(n)).push([price, qty]); };
@@ -61,6 +95,7 @@ let good = 0;
 for (const region of REGIONS) {
   const file = { source: "Blizzard Entertainment's Game Data API", houses: {} };
   let old = null, names = null;
+  const past = await archive(region);
   try { // stop if Blizzard renumbers its houses, so prices never show under the wrong faction
     names = new Map((await get(`${API(region)}/data/wow/ruleset/2/auctions/?namespace=dynamic-forever-${region}&locale=en_US`, auth)).body.auctions.map(a => [a.id, String(a.name?.en_US ?? a.name)]));
   } catch (e) { console.warn(`${region}: could not check the house list (${e.message})`); }
@@ -70,9 +105,10 @@ for (const region of REGIONS) {
         if (!names.has(id)) { console.log(`${region}/${key}: not in Blizzard's list`); continue; }
         if (!names.get(id).toLowerCase().includes(key.split('/')[1])) throw new Error(`house ${id} is now called "${names.get(id)}"`);
       }
-      const h = await house(region, id, auth);
+      const now = await house(region, id, auth), h = change(now, past.get(key) || []);
       file.houses[key] = h; good++;
-      console.log(`${region}/${key}: ${Object.keys(h.p).length} items, ${h.t}`);
+      if (Object.keys(h.p).length) (past.get(key) || past.set(key, new Map()).get(key)).set(Date.parse(h.t), h.p);
+      console.log(`${region}/${key}: ${Object.keys(h.p).length} items, ${h.t}${h.c ? `, compared with ${h.a}` : ''}`);
     } catch (e) {
       console.warn(`${region}/${key}: ${e.message}`);
       if (old === null && SITE) old = (await get(`${SITE.replace(/\/$/, '')}/prices/${region}.json`).catch(() => ({ body: {} }))).body.houses || {};
@@ -81,5 +117,6 @@ for (const region of REGIONS) {
     }
   }
   await writeFile(`${OUT}/${region}.json`, JSON.stringify(file));
+  await writeFile(`${OUT}/past-${region}.json.gz`, pack(past));
 }
 if (!good) { console.error('No auction house could be read, so the site was not updated.'); process.exit(1); }
