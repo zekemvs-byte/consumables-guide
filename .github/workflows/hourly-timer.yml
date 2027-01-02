@@ -1,5 +1,5 @@
 name: Hourly timer
-# Starts "Update prices and site" a minute and a half before every full hour, so the new prices are on the site when the hour strikes.
+# Starts "Update prices and site" two minutes before every full hour, so the new prices are on the site when the hour strikes.
 # For most of the hour no machine runs: that wait is the wait timer of the hourly-refresh environment, 60 minutes, under Settings > Environments.
 # The timer wakes up to five minutes early, starts the timer for the next hour and waits for the right moment. Each round begins
 # a few seconds later than the one before. When the spare time is used up, after a day or two, it stays awake for an hour to get it back.
@@ -26,7 +26,7 @@ jobs:
     steps:
       - name: Start the update for the full hour
         run: |
-          start=3510 spare=300 # an update starts 58 minutes and 30 seconds past the hour, and the timer wakes up to 5 minutes before that
+          start=3480 spare=300 # an update starts 58 minutes past the hour, and the timer wakes up to 5 minutes before that
           waited=$(( ($(date +%s) - ${FROM:-0}) / 60 ))
           # Without a wait timer this would start timers one after another, so stop here.
           if [ "$waited" -lt 20 ]; then
